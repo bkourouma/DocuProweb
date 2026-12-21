@@ -8,6 +8,8 @@ services:
     image: docupro-web:latest
     container_name: docupro-web
     restart: unless-stopped
+    # Réseau Docker par défaut : le serveur partagé n'a plus de plage d'adresses libre pour de nouveaux réseaux compose.
+    network_mode: bridge
     ports:
       - "127.0.0.1:3025:3000"
     environment:
