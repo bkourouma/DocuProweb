@@ -121,7 +121,7 @@ export default async function ContactPage() {
               <SmartLink href="/tarifs" className="font-semibold text-ink-900 underline underline-offset-2">
                 {t("Tarifs", "Pricing")}
               </SmartLink>
-              {t(" : les packs, les prix en FCFA et le premier mois offert, sans engagement.", " : the packs, prices in FCFA and the first month free, with no commitment.")}
+              {t(" : les offres Docu-Archives et Docu-Courriers, chiffrées sur devis après démonstration.", " : the Docu-Archives and Docu-Courriers offers, quoted after a demonstration.")}
             </li>
             <li>
               <SmartLink href="/outils" className="font-semibold text-ink-900 underline underline-offset-2">

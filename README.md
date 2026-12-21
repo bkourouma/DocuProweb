@@ -63,7 +63,7 @@ docs/                  exploitation, gouvernance, SEO, architecture
 - `docker-compose.yml` : service `web` sur `127.0.0.1:3023` (port 3000 dans le conteneur),
   volume `docupro-events` pour la base SQLite des événements.
 - `deploy/nginx-docupro.conf` : reverse proxy nginx de référence, domaine placeholder
-  `docupro.example`.
+  `docupro.cloud`.
 
 ```bash
 # Sur le serveur, le fichier .env de production reste sur le serveur (jamais dans le dépôt)

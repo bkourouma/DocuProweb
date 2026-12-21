@@ -274,8 +274,8 @@ export const releases: Release[] = [
     },
     items: [
       {
-        fr: "Docu-Archives : intercalaires à QR code, acquisition de documents scannés par lot avec OCR, recherche plein texte et export",
-        en: "Docu-Archives: QR code separator sheets, batch acquisition of scanned documents with OCR, full-text search and export",
+        fr: "Docu-Archives : intercalaires à QR code, acquisition de documents scannés par lot, recherche plein texte et export (le mode avec intercalaires QR et OCR n'est plus proposé à l'écran d'acquisition)",
+        en: "Docu-Archives: QR code separator sheets, batch acquisition of scanned documents, full-text search and export (the QR separator and OCR mode is no longer offered on the acquisition screen)",
       },
       {
         fr: "Cycle de vie des archives (durée d'utilité administrative, sort final, épuration) et prêt ou communication de documents",

@@ -39,7 +39,7 @@ Aucun service tiers n'appelle le site (pas de webhook entrant).
 ## 3. Authentification
 
 Sans objet : aucun compte ni session. Le lien « Connexion » renvoie vers
-l'application `https://app.docupro.example/login` (`src/lib/site.ts`,
+l'application `https://app.docupro.cloud/login` (`src/lib/site.ts`,
 redirections de `next.config.ts`), qui est un autre projet.
 
 ## 4. Autorisations et cloisonnement des données

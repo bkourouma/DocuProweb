@@ -7,7 +7,7 @@ const CLINIQUE = false;
 const config = {
   source: CLINIQUE ? 'site-vitrine-cliniquepro' : 'site-vitrine',
   sourceId: CLINIQUE ? 'site-form-clinique-v1' : 'site-form-docupro-v1',
-  siteOrigin: CLINIQUE ? 'https://cliniquepro.cloud' : 'https://docupro.example',
+  siteOrigin: CLINIQUE ? 'https://cliniquepro.cloud' : 'https://docupro.cloud',
   fields: ['structure', 'volume', ...(CLINIQUE ? ['need'] : []), 'role', 'name', 'company', 'email', 'phone'],
 };
 const submissionId = '123e4567-e89b-42d3-a456-426614174000';

@@ -95,7 +95,7 @@ describe("validation", () => {
     assert.equal(val.safeImage("javascript:alert(1)"), "");
     assert.equal(val.safeImage("//evil.com/x.png"), "");
     assert.equal(val.safeImage("/images/a.jpg"), "/images/a.jpg");
-    assert.equal(val.safeImage("https://cdn.example.com/a.jpg"), "https://cdn.example.com/a.jpg");
+    assert.equal(val.safeImage("https://cdn.test/a.jpg"), "https://cdn.test/a.jpg");
   });
 });
 
@@ -306,7 +306,7 @@ describe("fuseaux, authentification, e-mails, débit", () => {
     const ev = svc.upsertEventBySlug(demoEvent).event;
     const r = { ...base, fullName: "<b>Awa</b> K", reference: "EVT-AAAAAAAA", cancelToken: "tok" };
     for (const kind of ["confirmation", "waitlist", "cancellation", "reminder"]) {
-      const m = mail.renderEmail(kind, ev, r, "https://docupro.example");
+      const m = mail.renderEmail(kind, ev, r, "https://docupro.cloud");
       assert.ok(!m.html.includes("<b>Awa</b>"));
       assert.ok(m.text.includes("EVT-AAAAAAAA"));
     }
@@ -335,7 +335,7 @@ describe("choix du transport d'e-mail", () => {
     assert.equal(mail.emailTransport(), null);
     process.env.EVENTS_EMAIL_FROM = "evenements@example.ci";
     assert.equal(mail.emailTransport(), "resend");
-    Object.assign(process.env, { EVENTS_SMTP_HOST: "smtp.example.ci", EVENTS_SMTP_USER: "evenements@example.ci", EVENTS_SMTP_PASSWORD: "x" });
+    Object.assign(process.env, { EVENTS_SMTP_HOST: "smtp.test", EVENTS_SMTP_USER: "evenements@example.ci", EVENTS_SMTP_PASSWORD: "x" });
     assert.equal(mail.emailTransport(), "smtp");
     delete process.env.EVENTS_SMTP_PASSWORD;
     assert.equal(mail.emailTransport(), "resend");

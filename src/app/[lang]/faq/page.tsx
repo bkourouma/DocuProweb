@@ -9,8 +9,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/faq">): Pr
   return {
     title: { absolute: t("FAQ DocuPro : vos questions sur la GED et l'archivage", "DocuPro FAQ: your questions about EDM and archiving") },
     description: t(
-      "Docu-Archives, Docu-Courriers, numérisation par QR, conservation, sécurité, IA, hébergement, reprise des données : les réponses aux questions fréquentes sur DocuPro.",
-      "Docu-Archives, Docu-Courriers, QR-code scanning, retention, security, AI, hosting, data migration: answers to frequently asked questions about DocuPro.",
+      "Docu-Archives, Docu-Courriers, numérisation par lot, conservation, sécurité, IA, hébergement, reprise des données : les réponses aux questions fréquentes sur DocuPro.",
+      "Docu-Archives, Docu-Courriers, batch scanning, retention, security, AI, hosting, data migration: answers to frequently asked questions about DocuPro.",
     ),
     alternates: alternates(lang, "/faq"),
   };

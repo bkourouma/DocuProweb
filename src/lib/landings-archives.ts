@@ -22,7 +22,7 @@ export const landingsArchives: Landing[] = [
         items: [
           {
             title: "Docu-Archives",
-            text: "Intercalaires QR, acquisition par lot, indexation, recherche plein texte, fiche document, cycle de vie, prêt et communication, tableaux de bord du fonds.",
+            text: "Acquisition par lot, intercalaires QR comme repères papier, indexation, recherche plein texte, fiche document, cycle de vie, prêt et communication, tableaux de bord du fonds.",
           },
           {
             title: "Docu-Courriers",
@@ -37,8 +37,8 @@ export const landingsArchives: Landing[] = [
       {
         title: "Du papier au document retrouvable",
         paragraphs: [
-          "Le point de départ est souvent un fonds papier. Vous imprimez des feuilles à QR code, vous les glissez entre vos documents, puis vous numérisez le lot. DocuPro lit les QR, découpe le lot et reconnaît le texte. Vous indexez ensuite chaque document avec les métadonnées de son type.",
-          "Le détail du procédé est décrit dans la page [numérisation par intercalaires QR](/numerisation-par-qr-intercalaires). Une fois indexés, les documents se retrouvent par leur libellé, leur référence ou leur contenu grâce à la [recherche plein texte](/ocr-recherche-plein-texte).",
+          "Le point de départ est souvent un fonds papier. Vous numérisez le lot en PDF ; l'acquisition par lot fusionne les PDF en un seul document, sans OCR ni découpage, que vous indexez ensuite manuellement avec les métadonnées de son type. Des feuilles à QR code, que vous imprimez, servent de repères papier pour trier la pile.",
+          "Le détail est décrit dans la page [numérisation par lot et intercalaires QR](/numerisation-par-qr-intercalaires). Une fois indexés, les documents se retrouvent par leur libellé, leur référence ou leur texte OCR lorsqu'il existe, grâce à la [recherche plein texte](/ocr-recherche-plein-texte).",
         ],
       },
       {
@@ -284,7 +284,7 @@ export const landingsArchives: Landing[] = [
       },
       {
         q: "Peut-on archiver du papier avec DocuPro ?",
-        a: "Oui. Les documents papier sont numérisés par lot avec des intercalaires QR, puis indexés. Voir [numérisation par intercalaires QR](/numerisation-par-qr-intercalaires).",
+        a: "Oui. Les documents papier sont numérisés par lot, puis indexés ; des intercalaires QR peuvent servir de repères papier. Voir [numérisation par lot et intercalaires QR](/numerisation-par-qr-intercalaires).",
       },
       {
         q: "Que signifie « épuré » dans DocuPro ?",
@@ -299,19 +299,19 @@ export const landingsArchives: Landing[] = [
   },
   {
     slug: "numerisation-par-qr-intercalaires",
-    metaTitle: "Numérisation par lot avec intercalaires QR : méthode et étapes",
+    metaTitle: "Numérisation par lot et intercalaires QR : méthode et étapes",
     metaDescription:
-      "Numérisez vos archives par lot avec des feuilles A4 à QR code : lecture automatique, découpage du lot, OCR et indexation guidée en 4 étapes avec DocuPro.",
+      "Numérisez vos archives par lot avec DocuPro : intercalaires QR comme repères papier, fusion des PDF en un document et indexation guidée en 4 étapes.",
     eyebrow: "Numérisation par lot",
-    h1: "Numériser par lot avec des intercalaires QR",
+    h1: "Numériser par lot, avec des intercalaires QR comme repères papier",
     intro:
-      "Numériser un fonds papier document par document est long et propice aux erreurs de classement. Avec des intercalaires à QR code, vous numérisez en continu et DocuPro redécoupe le lot à votre place. Le résultat est ensuite pris en charge par la [recherche plein texte](/ocr-recherche-plein-texte).",
+      "Numériser un fonds papier document par document est long et propice aux erreurs de classement. Vous numérisez en continu, DocuPro fusionne les PDF du lot en un seul document que vous indexez ensuite, et des intercalaires à QR code servent de repères papier pour trier la pile. La [recherche plein texte](/ocr-recherche-plein-texte) affiche le texte OCR lorsqu'il existe.",
     sections: [
       {
         title: "Le principe",
         paragraphs: [
           "DocuPro génère des feuilles A4 portant un QR code, au format PDF à imprimer. Chaque feuille correspond à un élément : un type de document, un élément du plan de classement, un dossier ou une géolocalisation. Un séparateur vierge est aussi disponible.",
-          "Vous glissez les feuilles entre vos documents, vous numérisez le tout d'un seul tenant, puis vous envoyez le PDF. Les QR indiquent où commence chaque document et à quoi il se rattache.",
+          "Vous glissez les feuilles entre vos documents comme repères papier, vous numérisez, puis vous envoyez les PDF. L'écran d'acquisition travaille toujours sans intercalaire : les QR ne sont pas lus, tous les PDF du lot sont fusionnés en un seul document, sans OCR ni découpage. Le mode avec QR et OCR existe côté serveur, mais n'est pas proposé à l'écran. L'outil gratuit « intercalaires QR » (page /outils/intercalaires-qr) permet de générer les feuilles.",
         ],
       },
       {
@@ -319,7 +319,7 @@ export const landingsArchives: Landing[] = [
         items: [
           {
             title: "1. Destination",
-            text: "Vous choisissez le mode (sans intercalaire, ou avec intercalaires QR et OCR), le type de document, puis le dossier, le plan de classement et la confidentialité, préremplis par le paramétrage du type et modifiables.",
+            text: "Vous choisissez le type de document, puis le dossier, le plan de classement et la confidentialité, préremplis par le paramétrage du type et modifiables.",
           },
           {
             title: "2. Fichiers",
@@ -327,7 +327,7 @@ export const landingsArchives: Landing[] = [
           },
           {
             title: "3. Traitement",
-            text: "Le traitement du lot suit le mode choisi à l'étape 1. Avec intercalaires, DocuPro lit les QR, découpe le lot et applique l'OCR. Sa progression est suivie à l'écran et il peut être relancé.",
+            text: "DocuPro fusionne tous les PDF du lot en un seul document, sans OCR ni découpage. Sa progression est suivie à l'écran et le traitement peut être relancé.",
           },
           {
             title: "4. Indexation",
@@ -354,8 +354,8 @@ export const landingsArchives: Landing[] = [
     ],
     faq: [
       {
-        q: "Faut-il obligatoirement des intercalaires ?",
-        a: "Non. L'assistant propose un mode sans intercalaire. Les intercalaires servent à découper automatiquement un lot contenant plusieurs documents.",
+        q: "Faut-il des intercalaires ?",
+        a: "Non. L'assistant travaille toujours sans intercalaire. Les intercalaires restent des repères papier que vous pouvez générer et imprimer.",
       },
       {
         q: "Que peut représenter un QR code ?",
@@ -382,19 +382,19 @@ export const landingsArchives: Landing[] = [
   },
   {
     slug: "ocr-recherche-plein-texte",
-    metaTitle: "OCR et recherche plein texte dans vos archives numérisées",
+    metaTitle: "Texte OCR et recherche plein texte dans vos archives",
     metaDescription:
-      "Retrouvez un document par son contenu : OCR des numérisations, recherche plein texte, filtres avancés, tri et export Excel, CSV, PDF ou Word avec DocuPro.",
+      "Retrouvez un document par son contenu : texte OCR consultable, recherche plein texte, filtres avancés, tri et export Excel, CSV, PDF ou Word avec DocuPro.",
     eyebrow: "Recherche documentaire",
-    h1: "OCR et recherche plein texte : retrouver un document par son contenu",
+    h1: "Texte OCR et recherche plein texte : retrouver un document",
     intro:
-      "Un scan est une image : sans reconnaissance de caractères, son texte reste invisible pour la recherche. L'OCR le rend lisible par la machine. Dans DocuPro, le texte reconnu alimente la recherche, à côté du libellé et de la référence. Les lots se préparent avec des [intercalaires QR](/numerisation-par-qr-intercalaires).",
+      "Un scan est une image : sans reconnaissance de caractères, son texte reste invisible pour la recherche. L'OCR le rend lisible par la machine. Dans DocuPro, la recherche affiche le texte OCR lorsqu'il existe, à côté du libellé et de la référence. L'acquisition par lot, elle, ne lance pas d'OCR à l'écran. Les lots se repèrent avec des [intercalaires QR](/numerisation-par-qr-intercalaires).",
     sections: [
       {
         title: "Ce que la recherche interroge",
         paragraphs: [
           "La recherche plein texte porte sur le libellé du document, sa référence et le texte issu de l'OCR. Vous pouvez donc retrouver un document dont vous ne connaissez qu'une phrase ou un nom cité dans le corps du texte.",
-          "Dans l'assistant d'acquisition, l'OCR s'applique au mode avec intercalaires, en même temps que la lecture des QR et le découpage du lot.",
+          "Dans l'assistant d'acquisition actuel, aucun OCR n'est lancé : le lot est fusionné en un seul document, indexé manuellement. Le mode QR et OCR existe côté serveur, mais n'est pas proposé à l'écran.",
         ],
       },
       {

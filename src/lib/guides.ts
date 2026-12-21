@@ -100,7 +100,7 @@ const choisirGed: Guide = {
           head: ["Critère", "Question à poser", "Ce que vous devez voir"],
           rows: [
             ["Classement", "Peut-on organiser les documents en arbre, avec des types de document et des champs propres à chaque type ?", "Un plan de classement et des dossiers paramétrables sans développement"],
-            ["Numérisation", "Comment entre un lot de documents papier ? Faut-il tout saisir à la main ?", "Un téléversement, une reconnaissance de texte (OCR) et une étape d'indexation"],
+            ["Numérisation", "Comment entre un lot de documents papier ? Faut-il tout saisir à la main ?", "Un téléversement des PDF, une étape d'indexation et une recherche qui exploite le texte OCR lorsqu'il existe"],
             ["Recherche", "Retrouve-t-on un document par son contenu et par ses métadonnées ?", "Une recherche plein texte et des filtres avancés"],
             ["Droits d'accès", "Qui voit quoi, et peut-on aller jusqu'au document ?", "Des droits par type de document, par document et des niveaux de confidentialité"],
             ["Traçabilité", "Sait-on qui a fait quoi, et peut-on vérifier qu'un document n'a pas été modifié ?", "Un historique des actions et une vérification d'intégrité"],
@@ -140,7 +140,7 @@ const choisirGed: Guide = {
         },
         {
           type: "p",
-          text: "Notre guide sur la [numérisation par lot avec intercalaires QR](/guides/numeriser-par-lot-qr-bonnes-pratiques) détaille ces étapes, et la page [OCR et recherche plein texte](/ocr-recherche-plein-texte) explique ce que la recherche couvre.",
+          text: "Notre guide sur la [numérisation par lot et intercalaires QR](/guides/numeriser-par-lot-qr-bonnes-pratiques) détaille ces étapes, et la page [OCR et recherche plein texte](/ocr-recherche-plein-texte) explique ce que la recherche couvre.",
         },
       ],
     },
@@ -455,15 +455,15 @@ const planClassement: Guide = {
 
 const numerisationQr: Guide = {
   slug: "numeriser-par-lot-qr-bonnes-pratiques",
-  metaTitle: "Numériser par lot avec intercalaires QR : bonnes pratiques",
+  metaTitle: "Numériser par lot et intercalaires QR : bonnes pratiques",
   metaDescription:
-    "Préparer, numériser, passer en OCR, indexer et valider un lot avec des intercalaires QR : étapes, contrôles et erreurs courantes à éviter.",
-  h1: "Numériser par lot avec intercalaires QR : de la préparation à la validation",
+    "Préparer, numériser, indexer et valider un lot de PDF, avec des intercalaires QR comme repères papier : étapes, contrôles et erreurs courantes.",
+  h1: "Numériser par lot : de la préparation à la validation, avec des intercalaires QR comme repères",
   eyebrow: "Guide numérisation",
   summary:
-    "Les bonnes pratiques pour numériser un lot avec des intercalaires QR : préparation du papier, scan, OCR, indexation et validation.",
+    "Les bonnes pratiques pour numériser un lot : préparation du papier, repères par intercalaires QR, scan, indexation et validation.",
   intro:
-    "Numériser des documents un par un est lent et source d'erreurs. Le traitement par lot avec des feuilles intercalaires à QR code permet de scanner une pile entière d'un seul geste, puis de laisser l'application découper et reconnaître le contenu. La qualité du résultat dépend surtout de la préparation en amont. Ce guide suit le déroulement complet : préparer, numériser, laisser passer l'OCR, indexer et valider. Pour la présentation de la fonction, voyez la page [numérisation par intercalaires QR](/numerisation-par-qr-intercalaires).",
+    "Numériser des documents un par un est lent et source d'erreurs. Le traitement par lot permet de scanner une pile entière d'un seul geste : l'application fusionne les PDF du lot en un seul document, que vous indexez ensuite à la main. Les feuilles intercalaires à QR code, que l'on génère et imprime, restent de précieux repères papier pour trier et contrôler la pile. La qualité du résultat dépend surtout de la préparation en amont. Ce guide suit le déroulement complet : préparer, numériser, indexer et valider. Pour la présentation de la fonction, voyez la page [numérisation par intercalaires QR](/numerisation-par-qr-intercalaires).",
   published: "2026-12-21",
   updated: "2026-12-21",
   sections: [
@@ -477,11 +477,11 @@ const numerisationQr: Guide = {
         },
         {
           type: "p",
-          text: "Vous glissez ces intercalaires dans la pile de documents papier, puis vous numérisez le tout en un seul fichier. À l'envoi, l'application lit les QR codes, découpe le lot en documents distincts et lance la reconnaissance de texte (OCR). Le type, le dossier et le plan de classement portés par l'intercalaire servent de point de départ à l'indexation.",
+          text: "Vous glissez ces intercalaires dans la pile de documents papier pour repérer où commence chaque série, puis vous numérisez le tout. À l'envoi, l'écran d'acquisition travaille sans intercalaire : les QR codes ne sont pas lus, tous les PDF du lot sont fusionnés en un seul document, sans OCR ni découpage. Vous indexez ensuite ce document manuellement.",
         },
         {
           type: "note",
-          text: "L'acquisition par lot propose deux modes : sans intercalaire, ou avec intercalaires. Le second est celui qui découpe automatiquement le lot à partir des QR codes.",
+          text: "L'écran d'acquisition par lot fonctionne toujours sans intercalaire. Le mode avec lecture des QR codes et OCR existe côté serveur, mais il n'est pas proposé à l'écran. Les intercalaires servent donc de repères papier, et l'outil gratuit « intercalaires QR » (page /outils/intercalaires-qr) permet de les générer.",
         },
       ],
     },
@@ -498,10 +498,10 @@ const numerisationQr: Guide = {
           items: [
             { title: "Triez par type et par dossier.", text: "Regroupez les documents de même nature : l'intercalaire d'un type s'applique alors à toute une série." },
             { title: "Retirez les agrafes et les trombones.", text: "Ils bloquent le chargeur et abîment les feuilles." },
-            { title: "Dépliez, lissez, réparez.", text: "Les pages froissées ou déchirées passent mal et se lisent mal à l'OCR." },
+            { title: "Dépliez, lissez, réparez.", text: "Les pages froissées ou déchirées passent mal et se lisent mal, y compris pour un éventuel texte OCR." },
             { title: "Repérez les formats particuliers.", text: "Pages petites, papiers fins, recto verso, annexes : traitez-les à part ou signalez-les." },
             { title: "Imprimez les intercalaires.", text: "Générez les feuilles utiles, imprimez-les sur du papier ordinaire et gardez-en un stock par type fréquent." },
-            { title: "Placez chaque intercalaire en tête de série.", text: "Vérifiez qu'il est bien orienté et que le QR code est propre et non plié." },
+            { title: "Placez chaque intercalaire en tête de série.", text: "Vérifiez qu'il est bien orienté, propre et non plié." },
           ],
         },
       ],
@@ -512,7 +512,7 @@ const numerisationQr: Guide = {
       blocks: [
         {
           type: "p",
-          text: "Choisissez un réglage et gardez-le pour tout un chantier. Une résolution suffisante pour que le texte reste lisible, un format PDF, et le mode couleur ou niveaux de gris selon l'usage. Évitez de changer de paramètres entre deux lots : les résultats de l'OCR deviennent imprévisibles.",
+          text: "Choisissez un réglage et gardez-le pour tout un chantier. Une résolution suffisante pour que le texte reste lisible, un format PDF, et le mode couleur ou niveaux de gris selon l'usage. Évitez de changer de paramètres entre deux lots : la lisibilité des documents devient inégale.",
         },
         { type: "h3", text: "Deux manières d'envoyer les fichiers" },
         {
@@ -524,7 +524,7 @@ const numerisationQr: Guide = {
         },
         {
           type: "p",
-          text: "Faites un petit lot d'essai avant de lancer la pile entière : trois ou quatre documents suffisent pour vérifier la lisibilité et la lecture des QR codes.",
+          text: "Faites un petit lot d'essai avant de lancer la pile entière : trois ou quatre documents suffisent pour vérifier la lisibilité.",
         },
       ],
     },
@@ -534,22 +534,22 @@ const numerisationQr: Guide = {
       blocks: [
         {
           type: "p",
-          text: "L'acquisition par lot se déroule en quatre étapes : destination, fichiers, traitement et indexation. À chacune correspond un contrôle simple.",
+          text: "L'acquisition par lot se déroule en quatre étapes : destination, fichiers, traitement et indexation. L'écran travaille sans intercalaire. À chacune correspond un contrôle simple.",
         },
         {
           type: "table",
           caption: "Les quatre étapes de l'acquisition par lot",
           head: ["Étape", "Ce que vous faites", "Ce que vous contrôlez"],
           rows: [
-            ["Destination", "Vous choisissez le mode (avec ou sans intercalaire) et la destination", "Que le mode correspond bien à la préparation du papier"],
+            ["Destination", "Vous choisissez la destination du lot", "Que la destination correspond bien au contenu du lot"],
             ["Fichiers", "Vous téléversez les PDF numérisés", "Que tous les fichiers du lot sont présents et complets"],
-            ["Traitement", "L'application lit les QR codes, découpe le lot et lance l'OCR", "Que le nombre de documents obtenus correspond à ce que vous attendiez"],
+            ["Traitement", "L'application fusionne tous les PDF du lot en un seul document, sans OCR ni découpage", "Que le document obtenu contient bien toutes les pages attendues"],
             ["Indexation", "Vous complétez et validez les champs de chaque document", "Que les champs sont exacts avant validation"],
           ],
         },
         {
           type: "p",
-          text: "Si le traitement d'un lot ne donne pas le résultat attendu, par exemple après un problème de scan corrigé, vous pouvez relancer le traitement. La reconnaissance du texte permet ensuite la [recherche plein texte](/ocr-recherche-plein-texte) dans le contenu des documents.",
+          text: "Si le traitement d'un lot ne donne pas le résultat attendu, par exemple après un problème de scan corrigé, vous pouvez relancer le traitement. La recherche affiche le « texte OCR » lorsqu'il existe : voir la page [OCR et recherche plein texte](/ocr-recherche-plein-texte).",
         },
       ],
     },
@@ -565,7 +565,7 @@ const numerisationQr: Guide = {
           type: "ul",
           items: [
             { title: "Champs communs.", text: "Utilisez l'option « appliquer les champs communs à tous les documents » quand plusieurs documents partagent une même valeur, par exemple un service ou un dossier." },
-            { title: "Contrôle visuel.", text: "Comparez chaque champ avec le document affiché. L'OCR aide, il ne dispense pas de vérifier." },
+            { title: "Contrôle visuel.", text: "Comparez chaque champ avec le document affiché. L'indexation est manuelle : rien ne dispense de vérifier." },
             { title: "Validation.", text: "Vous validez un document à la fois, ou tout le lot quand vous êtes sûr de vous." },
           ],
         },
@@ -582,9 +582,9 @@ const numerisationQr: Guide = {
         {
           type: "ul",
           items: [
-            { title: "Intercalaire plié ou mal imprimé.", text: "Le QR code n'est plus lu et deux documents se retrouvent fusionnés. Imprimez nets, remplacez les feuilles abîmées." },
-            { title: "Lot mélangé.", text: "Des types différents sans intercalaire entre eux sont rattachés au mauvais type. Un intercalaire par changement de type évite cette erreur." },
-            { title: "Scan de mauvaise qualité.", text: "Un texte flou ou une page de travers dégrade la reconnaissance et la recherche. Contrôlez les premières pages." },
+            { title: "Intercalaire plié ou mal imprimé.", text: "Le repère devient illisible et vous perdez la limite entre deux séries. Imprimez nets, remplacez les feuilles abîmées." },
+            { title: "Lot mélangé.", text: "Des types différents sans repère entre eux sont indexés avec le mauvais type. Un intercalaire par changement de type, comme repère papier, évite cette erreur." },
+            { title: "Scan de mauvaise qualité.", text: "Un texte flou ou une page de travers dégrade la lisibilité et la recherche. Contrôlez les premières pages." },
             { title: "Pas de lot d'essai.", text: "Découvrir un problème au dixième carton coûte cher. Testez petit." },
             { title: "Valider sans lire.", text: "Une erreur validée se retrouve ensuite dans la recherche. Prenez le temps de relire les champs importants." },
           ],
@@ -598,8 +598,8 @@ const numerisationQr: Guide = {
   ],
   faq: [
     {
-      q: "Faut-il obligatoirement des intercalaires pour numériser par lot ?",
-      a: "Non. L'acquisition par lot offre deux modes : sans intercalaire ou avec intercalaires. Les intercalaires servent à découper automatiquement un lot et à préremplir l'indexation.",
+      q: "Faut-il des intercalaires pour numériser par lot ?",
+      a: "Non. L'écran d'acquisition travaille toujours sans intercalaire : tous les PDF d'un lot sont fusionnés en un seul document, sans OCR ni découpage, puis indexés manuellement. Les intercalaires restent des repères papier utiles pour trier la pile.",
     },
     {
       q: "Que représente un intercalaire QR ?",
@@ -611,17 +611,17 @@ const numerisationQr: Guide = {
     },
     {
       q: "L'OCR est-il fiable à cent pour cent ?",
-      a: "Non, aucune reconnaissance de texte ne l'est. La qualité du scan joue beaucoup. C'est pourquoi l'indexation comporte une étape de contrôle visuel avant validation.",
+      a: "Non, aucune reconnaissance de texte ne l'est, et l'acquisition par lot ne lance pas d'OCR à l'écran. Quand un texte OCR existe, la recherche l'affiche. L'indexation comporte une étape de contrôle visuel avant validation.",
     },
     {
       q: "Que faire si le traitement d'un lot échoue ou paraît incorrect ?",
-      a: "Vérifiez d'abord la qualité du scan et la présence des intercalaires. Vous pouvez ensuite relancer le traitement du lot depuis l'application.",
+      a: "Vérifiez d'abord la qualité du scan et l'ordre des pages. Vous pouvez ensuite relancer le traitement du lot depuis l'application.",
     },
   ],
   related: ["plan-de-classement-et-metadonnees", "calendrier-conservation-dua-sort-final"],
   productLinks: [
-    { label: "Numérisation par intercalaires QR", href: "/numerisation-par-qr-intercalaires", text: "La fonction en détail : feuilles QR, assistant en quatre étapes, agent de numérisation." },
-    { label: "OCR et recherche plein texte", href: "/ocr-recherche-plein-texte", text: "Retrouver un document par son contenu après la reconnaissance du texte." },
+    { label: "Numérisation par intercalaires QR", href: "/numerisation-par-qr-intercalaires", text: "Les feuilles QR comme repères papier, l'assistant en quatre étapes et l'agent de numérisation." },
+    { label: "OCR et recherche plein texte", href: "/ocr-recherche-plein-texte", text: "Retrouver un document par son contenu, texte OCR compris lorsqu'il existe." },
     { label: "Tarifs", href: "/tarifs", text: "Les conditions pour équiper votre organisation." },
   ],
   cta: {

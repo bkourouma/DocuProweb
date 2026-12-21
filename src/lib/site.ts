@@ -2,8 +2,8 @@
 
 import { defaultLocale, type Locale } from "./i18n";
 
-// Domaine du site : constante unique, à remplacer par le vrai domaine à la mise en ligne (docupro.example est un placeholder).
-export const SITE_DOMAIN = "docupro.example";
+// Domaine public du site (docupro.cloud) : constante unique ; ne pas le réécrire en dur ailleurs.
+export const SITE_DOMAIN = "docupro.cloud";
 export const SITE_URL = `https://${SITE_DOMAIN}`;
 export const APP_LOGIN_URL = `https://app.${SITE_DOMAIN}/login`;
 

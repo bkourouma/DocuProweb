@@ -19,8 +19,9 @@ export const frenchOnlyPaths = [
   "/dematerialisation-administration",
 ];
 
-// Rubriques entières en français seulement (toutes leurs sous-pages) : le wiki des fonctionnalités et les guides.
-export const frenchOnlyPrefixes = ["/wiki", "/guides", "/evenements"];
+// Rubriques entières en français seulement (toutes leurs sous-pages) : les guides et les événements.
+// Le wiki des fonctionnalités et la FAQ sont bilingues.
+export const frenchOnlyPrefixes = ["/guides", "/evenements"];
 
 export const isFrenchOnly = (path: string) =>
   frenchOnlyPaths.includes(path) || frenchOnlyPrefixes.some((p) => path === p || path.startsWith(`${p}/`));

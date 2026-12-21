@@ -379,7 +379,7 @@ export const landingsCourriers: Landing[] = [
       {
         title: "La chaîne de dématérialisation",
         items: [
-          { title: "Numériser", text: "L'acquisition par lot reçoit des PDF numérisés. Avec des intercalaires QR, l'application lit les QR, découpe le lot et lance l'OCR. L'agent de numérisation, optionnel, surveille un dossier du poste de scan." },
+          { title: "Numériser", text: "L'acquisition par lot reçoit des PDF numérisés. L'écran travaille sans intercalaire : les PDF d'un lot sont fusionnés en un seul document, sans OCR ni découpage, puis indexés manuellement. L'agent de numérisation, optionnel, surveille un dossier du poste de scan." },
           { title: "Indexer", text: "Chaque document reçoit des métadonnées définies selon son type : texte, nombre entier, date, texte long, oui/non ou liste de valeurs. L'indexation s'appuie sur une visionneuse PDF." },
           { title: "Faire circuler", text: "Pour le courrier, l'enregistrement, le contrôle, l'imputation et la validation organisent la circulation entre agents. Pour les archives, le prêt et la communication encadrent la sortie d'un document." },
           { title: "Archiver", text: "Les documents sont classés dans un plan de classement et des dossiers, avec une règle de conservation par type, un contrôle d'intégrité et un historique des actions." },

@@ -180,7 +180,7 @@ function RoleVisual({ id }: { id: RoleId }) {
     );
   }
 
-  if (id === "comptable") {
+  if (id === "numerisation") {
     type Status = "indexed" | "toIndex" | "validated" | "processing";
     const rows: [string, string, string, Status][] = [
       ["2026-0001", t("Marché", "Contract award"), "12", "indexed"],
@@ -195,7 +195,7 @@ function RoleVisual({ id }: { id: RoleId }) {
       processing: { label: t("Traitement en cours", "Processing"), tone: "bg-slate-100 text-slate-600" },
     };
     const actions = [
-      { Icon: Layers, title: t("Intercalaires A4 à QR", "A4 QR separator sheets"), sub: t("Par type, plan de classement ou dossier", "By type, classification plan or folder") },
+      { Icon: Layers, title: t("Intercalaires A4 à QR", "A4 QR separator sheets"), sub: t("Repères papier par type, plan de classement ou dossier", "Paper markers by type, classification plan or folder") },
       { Icon: FileText, title: t("Appliquer les champs communs", "Apply shared fields"), sub: t("Service, type, date pour tout le lot", "Department, type, date for the whole batch") },
     ];
     return (
@@ -257,7 +257,7 @@ function RoleVisual({ id }: { id: RoleId }) {
     );
   }
 
-  if (id === "gestionnaire" || id === "proprietaire" || id === "locataire" || id === "coproprietaire") {
+  if (id === "archiviste" || id === "agent" || id === "demandeur" || id === "administrateur") {
     return <ListVisual id={id} />;
   }
 
@@ -345,13 +345,13 @@ function RoleVisual({ id }: { id: RoleId }) {
   );
 }
 
-type ListId = "gestionnaire" | "proprietaire" | "locataire" | "coproprietaire";
+type ListId = "archiviste" | "agent" | "demandeur" | "administrateur";
 
 // Aperçu d'un écran de travail : liste d'éléments avec statut
 function ListVisual({ id }: { id: ListId }) {
   const { t } = useI18n();
   const views: Record<ListId, { title: string; rows: [string, string, string, string][] }> = {
-    gestionnaire: {
+    archiviste: {
       title: t("À traiter aujourd'hui", "To do today"),
       rows: [
         [t("DUA expirée", "Retention period expired"), t("Dossier de marché", "Contract award file"), t("À examiner", "To review"), "bg-amber-50 text-amber-700"],
@@ -360,7 +360,7 @@ function ListVisual({ id }: { id: ListId }) {
         [t("Plan de classement", "Classification plan"), t("Nouvelle rubrique", "New heading"), t("Modifiée", "Modified"), "bg-emerald-50 text-emerald-700"],
       ],
     },
-    proprietaire: {
+    agent: {
       title: t("Mon parapheur", "My work tray"),
       rows: [
         [t("Courrier à traiter", "Mail to process"), t("Réf. 2026/0142 · échéance J-3", "Ref. 2026/0142 · due in 3 days"), t("J-3", "D-3"), "bg-amber-50 text-amber-700"],
@@ -369,7 +369,7 @@ function ListVisual({ id }: { id: ListId }) {
         [t("Courrier traité", "Mail processed"), t("Réf. 2026/0121", "Ref. 2026/0121"), t("Traité", "Done"), "bg-emerald-50 text-emerald-700"],
       ],
     },
-    locataire: {
+    demandeur: {
       title: t("Mes documents communiqués", "My shared documents"),
       rows: [
         [t("Document communiqué", "Document shared"), t("Contrat · retour attendu", "Contract · return expected"), t("Retour attendu", "Return expected"), "bg-amber-50 text-amber-700"],
@@ -378,7 +378,7 @@ function ListVisual({ id }: { id: ListId }) {
         [t("Historique", "History"), t("Communications précédentes", "Previous communications"), t("À consulter", "To view"), "bg-slate-100 text-slate-600"],
       ],
     },
-    coproprietaire: {
+    administrateur: {
       title: t("Rôles et droits", "Roles and rights"),
       rows: [
         [t("Rôle", "Role"), t("Archiviste · menus autorisés", "Archivist · allowed menus"), t("Actif", "Active"), "bg-emerald-50 text-emerald-700"],

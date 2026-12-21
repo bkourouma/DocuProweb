@@ -31,9 +31,12 @@ function linksOf(value: unknown, out: string[] = []): string[] {
   return out;
 }
 
+// Outils et wiki : bilingues ; leurs routes exactes sont contrôlées par tests/unit/internal-links.test.ts.
+const isToolOrWiki = (path: string) => /^\/outils(\/[a-z-]+)?$/.test(path) || /^\/wiki(\/[a-z-]+){0,2}$/.test(path);
+
 const isValid = (path: string) => {
   const [, a, b] = path.split("/");
-  if (staticRoutes.includes(path)) return true;
+  if (staticRoutes.includes(path) || isToolOrWiki(path)) return true;
   if (a === "guides") return guideSlugs.includes(b);
   if (a === "blog") return postSlugs.includes(b);
   return landingSlugs.includes(path.slice(1));
@@ -82,7 +85,7 @@ describe("liens internes", () => {
   it("les textes anglais du blog ne visent aucune page en français seulement", () => {
     for (const p of posts) {
       for (const link of linksOf(p.en)) {
-        const ok = bilingualRoutes.includes(link) || (link.startsWith("/blog/") && postSlugs.includes(link.slice(6)));
+        const ok = bilingualRoutes.includes(link) || isToolOrWiki(link) || (link.startsWith("/blog/") && postSlugs.includes(link.slice(6)));
         assert.ok(ok, `blog ${p.slug} (en) : lien vers une page non bilingue ${link}`);
       }
     }

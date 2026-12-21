@@ -50,14 +50,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...page("/outils", 0.8),
     ...page("/versions", 0.5, "monthly", latestRelease),
     ...tools.flatMap((t) => page(`/outils/${t.slug}`, 0.7)),
-    // Pages thématiques et FAQ : en français seulement
-    ...["/faq", ...landings.map((l) => `/${l.slug}`)].map((path) => ({ url: url(path), ...dated(path), changeFrequency: "monthly" as const, priority: 0.8 })),
-    // Wiki des fonctionnalités : en français seulement, sans date (aucune date fiable par page)
+    // FAQ : bilingue
+    ...page("/faq", 0.8),
+    // Pages thématiques : en français seulement
+    ...landings.map((l) => `/${l.slug}`).map((path) => ({ url: url(path), ...dated(path), changeFrequency: "monthly" as const, priority: 0.8 })),
+    // Wiki des fonctionnalités : français et anglais, sans date (aucune date fiable par page)
     ...[
       { path: "/wiki", priority: 0.8 },
       ...wikiDomains.map((d) => ({ path: wikiHref(d.slug), priority: 0.7 })),
       ...allFeatures.map(({ domain, feature }) => ({ path: wikiHref(domain.slug, feature.slug), priority: 0.6 })),
-    ].map(({ path, priority }) => ({ url: url(path), changeFrequency: "monthly" as const, priority })),
+    ].flatMap(({ path, priority }) => page(path, priority)),
     // Guides : en français seulement, datés de la dernière mise à jour réelle de chaque article
     {
       url: url(guideHref()),
