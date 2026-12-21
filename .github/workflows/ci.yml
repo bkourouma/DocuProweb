@@ -1,0 +1,83 @@
+# Intégration continue du site vitrine DocuPro Web.
+# Aucun secret : les routes API lisent OPENROUTER_* et N8N_WEBHOOK_URL à
+# l'exécution, le build n'en a pas besoin. Tests unitaires légers (node --test, sans
+# dépendance : consentement GA4, bandeau, politique de confidentialité), puis types, lint,
+# contrôle du comparatif et build.
+#
+# Ce workflow tourne sur chaque pull request et chaque poussée sur main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Une PR mise à jour annule sa vérification précédente.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Vérifications
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      GIT_COMMIT_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Même version majeure que l'image de production (Dockerfile : node:24-alpine).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      # « npm install » plutôt que « npm ci » : le lockfile généré sous Windows
+      # omet des dépendances optionnelles Linux (voir Dockerfile).
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+
+      # Sur un checkout neuf, tsc échoue sans ces deux fichiers générés (ignorés
+      # par git) : knowledge.generated.ts (importé par le prompt de l'assistant)
+      # et les types de routes de Next 16 (PageProps, LayoutProps, next-env.d.ts).
+      - name: Générer la base de connaissances et les types de routes
+        run: |
+          node scripts/build-knowledge.mjs
+          npx next typegen
+
+      - name: Tests unitaires
+        run: npm test
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Traduction du comparatif
+        run: node scripts/check-comparatif-en.mjs
+
+      # Longueur des balises, unicité, liens et FAQ des pages thématiques (voir docs/seo/regles-editoriales.md).
+      - name: Pages thématiques
+        run: node scripts/check-landings.mjs
+
+      # prebuild génère src/lib/assistant/knowledge.generated.ts
+      - name: Build
+        run: npm run build
+
+      # Exécuter le serveur réellement construit avec une valeur runtime
+      # différente prouve que l'attestation est figée dans l'artefact.
+      - name: Vérifier le SHA du serveur standalone construit
+        shell: bash
+        run: |
+          set -euo pipefail
+          GIT_COMMIT_SHA=ffffffffffffffffffffffffffffffffffffffff HOSTNAME=127.0.0.1 PORT=3099 \
+            node .next/standalone/server.js > "$RUNNER_TEMP/docupro-sha-server.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node scripts/check-deployed-sha.mjs http://127.0.0.1:3099/ "$GITHUB_SHA"
+

@@ -1,0 +1,40 @@
+{
+  "name": "docupro-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/build-knowledge.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/build-knowledge.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "events:seed": "node scripts/seed-events.ts",
+    "events:purge": "node scripts/purge-events.ts"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "framer-motion": "^13.5.1",
+    "gsap": "^3.15.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.82.0",
+    "next": "16.3.6",
+    "nodemailer": "^6.10.1",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^24.19.4",
+    "@types/nodemailer": "^8.0.2",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
