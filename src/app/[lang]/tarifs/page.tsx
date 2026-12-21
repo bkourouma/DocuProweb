@@ -12,10 +12,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/tarifs">):
   if (!hasLocale(lang)) return {};
   const t = translator(lang);
   return {
-    title: t("Tarifs | DocuPro", "Pricing | DocuPro"),
+    title: t("Offres et devis | DocuPro", "Offers and quotes | DocuPro"),
     description: t(
-      "Les tarifs DocuPro en FCFA HT/mois pour Docu-Archives et Docu-Courriers : estimez votre abonnement et réservez une démonstration.",
-      "DocuPro pricing in FCFA excl. VAT/month for Docu-Archives and Docu-Courriers: estimate your subscription and book a demo.",
+      "Docu-Archives, Docu-Courriers ou les deux réunis : offres par périmètre, critères de dimensionnement et options. Devis établi après démonstration et cadrage.",
+      "Docu-Archives, Docu-Courriers or both together: offers by scope, sizing criteria and options. Quote drawn up after a demo and scoping.",
     ),
     alternates: alternates(lang, "/tarifs"),
   };
@@ -28,10 +28,10 @@ export default async function TarifsPage() {
       <Navbar />
       <SoftwareJsonLd />
       <main>
-        <PageHero eyebrow={t("Tarifs", "Pricing")} title={t("Des tarifs clairs, en FCFA.", "Clear pricing, in FCFA.")}>
+        <PageHero eyebrow={t("Offres", "Offers")} title={t("Une offre sur devis, adaptée à votre besoin.", "A quoted offer, tailored to your needs.")}>
           {t(
-            "Organisations, administrations ou cabinets : choisissez votre formule, estimez votre abonnement en quelques secondes, et réservez une démonstration.",
-            "Organizations, administrations or firms: pick your plan, estimate your subscription in seconds, and book a demo.",
+            "Choisissez votre périmètre (archives, courrier ou les deux), découvrez comment nous dimensionnons l'offre, puis demandez une démonstration pour obtenir votre devis.",
+            "Choose your scope (archives, mail or both), see how we size the offer, then request a demo to get your quote.",
           )}
         </PageHero>
         <Pricing comparisonOpen />

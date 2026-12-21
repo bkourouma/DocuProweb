@@ -16,7 +16,7 @@ export default async function NotFound() {
   const { locale, t } = await getI18n();
   const links = [
     { href: "/", label: t("Accueil", "Home"), text: t("Découvrir la GED / SAE", "Discover the document management suite") },
-    { href: "/tarifs", label: t("Tarifs", "Pricing"), text: t("Les packs et le simulateur", "Packs and price simulator") },
+    { href: "/tarifs", label: t("Tarifs", "Pricing"), text: t("Les offres, sur devis", "Our offers, on quote") },
     { href: "/outils", label: t("Outils gratuits", "Free tools"), text: t("Quittances, baux, calculateurs", "Rent receipts, leases, calculators") },
     { href: "/contact", label: "Contact", text: t("Réserver une démonstration", "Book a demo") },
   ];
