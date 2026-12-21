@@ -1,0 +1,126 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { FinalCta } from "@/components/final-cta";
+import { JsonLd } from "@/components/json-ld";
+import { Navbar } from "@/components/navbar";
+import { PageHero } from "@/components/page-hero";
+import { WikiLink, WikiText } from "@/components/wiki/wiki-link";
+import { breadcrumbLd, ModuleChips, StatusBadge, WikiBreadcrumb, WikiCta } from "@/components/wiki/wiki-ui";
+import { alternates, hasLocale, localizeHref, locales, ogLocale, translator } from "@/lib/i18n";
+import { actionAnchor, wikiFor, wikiHref } from "@/lib/wiki";
+import { wikiMetaTitle } from "@/lib/wiki/meta-title";
+
+// Une page par domaine et par langue, générée au build.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return locales.flatMap((lang) => wikiFor(lang).domains.map((d) => ({ lang, domaine: d.slug })));
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/wiki/[domaine]">): Promise<Metadata> {
+  const { lang, domaine } = await params;
+  if (!hasLocale(lang)) return {};
+  const d = wikiFor(lang).domainBySlug(domaine);
+  if (!d) return {};
+  const title = wikiMetaTitle(d.metaTitle);
+  return {
+    title: { absolute: title },
+    description: d.summary,
+    alternates: alternates(lang, wikiHref(d.slug)),
+    openGraph: { title, description: d.summary, url: localizeHref(lang, wikiHref(d.slug)), locale: ogLocale[lang] },
+  };
+}
+
+export default async function WikiDomainPage({ params }: PageProps<"/[lang]/wiki/[domaine]">) {
+  const { lang, domaine } = await params;
+  if (!hasLocale(lang)) notFound();
+  const wiki = wikiFor(lang);
+  const d = wiki.domainBySlug(domaine);
+  if (!d) notFound();
+  const t = translator(lang);
+
+  const crumbs = [
+    { label: "Wiki", href: "/wiki" },
+    { label: d.title, href: wikiHref(d.slug) },
+  ];
+  const others = wiki.domains.filter((x) => x.slug !== d.slug);
+
+  return (
+    <>
+      <Navbar />
+      <JsonLd data={{ "@context": "https://schema.org", ...breadcrumbLd(crumbs, lang) }} />
+      <main className="bg-paper">
+        <PageHero eyebrow={t("Wiki des fonctionnalités", "Feature wiki")} title={d.title}>
+          <p>
+            <WikiText text={d.intro} linkClassName="font-medium text-white underline underline-offset-2 hover:text-mint-400" />
+          </p>
+        </PageHero>
+
+        <div className="mx-auto max-w-6xl px-5 py-10 md:py-16">
+          <WikiBreadcrumb items={crumbs} locale={lang} />
+
+          <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2">
+            {d.features.map((f) => (
+              <article key={f.slug} className="flex min-w-0 flex-col rounded-[22px] bg-white p-5 ring-1 ring-ink-900/[0.07] sm:p-6 md:p-7">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <h2 className="font-display text-xl font-bold tracking-tight">
+                    <WikiLink href={wikiHref(d.slug, f.slug)} className="hover:text-brand-600">
+                      {f.title}
+                    </WikiLink>
+                  </h2>
+                  <StatusBadge status={f.status} locale={lang} />
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-ink-900/65">{f.summary}</p>
+                <ul className="mt-4 space-y-1.5 text-sm">
+                  {f.actions.slice(0, 5).map((a) => (
+                    <li key={a.title}>
+                      <WikiLink href={`${wikiHref(d.slug, f.slug)}#${actionAnchor(a)}`} className="inline-block py-3 text-ink-900/75 md:py-0 hover:text-brand-600">
+                        {a.title}
+                      </WikiLink>
+                    </li>
+                  ))}
+                  {f.actions.length > 5 && (
+                    <li className="text-ink-900/45">
+                      {t(`et ${f.actions.length - 5} autres actions`, `and ${f.actions.length - 5} more actions`)}
+                    </li>
+                  )}
+                </ul>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+                  <ModuleChips modules={f.modules} locale={lang} />
+                  <WikiLink
+                    href={wikiHref(d.slug, f.slug)}
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold md:min-h-0 text-ink-900 hover:text-brand-600"
+                  >
+                    {t("Lire la fiche", "Read the page")} <ArrowRight className="size-4" aria-hidden />
+                  </WikiLink>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-12 sm:mt-16">
+            <WikiCta title={t(`${d.title} : voyez-le en démonstration`, `${d.title}: see it in a demo`)} locale={lang} />
+          </div>
+
+          <section className="mt-12 sm:mt-16">
+            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight">{t("Les autres domaines", "Other domains")}</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {others.map((x) => (
+                <li key={x.slug}>
+                  <WikiLink
+                    href={wikiHref(x.slug)}
+                    className="inline-flex min-h-11 items-center rounded-full md:inline-block md:min-h-0 bg-white px-4 py-2 text-sm font-medium text-ink-900/75 ring-1 ring-ink-900/[0.08] transition hover:text-brand-600 hover:ring-brand-500/30"
+                  >
+                    {x.title}
+                  </WikiLink>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </main>
+      <FinalCta />
+    </>
+  );
+}
