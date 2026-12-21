@@ -66,9 +66,9 @@ export function Hero({ afterBanner = false }: { afterBanner?: boolean }) {
     setTimeout(() => (dragging.current = false), 0);
   }
 
-  const title = t("Suivez vos biens, vos loyers et vos clients au même endroit.", "Track your properties, rents and clients in one place.");
+  const title = t("Archivez, retrouvez et suivez vos documents et votre courrier.", "Archive, find and track your documents and your mail.");
   // Index du premier mot mis en dégradé
-  const gradientFrom = t(4, 3);
+  const gradientFrom = t(3, 3);
   const accent = cards[active].accent;
 
   return (
@@ -101,8 +101,8 @@ export function Hero({ afterBanner = false }: { afterBanner?: boolean }) {
 
       <div className="mx-auto max-w-5xl px-5 text-center">
         <div className="hero-fade inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/75 backdrop-blur-md">
-          <span className="rounded-full bg-mint-400 px-2 py-0.5 text-[10px] font-bold text-ink-950">{t("NOUVEAU", "NEW")}</span>
-          {t("Module Syndic de copropriété disponible", "Condominium management module now available")}
+          <span className="rounded-full bg-mint-400 px-2 py-0.5 text-[10px] font-bold text-ink-950">DocuPro</span>
+          {t("GED / SAE : Docu-Archives et Docu-Courriers", "Document management & archiving: Docu-Archives and Docu-Courriers")}
         </div>
       </div>
 
@@ -119,8 +119,8 @@ export function Hero({ afterBanner = false }: { afterBanner?: boolean }) {
         </h1>
         <p className="hero-fade mx-auto mt-5 max-w-2xl text-base text-white/65 md:text-lg" style={{ animationDelay: "350ms" }}>
           {t(
-            "Logiciel immobilier pour agences et syndics en Côte d'Ivoire. Gérez les baux, les encaissements, les relances et les échanges avec les propriétaires depuis une plateforme adaptée à votre activité.",
-            "Real estate software for agencies and condominium managers in Côte d'Ivoire. Manage leases, collections, reminders and landlord communication from a platform built for your business.",
+            "GED et système d'archivage électronique pour les administrations et les entreprises. Numérisez par lots, repérez vos dossiers papier avec des intercalaires à QR, retrouvez chaque document en plein texte, suivez le courrier arrivée et départ et appliquez vos règles de conservation, depuis une seule interface.",
+            "Document management and electronic archiving for public bodies and companies. Scan in batches, mark your paper files with QR slip sheets, find every document by full text, track incoming and outgoing mail and apply your retention rules, all from a single interface.",
           )}
         </p>
         <div className="hero-fade mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "500ms" }}>
@@ -146,7 +146,7 @@ export function Hero({ afterBanner = false }: { afterBanner?: boolean }) {
         onMouseLeave={() => setPaused(false)}
         role="region"
         aria-roledescription={t("carrousel", "carousel")}
-        aria-label={t("Fonctionnalités ImmoTopia", "ImmoTopia features")}
+        aria-label={t("Fonctionnalités DocuPro", "DocuPro features")}
       >
         <motion.div
           className="absolute inset-0 cursor-grab touch-pan-y [transform-style:preserve-3d] active:cursor-grabbing"
@@ -238,6 +238,9 @@ export function Hero({ afterBanner = false }: { afterBanner?: boolean }) {
             {String(active + 1).padStart(2, "0")} / {String(N).padStart(2, "0")} · {cards[active].eyebrow}
           </motion.p>
         </AnimatePresence>
+        <p className="text-center text-[11px] text-white/55">
+          {t("Écrans d'illustration : les données affichées sont fictives.", "Illustrative screens: the data shown is fictitious.")}
+        </p>
       </div>
 
     </section>
@@ -275,7 +278,7 @@ function Card({ card, active, near }: { card: HeroCard; active: boolean; near: b
             sizes="(max-width: 768px) 88vw, 40vw"
             className={`absolute inset-0 size-full object-cover ${card.imageClass ?? "object-[center_22%]"} transition-transform duration-[1.6s] ease-out ${active ? "scale-100" : "scale-110"}`}
             draggable={false}
-            priority={card.id === "payments"}
+            priority={card.id === "intercalaires"}
           />
         ) : (
           <div

@@ -3,7 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, BellRing, Globe, KeyRound, MessageSquareText, Smartphone, Webhook } from "lucide-react";
+import { ArrowRight, BellRing, FileDown, FileSearch, ScanLine, ShieldCheck, Webhook } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { comparatifHref } from "@/lib/comparatif-domains";
 import { useI18n } from "./locale-provider";
@@ -14,14 +14,14 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 // Nœuds du circuit, en coordonnées du viewBox 600 × 340
 const inputs = [
-  { label: { fr: "Locataires", en: "Tenants" }, color: "#2EE6A8", x: 70, y: 60 },
-  { label: { fr: "Propriétaires", en: "Landlords" }, color: "#8B8BFF", x: 70, y: 170 },
-  { label: { fr: "Prestataires", en: "Contractors" }, color: "#FACC15", x: 70, y: 280 },
+  { label: { fr: "Poste de scan", en: "Scan station" }, color: "#2EE6A8", x: 70, y: 60 },
+  { label: { fr: "Lots de PDF", en: "PDF batches" }, color: "#8B8BFF", x: 70, y: 170 },
+  { label: { fr: "Courrier reçu", en: "Incoming mail" }, color: "#FACC15", x: 70, y: 280 },
 ];
 const outputs = [
-  { label: { fr: "WhatsApp", en: "WhatsApp" }, color: "#25D366", x: 530, y: 60 },
-  { label: { fr: "E-mail", en: "Email" }, color: "#FF8A3D", x: 530, y: 170 },
-  { label: { fr: "Site vitrine", en: "Agency website" }, color: "#38BDF8", x: 530, y: 280 },
+  { label: { fr: "Recherche", en: "Search" }, color: "#38BDF8", x: 530, y: 60 },
+  { label: { fr: "Exports", en: "Exports" }, color: "#34D399", x: 530, y: 170 },
+  { label: { fr: "E-mail", en: "Email" }, color: "#FF8A3D", x: 530, y: 280 },
 ];
 const C = { x: 300, y: 170 };
 
@@ -101,30 +101,27 @@ export function Ecosystem() {
           <h2 className="mt-5 font-display text-3xl leading-[1.05] font-bold tracking-tight text-balance sm:text-4xl md:text-6xl">
             {t(
               <>
-                Vos outils parlent enfin <span className="text-gradient">le même langage.</span>
+                Du scanner à l&apos;archive, <span className="text-gradient">un seul flux.</span>
               </>,
               <>
-                Your tools finally <span className="text-gradient">speak the same language.</span>
+                From scanner to archive, <span className="text-gradient">a single flow.</span>
               </>,
             )}
           </h2>
           <p className="mt-5 text-base text-white/60 md:text-lg">
             {t(
-              "Portails, e-mail, WhatsApp et API d'annonces : chaque échange passe par la même plateforme, sans ressaisie.",
-              "Portals, email, WhatsApp and a listings API: every interaction runs through one platform, with no double entry.",
+              "Agent de numérisation, lots de PDF, recherche, exports et notifications : chaque document et chaque courrier passent par la même plateforme, sans ressaisie.",
+              "Scanning agent, PDF batches, search, exports and notifications: every document and every letter runs through one platform, with no double entry.",
             )}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm font-semibold">
-            {(
-              [
-                ["communication", t("Comparer la communication", "Compare communication")],
-                ["portails-service", t("Comparer les portails", "Compare portals")],
-                ["integrations", t("Comparer les intégrations", "Compare integrations")],
-              ] as const
-            ).map(([d, label]) => (
+            {[
+              [comparatifHref(), t("Comparer DocuPro aux autres solutions", "Compare DocuPro with other solutions")],
+              ...(locale === "fr" ? [["/wiki", "Explorer le wiki des fonctionnalités"]] : []),
+            ].map(([href, label]) => (
               <SmartLink
-                key={d}
-                href={comparatifHref(d)}
+                key={href}
+                href={href}
                 className="group inline-flex max-md:min-h-11 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-white/80 transition hover:border-white/30 hover:text-white"
               >
                 {label} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -138,10 +135,10 @@ export function Ecosystem() {
           <Bento className="md:col-span-6 lg:col-span-4 lg:row-span-2" spot="rgba(91,91,247,0.25)">
             <CardHead
               icon={<Webhook className="size-5" />}
-              title={t("Toutes les parties connectées", "Every party, connected")}
+              title={t("Toutes les sources, un seul flux", "Every source, one flow")}
               text={t(
-                "Locataires, propriétaires et prestataires échangent avec l'agence via leurs portails ; chacun est prévenu par e-mail ou WhatsApp.",
-                "Tenants, landlords and contractors work with the agency through their own portals, and everyone gets notified by email or WhatsApp.",
+                "Les scans du poste, les lots de PDF et le courrier reçu arrivent dans DocuPro ; la recherche, les exports et les notifications en sortent.",
+                "Scans from the workstation, PDF batches and incoming mail flow into DocuPro; search, exports and notifications flow out of it.",
               )}
             />
             <div data-circuit className="relative mt-6 aspect-[600/340] w-full">
@@ -182,33 +179,31 @@ export function Ecosystem() {
 
           <Bento className="md:col-span-3 lg:col-span-2" spot="rgba(46,230,168,0.2)">
             <CardHead
-              icon={<KeyRound className="size-5" />}
-              title={t("API d'annonces", "Listings API")}
-              text={t("Alimentez le site vitrine de votre agence avec vos biens publiés.", "Feed your agency website with your published properties.")}
+              icon={<ScanLine className="size-5" />}
+              title={t("Agent de numérisation", "Scanning agent")}
+              text={t("Un service sur le poste de scan surveille un dossier et envoie chaque fichier stable vers DocuPro.", "A service on the scan workstation watches a folder and sends each stable file to DocuPro.")}
             />
-            <pre tabIndex={0} role="region" aria-label={t("Exemple de réponse de l'API", "API response example")} className="mt-5 overflow-x-auto rounded-xl bg-black/40 p-3 font-mono text-[11px] leading-relaxed text-white/70 ring-1 ring-white/10">
-              <span className="text-mint-400">GET</span> /annonces{"\n"}
-              {"{"}{"\n"}
-              {"  "}<span className="text-brand-300">&quot;titre&quot;</span>: <span className="text-sun-400">&quot;Villa 5 pièces, Cocody&quot;</span>,{"\n"}
-              {"  "}<span className="text-brand-300">&quot;mode&quot;</span>: <span className="text-sun-400">&quot;location&quot;</span>,{"\n"}
-              {"  "}<span className="text-brand-300">&quot;loyer&quot;</span>: 450000{"\n"}
-              {"}"}
+            <pre tabIndex={0} role="region" aria-label={t("Fonctionnement de l'agent de numérisation", "How the scanning agent works")} className="mt-5 overflow-x-auto rounded-xl bg-black/40 p-3 font-mono text-[11px] leading-relaxed text-white/70 ring-1 ring-white/10">
+              <span className="text-mint-400">{t("surveille", "watch")}</span> ./scans{"\n"}
+              <span className="text-brand-300">{t("fichier stable", "file stable")}</span> <span className="text-sun-400">ok</span>{"\n"}
+              <span className="text-mint-400">{t("envoi", "send")}</span> → {t("documents scannés", "scanned documents")}{"\n"}
+              <span className="text-brand-300">{t("réussi", "success")}</span> → SENT · <span className="text-brand-300">{t("échec", "failure")}</span> → FAILED
             </pre>
           </Bento>
 
           <Bento className="md:col-span-3 lg:col-span-2" spot="rgba(37,211,102,0.2)">
             <CardHead
-              icon={<MessageSquareText className="size-5" />}
-              title={t("Rappels e-mail & WhatsApp", "Email & WhatsApp reminders")}
+              icon={<BellRing className="size-5" />}
+              title={t("Rappels d'échéance", "Deadline reminders")}
               text={t(
-                "Rappels d'échéance planifiés, confirmations de paiement et alertes de fin de bail.",
-                "Scheduled due-date reminders, payment confirmations and lease-expiry alerts.",
+                "Alertes planifiées avant l'échéance d'un courrier ou d'une imputation, puis en cas de retard : dans l'application et par e-mail.",
+                "Scheduled alerts ahead of a mail or assignment deadline, then when it is overdue: in the app and by email.",
               )}
             />
             <div className="mt-5 flex items-center justify-between">
-              {(locale === "en" ? ["D-5", "D-1", "D0", "Late"] : ["J-5", "J-1", "J0", "Retard"]).map((j, i) => (
+              {(locale === "en" ? ["D-7", "D-3", "D-1", "D0"] : ["J-7", "J-3", "J-1", "J0"]).map((j, i) => (
                 <div key={j} className="flex flex-1 items-center">
-                  <span className={`grid size-10 place-items-center rounded-full text-xs font-bold ${i < 2 ? "bg-[#25D366] text-ink-950" : "bg-white/10 text-white/70"}`}>
+                  <span className={`grid size-10 place-items-center rounded-full text-xs font-bold ${i < 2 ? "bg-mint-400 text-ink-950" : "bg-white/10 text-white/70"}`}>
                     {j}
                   </span>
                   {i < 3 && <span className="h-px flex-1 bg-gradient-to-r from-white/30 to-white/5" />}
@@ -219,16 +214,16 @@ export function Ecosystem() {
 
           <Bento className="md:col-span-2" spot="rgba(255,138,61,0.2)">
             <CardHead
-              icon={<Globe className="size-5" />}
-              title="Newsletter"
+              icon={<FileDown className="size-5" />}
+              title={t("Exports", "Exports")}
               text={t(
-                "Listes de diffusion, campagnes programmées, double confirmation et désinscription en un clic.",
-                "Mailing lists, scheduled campaigns, double opt-in and one-click unsubscribe.",
+                "Résultats de recherche et fiches d'imputation exportés dans les formats de votre administration.",
+                "Search results and assignment sheets exported in the formats your organization uses.",
               )}
             />
             <div className="mt-5 flex flex-wrap gap-2">
-              {(locale === "en" ? ["Lists", "Templates", "Campaigns", "Analytics"] : ["Listes", "Modèles", "Campagnes", "Statistiques"]).map((tag, i) => (
-                <span key={tag} className={`rounded-full px-3 py-1.5 text-xs font-semibold ${i === 3 ? "bg-sun-500 text-ink-950" : "bg-white/10 text-white/80"}`}>
+              {["Excel", "CSV", "PDF", "Word"].map((tag, i) => (
+                <span key={tag} className={`rounded-full px-3 py-1.5 text-xs font-semibold ${i === 2 ? "bg-sun-500 text-ink-950" : "bg-white/10 text-white/80"}`}>
                   {tag}
                 </span>
               ))}
@@ -237,31 +232,33 @@ export function Ecosystem() {
 
           <Bento className="md:col-span-2" spot="rgba(29,200,255,0.2)">
             <CardHead
-              icon={<Smartphone className="size-5" />}
-              title={t("Mobile Money suivi et paiement des charges", "Mobile Money tracking and charge payment")}
+              icon={<FileSearch className="size-5" />}
+              title={t("QR code et recherche plein texte", "QR codes and full-text search")}
               text={t(
-                "Paiements enregistrés par opérateur (Wave, Orange Money, MTN, Moov), déclarations des locataires validées par l'agence, et paiement en ligne des charges par les copropriétaires.",
-                "Payments recorded by operator (Wave, Orange Money, MTN, Moov), tenant-reported payments validated by the agency, and online payment of service charges by co-owners.",
+                "Intercalaires à QR pour vos dossiers papier, recherche plein texte dans le libellé, la référence et le texte OCR. L'extraction IA des courriers est optionnelle.",
+                "QR slip sheets for your paper files, full-text search across title, reference and OCR text. AI extraction for mail is optional.",
               )}
             />
-            <div className="mt-5 flex -space-x-2">
-              {["#1DC8FF", "#FF7900", "#FFCB05", "#0066B3"].map((c) => (
-                <span key={c} className="size-9 rounded-full border-2 border-ink-900" style={{ background: c }} />
+            <div className="mt-5 flex flex-wrap gap-2">
+              {["QR", "PDF", "TIFF", "PNG"].map((tag) => (
+                <span key={tag} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/80">
+                  {tag}
+                </span>
               ))}
             </div>
           </Bento>
 
           <Bento className="md:col-span-2" spot="rgba(167,139,250,0.22)">
             <CardHead
-              icon={<BellRing className="size-5" />}
+              icon={<ShieldCheck className="size-5" />}
               title={t("Rôles & journal d'audit", "Roles & audit log")}
               text={t(
-                "Permissions fines par rôle et trace des actions sensibles : qui, quoi, quand.",
-                "Granular role-based permissions and a trail of sensitive actions: who, what, when.",
+                "Droits par menu, par type de document et par document, niveaux de confidentialité et trace des actions : qui, quoi, quand.",
+                "Rights per menu, per document type and per document, confidentiality levels and an action trail: who, what, when.",
               )}
             />
             <div className="mt-5 flex flex-wrap gap-2 text-xs">
-              {["Admin", "Manager", "Agent", t("Comptable", "Accountant")].map((s) => (
+              {[t("Administrateur", "Administrator"), t("Archiviste", "Archivist"), t("Bureau d'ordre", "Mail registry"), t("Demandeur", "Requester")].map((s) => (
                 <span key={s} className="max-md:min-w-[5rem] flex-1 rounded-lg bg-white/[0.06] py-2 text-center font-semibold text-white/80 ring-1 ring-white/10">
                   ✓ {s}
                 </span>
