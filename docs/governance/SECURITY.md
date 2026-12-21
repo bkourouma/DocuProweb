@@ -125,7 +125,7 @@ Contrôle : `grep -rn "process\.env" src` ne doit montrer
   `next.config.ts` retire `X-Powered-By` et ne pose aucun autre en-tête.
 - Limite de débit : `/api/lead` est limité à8tentatives/10min avec clé IP hachée et buckets recette/production séparés. `/api/chat` : 25 requêtes par IP sur 10 minutes,
   en mémoire du processus (IP lue dans `x-real-ip` posé par nginx, puis
-  `x-forwarded-for`). Le conteneur n'écoute que sur `127.0.0.1:3023`.
+  `x-forwarded-for`). Le conteneur n'écoute que sur `127.0.0.1:3025`.
 - `robots.ts` interdit `/api/` aux robots d'indexation.
 - Corps de requête limités à 2 Mo par nginx.
 

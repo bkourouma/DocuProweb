@@ -15,3 +15,8 @@
 
 ## Retour arrière manuel
 `docker image ls docupro-web` puis `docker tag docupro-web:avant-ci-… docupro-web:latest && docker compose up -d --no-build --pull never`.
+
+## Serveur « alliance » (état au 2026-12-21)
+- Port local du conteneur : **3025** (3023 = immotopia-site, déjà pris).
+- Dossier : `/var/www/docupro-web` (utilisateur `deployer`), runner `docupro-web` dans `/home/deployer/actions-runner-docupro-web`.
+- **DNS** : `docupro.cloud` ne pointe pas encore vers le serveur (IPv4 147.93.44.169). À faire chez le registrar, puis installer `deploy/nginx-docupro.conf` et le certificat (certbot) ; le site reste inaccessible publiquement d'ici là.

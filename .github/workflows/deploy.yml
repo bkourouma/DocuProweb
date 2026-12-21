@@ -68,7 +68,7 @@ jobs:
       packages: read
     env:
       APP_DIR: /var/www/docupro-web
-      APP_URL: http://127.0.0.1:3023
+      APP_URL: http://127.0.0.1:3025
       PUBLIC_APP_URL: https://docupro.cloud
     steps:
       - uses: actions/checkout@v4

@@ -9,7 +9,7 @@ services:
     container_name: docupro-web
     restart: unless-stopped
     ports:
-      - "127.0.0.1:3023:3000"
+      - "127.0.0.1:3025:3000"
     environment:
       N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
       N8N_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:-}
