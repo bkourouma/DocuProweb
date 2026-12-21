@@ -8,7 +8,7 @@ import { Navbar } from "./navbar";
 import { PageHero } from "./page-hero";
 import { SmartLink } from "./smart-link";
 
-/** Gabarit des pages thématiques reprises de l'ancien site (référencement). */
+/** Gabarit des pages thématiques (référencement). */
 export function LandingPage({ landing }: { landing: Landing }) {
   const faqJsonLd = {
     "@context": "https://schema.org",
