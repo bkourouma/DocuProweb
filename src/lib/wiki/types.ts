@@ -1,32 +1,37 @@
-// Modèle du wiki des fonctionnalités (/wiki), en français seulement.
-// Source : « Wiki_Fonctionnalites.xlsx (source ImmoTopia, à remplacer) » (inventaire tiré du code de l'application, 27/09/2026),
-// réécrit pour les visiteurs : ni route technique, ni nom de permission, ni point de sécurité interne.
-// Règle éditoriale de content.ts : ce qui est en cours de déploiement est signalé comme tel, jamais de date.
+// Modèle du wiki des fonctionnalités (/wiki), en français et en anglais.
+// Source : documentation et code de l'application DocuPro (GED / SAE : Docu-Archives et Docu-Courriers), réécrits pour les
+// visiteurs : ni route technique, ni nom de permission interne, ni détail de sécurité exploitable.
+// Règle éditoriale : on ne décrit que ce que l'application fait. Aucun chiffre, aucune certification, aucune conformité
+// affirmée. Ce qui est en cours de déploiement est signalé comme tel, jamais de date.
+//
+// Chaque domaine existe en deux fichiers de même structure : `<domaine>.fr.ts` et `<domaine>.en.ts`. Les adresses (slugs)
+// sont identiques dans les deux langues ; seuls les textes changent. Le test tests/unit/wiki-links.test.ts vérifie la parité.
 
-import type { PackId } from "../pricing";
+/** Modules de l'application dont le wiki décrit les fonctionnalités. */
+export type WikiModuleId =
+  | "docu-archives" // numérisation, indexation, recherche, cycle de vie, prêt
+  | "docu-courriers" // bureau d'ordre, imputation, parapheur, suivi
+  | "docu-ged" // espaces, éditeur, versions, connecteurs, IA, gouvernance
+  | "docu-flow" // workflows et agents
+  | "socle"; // transverse : utilisateurs, rôles, sécurité, notifications, administration
 
-export type { PackId };
-
-/** Packs du wiki : les six packs commercialisés, plus les paliers Particulier encore en développement (non commercialisés). */
-export type WikiPackId = PackId | "particulier-gratuit" | "particulier-plus";
-
-/** « disponible » : en production. « deploiement » : présent dans l'application, en cours de déploiement. */
+/** « disponible » : fonction établie de l'application. « deploiement » : présente dans l'application, sa disponibilité
+ *  pour une organisation se confirme en démonstration. « developpement » : en cours de développement, sans date. */
 export type WikiStatus = "disponible" | "deploiement" | "developpement";
 
-/** Profils de la configuration de départ (une agence peut réattribuer les droits dans « Rôles et permissions »). */
+/** Profils d'usage : qui utilise la fonction dans la configuration de départ (les rôles se réattribuent librement). */
 export type WikiProfile =
-  | "direction" // administrateur de l'agence : directeur, gérant
-  | "gestionnaire" // gestionnaire, responsable d'équipe
-  | "agent" // agent immobilier, commercial
-  | "comptable"
-  | "equipe" // tout collaborateur de l'agence qui a le droit correspondant
-  | "proprietaire" // depuis son portail
-  | "locataire" // depuis son portail
-  | "coproprietaire" // depuis son portail
-  | "visiteur"; // sans compte (site d'annonces de l'agence, première connexion…)
+  | "administrateur" // administrateur de l'organisation
+  | "archiviste" // responsable des archives (niveau de permission « Archivistique »)
+  | "utilisateur" // tout utilisateur dont le rôle ouvre l'écran
+  | "bureau-ordre" // agent qui enregistre le courrier
+  | "destinataire" // destinataire d'un courrier ou d'une imputation
+  | "direction" // validation de la direction ou de la direction générale
+  | "agent-numerisation" // poste de numérisation / agent de scan
+  | "operateur-plateforme"; // exploitant de la plateforme (gestion des organisations clientes)
 
 export type WikiAction = {
-  /** Verbe à l'infinitif, sans jargon : « Créer un bien ». */
+  /** Verbe à l'infinitif, sans jargon : « Générer des intercalaires ». Sert aussi d'ancre : unique dans la fiche. */
   title: string;
   /** À quoi sert l'action, en une ou deux phrases. */
   goal: string;
@@ -51,7 +56,7 @@ export type WikiBlock = string | string[];
 export type WikiSection = { title: string; body: WikiBlock[] };
 
 export type WikiFeature = {
-  /** Segment d'URL, en minuscules sans accents : « fiche-bien ». */
+  /** Segment d'URL, en minuscules sans accents : « generer-des-intercalaires ». Identique en FR et en EN. */
   slug: string;
   /** Titre court : menus, fil d'Ariane, listes. Sert aussi de H1 quand `h1` est absent. */
   title: string;
@@ -67,9 +72,10 @@ export type WikiFeature = {
   enBref?: string;
   /** Sections éditoriales facultatives (H2) : usage, définitions, contenu attendu… Avant la liste des actions. */
   sections?: WikiSection[];
-  packs: WikiPackId[];
+  /** Modules de l'application concernés. */
+  modules: WikiModuleId[];
   profiles: WikiProfile[];
-  /** Chemin dans le menu de l'application : « Biens › Toutes les propriétés ». */
+  /** Chemin dans le menu de l'application : « Docu-Archives › Recherche ». */
   menu?: string;
   status: WikiStatus;
   actions: WikiAction[];
