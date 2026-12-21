@@ -57,7 +57,7 @@ Version de production locale : `npm run build && npm start` (port 3000).
 | --------------------------- | ---- | ------------------------------------------------ |
 | `next dev` / `next start`   | 3000 | défaut Next                                      |
 | Conteneur de production     | 3000 | `Dockerfile` (`PORT=3000`)                       |
-| Hôte de production (nginx)  | 3023 | `docker-compose.yml` (`127.0.0.1:3023:3000`)     |
+| Hôte de production (nginx)  | 3025 | `docker-compose.yml` (`127.0.0.1:3025:3000`)     |
 
 Pas de CORS ni d'origine à aligner : le navigateur appelle `/api/chat` et
 `/api/lead` sur la même origine.
@@ -115,7 +115,7 @@ Avant de reconstruire, garder l'image en service sous un nom de secours :
 cd /var/www/docupro-web
 docker tag docupro-web:latest docupro-web:avant-<AAAAMMJJ>
 docker compose up -d --build
-curl -fsS http://127.0.0.1:3023/robots.txt
+curl -fsS http://127.0.0.1:3025/robots.txt
 ```
 
 Pour revenir en arrière :
@@ -132,7 +132,7 @@ Depuis le dépôt à jour (sans `node_modules`, `.next`, `.git` ni `.env*`) :
 ```bash
 tar --exclude=node_modules --exclude=.next --exclude=.git --exclude='.env*' -czf site.tgz .
 scp site.tgz <serveur>:/var/www/docupro-web/
-ssh <serveur> 'cd /var/www/docupro-web && tar -xzf site.tgz && rm site.tgz && docker compose up -d --build && curl -fsS http://127.0.0.1:3023/robots.txt'
+ssh <serveur> 'cd /var/www/docupro-web && tar -xzf site.tgz && rm site.tgz && docker compose up -d --build && curl -fsS http://127.0.0.1:3025/robots.txt'
 ```
 
 `tar` ajoute et écrase mais ne supprime pas les fichiers retirés du dépôt. Regrouper

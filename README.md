@@ -60,7 +60,7 @@ docs/                  exploitation, gouvernance, SEO, architecture
 ## Déploiement Docker
 
 - `Dockerfile` : image de production multi-étapes (Next.js `standalone`, `node:24-alpine`).
-- `docker-compose.yml` : service `web` sur `127.0.0.1:3023` (port 3000 dans le conteneur),
+- `docker-compose.yml` : service `web` sur `127.0.0.1:3025` (port 3000 dans le conteneur),
   volume `docupro-events` pour la base SQLite des événements.
 - `deploy/nginx-docupro.conf` : reverse proxy nginx de référence, domaine placeholder
   `docupro.cloud`.
@@ -68,7 +68,7 @@ docs/                  exploitation, gouvernance, SEO, architecture
 ```bash
 # Sur le serveur, le fichier .env de production reste sur le serveur (jamais dans le dépôt)
 docker compose up -d --build
-curl -fsS http://127.0.0.1:3023/robots.txt
+curl -fsS http://127.0.0.1:3025/robots.txt
 ```
 
 `NEXT_PUBLIC_BOOKING_URL` est figée dans le build : après une modification, reconstruire l'image.
