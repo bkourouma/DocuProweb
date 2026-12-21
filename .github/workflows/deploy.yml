@@ -1,0 +1,159 @@
+# Déploiement continu de DocuPro Web : image construite sur GitHub (GHCR), puis tirée
+# par digest exact sur le serveur par un runner auto-hébergé. Aucune compilation sur le serveur.
+#
+# INACTIF tant que la variable de dépôt DEPLOY_ENABLED n'est pas « true »
+# (Settings > Secrets and variables > Actions > Variables). Mise en route : docs/workflows/DEPLOIEMENT.md.
+name: Déploiement
+"on":
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploiement-docupro-web
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    name: Vérifications
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Image GHCR construite sur GitHub
+    needs: verifier
+    if: ${{ vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.image.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Connexion au registre GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Construire et publier l'image immuable
+        id: image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ghcr.io/bkourouma/docupro-web:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          build-args: |
+            GIT_COMMIT_SHA=${{ github.sha }}
+            NEXT_PUBLIC_BOOKING_URL=${{ vars.NEXT_PUBLIC_BOOKING_URL }}
+            NEXT_PUBLIC_UMAMI_WEBSITE_ID=${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
+
+  deployer:
+    name: Déployer sur le serveur
+    needs: [verifier, build]
+    if: ${{ vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' }}
+    runs-on: [self-hosted, linux, x64, docupro-web]
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: read
+    env:
+      APP_DIR: /var/www/docupro-web
+      APP_URL: http://127.0.0.1:3023
+      PUBLIC_APP_URL: https://docupro.cloud
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier que le commit est le dernier de main
+        shell: bash
+        run: |
+          set -euo pipefail
+          CURRENT_SHA=$(git ls-remote origin refs/heads/main | cut -f1)
+          test "$CURRENT_SHA" = "$GITHUB_SHA" || { echo "::error::Commit dépassé : aucun déploiement."; exit 1; }
+
+      - name: Connexion au registre GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Synchroniser docker-compose.yml vers le serveur
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f docker-compose.yml
+          # Le .env de production doit déjà exister sur le serveur ; on ne le lit pas.
+          test -f "$APP_DIR/.env" || { echo "::error::$APP_DIR/.env introuvable"; exit 1; }
+          cp docker-compose.yml "$APP_DIR/docker-compose.yml"
+          ROLLBACK_TAG="avant-ci-$(date +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          if docker image inspect docupro-web:latest >/dev/null 2>&1; then
+            docker tag docupro-web:latest "docupro-web:$ROLLBACK_TAG"
+            echo "ROLLBACK_TAG=$ROLLBACK_TAG" >> "$GITHUB_ENV"
+          fi
+
+      - name: Tirer l'image GitHub et relancer sans construction
+        id: deploy_image
+        shell: bash
+        working-directory: /var/www/docupro-web
+        env:
+          BUILT_DIGEST: ${{ needs.build.outputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$BUILT_DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          IMAGE_REF="ghcr.io/bkourouma/docupro-web@$BUILT_DIGEST"
+          docker pull "$IMAGE_REF"
+          IMAGE_SHA=$(docker image inspect "$IMAGE_REF" --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')
+          test "$IMAGE_SHA" = "$GITHUB_SHA"
+          docker tag "$IMAGE_REF" docupro-web:latest
+          echo "replace_attempted=true" >> "$GITHUB_OUTPUT"
+          docker compose up -d --no-build --pull never web
+          docker compose ps
+
+      - name: Contrôle de santé et retour arrière automatique
+        if: ${{ always() && steps.deploy_image.outputs.replace_attempted == 'true' }}
+        shell: bash
+        run: |
+          set +e
+          check() {
+            for i in $(seq 1 30); do
+              curl -fsS -o /dev/null --max-time 10 "$APP_URL$1" && { echo "OK $1 (tentative $i)"; return 0; }
+              sleep 5
+            done
+            return 1
+          }
+          if check /robots.txt \
+            && node scripts/check-deployed-sha.mjs "$APP_URL/" "$GITHUB_SHA" \
+            && node scripts/check-deployed-sha.mjs "$PUBLIC_APP_URL/" "$GITHUB_SHA"; then
+            echo "Déploiement de ${GITHUB_SHA::7} en ligne."
+            exit 0
+          fi
+          echo "::error::Contrôle de santé en échec après le déploiement de ${GITHUB_SHA::7}"
+          docker logs --tail 60 docupro-web 2>&1 || true
+          if [ -n "${ROLLBACK_TAG:-}" ] && docker image inspect "docupro-web:$ROLLBACK_TAG" >/dev/null 2>&1; then
+            echo "Retour arrière sur docupro-web:$ROLLBACK_TAG"
+            docker tag "docupro-web:$ROLLBACK_TAG" docupro-web:latest
+            (cd "$APP_DIR" && docker compose up -d --no-build --pull never)
+            sleep 10
+            curl -fsS -o /dev/null --max-time 10 "$APP_URL/" && echo "Ancienne version rétablie." \
+              || echo "::error::L'ancienne version ne répond pas non plus : intervention manuelle nécessaire."
+          fi
+          exit 1
+
+      - name: Nettoyer les images
+        if: always()
+        shell: bash
+        run: |
+          docker image prune -f >/dev/null || true
+          docker image ls docupro-web --format '{{.Tag}}' | grep '^avant-ci-' | sort -r | tail -n +6 \
+            | xargs -r -I{} docker rmi "docupro-web:{}" || true

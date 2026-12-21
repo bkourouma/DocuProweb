@@ -11,6 +11,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Réutilisé par deploy.yml
+  workflow_call:
 
 # Une PR mise à jour annule sa vérification précédente.
 concurrency:
