@@ -69,7 +69,8 @@ jobs:
     env:
       APP_DIR: /var/www/docupro-web
       APP_URL: http://127.0.0.1:3025
-      PUBLIC_APP_URL: https://docupro.cloud
+      # Vide tant que le DNS/nginx de docupro.cloud n'est pas en place (variable de dépôt PUBLIC_APP_URL).
+      PUBLIC_APP_URL: ${{ vars.PUBLIC_APP_URL }}
     steps:
       - uses: actions/checkout@v4
 
@@ -134,7 +135,7 @@ jobs:
           }
           if check /robots.txt \
             && node scripts/check-deployed-sha.mjs "$APP_URL/" "$GITHUB_SHA" \
-            && node scripts/check-deployed-sha.mjs "$PUBLIC_APP_URL/" "$GITHUB_SHA"; then
+            && { [ -z "${PUBLIC_APP_URL:-}" ] || node scripts/check-deployed-sha.mjs "$PUBLIC_APP_URL/" "$GITHUB_SHA"; }; then
             echo "Déploiement de ${GITHUB_SHA::7} en ligne."
             exit 0
           fi

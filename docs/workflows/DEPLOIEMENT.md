@@ -9,7 +9,7 @@
 1. Serveur Linux avec Docker + Docker Compose, nginx (`deploy/nginx-docupro.conf`) et certificat TLS pour `docupro.cloud`.
 2. Créer `/var/www/docupro-web/` et y placer le `.env` de production (modèle : `.env.example`) — jamais dans le dépôt.
 3. Installer un runner GitHub auto-hébergé avec les étiquettes `self-hosted, linux, x64, docupro-web`, utilisateur membre du groupe `docker`.
-4. Paramètres du dépôt : variable `DEPLOY_ENABLED=true` ; variables facultatives `NEXT_PUBLIC_BOOKING_URL`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.
+4. Paramètres du dépôt : variable `DEPLOY_ENABLED=true`, et `PUBLIC_APP_URL=https://docupro.cloud` une fois le DNS et nginx en place (contrôle de santé public) ; variables facultatives `NEXT_PUBLIC_BOOKING_URL`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.
 5. Le paquet GHCR hérite des droits du dépôt ; le `GITHUB_TOKEN` suffit.
 6. Premier déploiement : Actions > Déploiement > Run workflow.
 
