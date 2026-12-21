@@ -1,63 +1,36 @@
-// Maillage interne entrant du wiki (audit technique du 20/12/2026 : « LinkRank interne très faible » sur 41 fiches).
-// Table : fiche cible → fiches qui la citent dans leur bloc « À lire aussi ». Chaque cible reçoit 2 à 3 liens entrants,
-// depuis des fiches du même thème. Les liens sont rendus côté serveur (HTML initial), avec le titre de la fiche comme ancre.
-// Format des clés : « domaine/fonctionnalite ». Vérifié au build par index.ts (adresses existantes, pas d'auto-lien).
+// Maillage interne entrant du wiki : fiche cible → fiches qui la citent dans leur bloc « À lire aussi ».
+// Chaque fiche reçoit au moins deux liens entrants, depuis des fiches du même thème ; les liens sont rendus côté serveur
+// (HTML initial), avec le titre de la fiche comme ancre. S'ajoute aux champs `related` de chaque fiche.
+// Format des clés : « domaine/fonctionnalite » (identique en français et en anglais). Vérifié au chargement par index.ts
+// et par tests/unit/wiki-links.test.ts (adresses existantes, pas d'auto-lien).
 
 export const liensEntrants: Record<string, string[]> = {
-  // Administration de la plateforme
-  "administration-plateforme/abonnements-des-agences": ["agence-et-abonnement/abonnement-par-pack", "agence-et-abonnement/factures-abonnement"],
-  "administration-plateforme/ancien-systeme-abonnement": ["agence-et-abonnement/abonnement-par-pack", "agence-et-abonnement/factures-abonnement"],
-  "administration-plateforme/application-installable": ["agence-et-abonnement/connexion-et-mot-de-passe", "portails-clients/portail-locataire"],
-  "administration-plateforme/assistant-ia": ["communication-et-documents/assistant-ia-immocopilot", "communication-et-documents/notifications-email-whatsapp"],
-  "administration-plateforme/catalogue-et-devis": ["agence-et-abonnement/abonnement-par-pack", "crm-et-ventes/offres-et-compromis-de-vente"],
-  "administration-plateforme/factures-plateforme": ["agence-et-abonnement/factures-abonnement", "agence-et-abonnement/abonnement-par-pack"],
-  "administration-plateforme/gestion-des-agences": ["agence-et-abonnement/parametres-agence", "agence-et-abonnement/abonnement-par-pack"],
-  "administration-plateforme/roles-et-menus": ["agence-et-abonnement/roles-et-permissions", "agence-et-abonnement/collaborateurs"],
-  "administration-plateforme/sessions-et-erreurs": ["agence-et-abonnement/connexion-et-mot-de-passe", "portails-clients/portail-proprietaire"],
-  "administration-plateforme/sms": ["agence-et-abonnement/reglages-sms-agence", "communication-et-documents/notifications-email-whatsapp"],
-  "administration-plateforme/statistiques-et-audit": ["agence-et-abonnement/journal-activite-agence", "biens-et-patrimoine/vue-consolidee-du-patrimoine"],
+  // Administration et utilisateurs
+  "administration-et-utilisateurs/connexion-et-profil": ["administration-et-utilisateurs/identite-et-e-mails", "tableaux-de-bord/notifications"],
+  "administration-et-utilisateurs/identite-et-e-mails": ["administration-et-utilisateurs/utilisateurs-et-roles", "administration-et-utilisateurs/parametrage-des-courriers"],
+  "administration-et-utilisateurs/administration-de-la-plateforme": ["administration-et-utilisateurs/utilisateurs-et-roles", "connecteurs-workflows-et-ia/parametrage-de-l-ia"],
 
-  // Agence, équipe et abonnement
-  "agence-et-abonnement/collaborateurs": ["agence-et-abonnement/parametres-agence", "agence-et-abonnement/connexion-et-mot-de-passe"],
-  "agence-et-abonnement/espace-particulier": ["portails-clients/portail-proprietaire", "biens-et-patrimoine/fiche-bien"],
-  "agence-et-abonnement/factures-abonnement": ["agence-et-abonnement/abonnement-par-pack", "administration-plateforme/factures-plateforme"],
-  "agence-et-abonnement/journal-activite-agence": ["administration-plateforme/statistiques-et-audit", "agence-et-abonnement/parametres-agence"],
-  "agence-et-abonnement/parametres-agence": ["gestion-locative/quittances-et-documents-locatifs", "biens-et-patrimoine/fiche-bien"],
-  "agence-et-abonnement/parametres-financiers": ["finance-et-comptabilite/tresorerie", "gestion-locative/encaissement-des-loyers"],
-  "agence-et-abonnement/reglages-sms-agence": ["administration-plateforme/sms", "communication-et-documents/notifications-email-whatsapp"],
+  // Connecteurs, workflows et IA
+  "connecteurs-workflows-et-ia/connecteurs": ["gouvernance-et-securite/nettoyage-et-gouvernance", "espaces-et-editeur/espaces-de-travail"],
+  "connecteurs-workflows-et-ia/workflows-docu-flow": ["imputation-et-parapheur/suivi-et-validation", "connecteurs-workflows-et-ia/recherche-ia-et-questions"],
 
-  // Biens et patrimoine
-  "biens-et-patrimoine/annonces-immobilieres": ["biens-et-patrimoine/fiche-bien", "crm-et-ventes/contacts-prospects"],
-  "biens-et-patrimoine/photos-et-documents-du-bien": ["biens-et-patrimoine/fiche-bien", "biens-et-patrimoine/documents-patrimoniaux"],
-  "biens-et-patrimoine/visites-immobilieres": ["crm-et-ventes/contacts-prospects", "biens-et-patrimoine/annonces-immobilieres"],
+  // Courriers et bureau d'ordre
+  "courriers-bureau-d-ordre/documents-scannes-et-agent-de-numerisation": ["acquisition-et-ocr/acquisition-par-lot", "imputation-et-parapheur/controle-des-courriers-arrives"],
+  "courriers-bureau-d-ordre/courrier-de-depart-et-decharge": ["imputation-et-parapheur/suivi-et-validation", "courriers-bureau-d-ordre/enregistrer-un-courrier-arrive"],
 
-  // Communication et documents
-  "communication-et-documents/campagnes-newsletter": ["communication-et-documents/listes-de-diffusion-newsletter", "communication-et-documents/notifications-email-whatsapp"],
-  "communication-et-documents/documents-a-en-tete": ["communication-et-documents/modeles-de-documents-word", "gestion-locative/quittances-et-documents-locatifs"],
-  "communication-et-documents/export-des-tableaux": ["finance-et-comptabilite/comptabilite", "biens-et-patrimoine/vue-consolidee-du-patrimoine"],
-  "communication-et-documents/generation-baux-quittances": ["gestion-locative/gestion-des-baux", "communication-et-documents/modeles-de-documents-word"],
-  "communication-et-documents/listes-de-diffusion-newsletter": ["communication-et-documents/campagnes-newsletter", "crm-et-ventes/contacts-prospects"],
-  "communication-et-documents/modeles-de-documents-word": ["communication-et-documents/documents-a-en-tete", "gestion-locative/gestion-des-baux"],
+  // Espaces et éditeur
+  "espaces-et-editeur/espaces-de-travail": ["administration-et-utilisateurs/utilisateurs-et-roles", "gouvernance-et-securite/droits-par-document"],
 
-  // CRM et ventes
-  "crm-et-ventes/conditions-suspensives-et-echeancier": ["crm-et-ventes/offres-et-compromis-de-vente", "crm-et-ventes/mandats-de-vente"],
+  // Imputation et parapheur
+  "imputation-et-parapheur/parapheur": ["courriers-bureau-d-ordre/fiche-d-un-courrier", "tableaux-de-bord/tableau-de-bord-courriers"],
 
-  // Finance et comptabilité
-  "finance-et-comptabilite/balance-clients": ["gestion-locative/echeancier-des-loyers", "syndic-copropriete/impayes-et-relances"],
-  "finance-et-comptabilite/bons-de-commande": ["promotion-et-chantiers/depenses-de-chantier", "promotion-et-chantiers/budget-de-chantier"],
-  "finance-et-comptabilite/caisse": ["gestion-locative/encaissement-des-loyers", "promotion-et-chantiers/depenses-de-chantier"],
-  "finance-et-comptabilite/comptabilite": ["finance-et-comptabilite/balance-clients", "syndic-copropriete/comptabilite-copropriete"],
-  "finance-et-comptabilite/facturation-des-loyers": ["gestion-locative/echeancier-des-loyers", "gestion-locative/honoraires-de-gestion"],
-  "finance-et-comptabilite/fournisseurs-et-factures": ["promotion-et-chantiers/depenses-de-chantier", "syndic-copropriete/prestataires-et-contrats"],
-  "finance-et-comptabilite/saisie-et-validation": ["finance-et-comptabilite/comptabilite", "finance-et-comptabilite/caisse"],
-  "finance-et-comptabilite/tresorerie": ["patrimoine-multi-actifs/tresorerie-previsionnelle", "gestion-locative/encaissement-des-loyers"],
+  // Prêt et communication
+  "pret-et-communication/suivi-des-documents-communiques": ["recherche-et-export/fiche-d-un-document", "cycle-de-vie-documentaire/dua-expirees-et-epuration"],
 
-  // Maintenance
-  "maintenance/demandes-d-intervention": ["portails-clients/signalement-incidents-locataire", "syndic-copropriete/incidents-copropriete"],
-  "maintenance/prestataires-de-maintenance": ["syndic-copropriete/prestataires-et-contrats", "patrimoine-multi-actifs/carnet-d-entretien"],
-  "maintenance/tickets-de-maintenance": ["maintenance/demandes-d-intervention", "syndic-copropriete/incidents-copropriete"],
+  // Recherche et export
+  "recherche-et-export/export-des-resultats": ["recherche-et-export/fiche-d-un-document", "tableaux-de-bord/tableau-de-bord-archives"],
+  "recherche-et-export/recherche-globale-et-raccourcis": ["tableaux-de-bord/tableau-de-bord-archives", "administration-et-utilisateurs/connexion-et-profil"],
 
-  // Portails clients
-  "portails-clients/signalement-incidents-locataire": ["portails-clients/portail-locataire", "maintenance/demandes-d-intervention"],
-  "portails-clients/vue-patrimoine-proprietaire": ["portails-clients/portail-proprietaire", "patrimoine-multi-actifs/consolidation-par-entite"],
+  // Tableaux de bord
+  "tableaux-de-bord/tableau-de-bord-archives": ["recherche-et-export/recherche-multicritere", "cycle-de-vie-documentaire/regles-de-conservation"],
 };
