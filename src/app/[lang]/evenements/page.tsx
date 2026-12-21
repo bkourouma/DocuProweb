@@ -51,7 +51,7 @@ export default async function EvenementsPage({ params }: PageProps<"/[lang]/even
         <div className="mx-auto max-w-5xl px-4 py-14 sm:px-5 md:py-20">
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">À venir</h2>
           {upcoming.length === 0 ? (
-            <p className="mt-6 rounded-2xl bg-white p-6 text-ink-900/70 ring-1 ring-ink-900/[0.07]">Aucun événement n&apos;est programmé pour le moment. Revenez bientôt.</p>
+            <p className="mt-6 rounded-2xl bg-white p-6 text-ink-900/70 ring-1 ring-ink-900/[0.07]">Aucun événement n&apos;est programmé pour le moment. Vous pouvez demander une démonstration de DocuPro à tout moment depuis la page <SmartLink href="/contact" className="font-semibold text-brand-700 underline">Contact</SmartLink>.</p>
           ) : (
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {upcoming.map(({ event, phase }) => (
@@ -72,9 +72,9 @@ export default async function EvenementsPage({ params }: PageProps<"/[lang]/even
           )}
 
           <section className="mt-16 rounded-[22px] bg-white p-6 ring-1 ring-ink-900/[0.07] md:p-8">
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Une démonstration en dehors d&apos;une matinale ?</h2>
+            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Une démonstration de DocuPro ?</h2>
             <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-900/65 sm:text-sm">
-              Une démonstration de 30 minutes, gratuite et sans engagement, en visio ou dans vos locaux, appliquée à votre activité.
+              Demandez une démonstration de Docu-Archives et de Docu-Courriers, appliquée à votre organisation. Le format et la durée sont convenus avec vous.
             </p>
             <SmartLink href="/contact" className="mt-5 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700">
               Réserver un créneau

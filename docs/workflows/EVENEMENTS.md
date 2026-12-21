@@ -1,7 +1,7 @@
 # Module Événements — exploitation
 
 Rubrique publique `/evenements` (français seulement), inscriptions sans compte, administration
-`/admin/evenements`, export CSV. Premier événement : *Les Matinales de l'Immobilier Digital* (10 décembre 2026).
+`/admin/evenements`, export CSV. Aucun événement n'est publié par défaut : la page `/evenements` affiche alors un message neutre avec un lien vers le contact. Un événement d'exemple (*Démonstration DocuPro en ligne*, brouillon) peut être créé ; ses dates, sa capacité et son programme sont des valeurs d'exemple à remplacer avant publication.
 
 ## Architecture (décidée faute d'existant)
 
@@ -23,9 +23,10 @@ Voir `.env.example`. `EVENTS_DB_PATH`, `EVENTS_ADMIN_PASSWORD` (≥ 12 car.), `E
 `EVENTS_EMAIL_FROM` (avec Hostinger : l'adresse de la boîte `EVENTS_SMTP_USER`), `EVENTS_SMTP_HOST` (`smtp.hostinger.com`), `EVENTS_SMTP_PORT` (465 SSL par défaut), `EVENTS_SMTP_USER`, `EVENTS_SMTP_PASSWORD`, ou `RESEND_API_KEY` en alternative (domaine vérifié chez Resend) ; `EVENTS_EMAIL_REPLY_TO` facultative. Le SMTP prime s'il est complet.
 Secrets lus côté serveur seulement. Sans les deux variables d'administration, `/admin/evenements` reste fermé.
 
-## Premier événement
+## Événement d'exemple
 
-Idempotent (clé : slug `matinales-immobilier-digital-2026`), créé en **brouillon**, lieu **provisoire**, 40 places.
+Données dans `src/lib/events/seed-data.ts` (`demoEvent`, slug `demonstration-docupro-en-ligne`). Idempotent (clé : slug), créé en **brouillon**,
+lieu « En ligne » **provisoire**, 40 places (valeur d'exemple), date fictive (14 janvier 2027), sans visuel ni offre.
 
 ```bash
 npm run events:seed                     # insère s'il manque, ne modifie rien sinon
@@ -34,8 +35,13 @@ node scripts/seed-events.ts --force     # remet le contenu aux valeurs d'origine
 ```
 
 En production (image sans `scripts/`) : se connecter à `/admin/evenements` ; si la base est vide, le bouton
-« Initialiser l'événement des Matinales » crée l'événement. Puis **Publier** depuis la page de l'événement.
-Le visuel est provisoire (`/images/hero/syndic.jpg`) : le remplacer par le visuel officiel (champ « Image »).
+« Créer l'événement d'exemple » crée l'événement. Le modifier (dates, capacité, programme, image) puis **Publier** depuis sa page.
+
+## Bandeau de l'accueil
+
+`src/lib/events/featured.ts` : `featuredEvent` vaut `null` par défaut, donc aucun bandeau sur l'accueil. Pour mettre un événement
+en avant, publier l'événement puis renseigner `featuredEvent` (slug, titre, accroche, dates, texte de date et de lieu, affiche facultative).
+Le bandeau disparaît seul après `endsAt` (au prochain build).
 
 ## Utiliser l'administration
 
@@ -78,7 +84,7 @@ Contrôle manuel : `EVENTS_DB_PATH=./data/test.db EVENTS_ADMIN_PASSWORD=… EVEN
 
 `docker-compose.yml` monte le volume `docupro-events` sur `/app/data` et transmet les variables ; ajouter les secrets au
 `.env` du serveur, reconstruire l'image, relancer. Sauvegarder le volume (fichier `events.db` + `-wal`) comme toute donnée.
-Configuration externe : domaine d'envoi vérifié chez Resend (SPF/DKIM), validation administrative de l'Hôtel Tiama (puis
+Configuration externe : domaine d'envoi vérifié chez Resend (SPF/DKIM), confirmation du lieu ou des modalités de connexion (puis
 « Confirmer le lieu »), visuel officiel de l'événement.
 
 ## À ne pas oublier

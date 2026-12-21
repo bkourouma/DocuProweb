@@ -29,6 +29,25 @@ dans `git log`). Dates absolues (`AAAA-MM-JJ`). Pas de secret, pas de contenu de
 - Images hero : fichiers hérités dans `public/images/hero/` (`*.jpg`), à remplacer par
   les visuels DocuPro au lot 1.
 
+## État (lot 5 : outils, comparatif, assistant, événements)
+
+- **Outils gratuits** : 6 outils GED/archivage, 100 % navigateur (`src/lib/tools.ts`, logique pure testée dans
+  `src/lib/tools-logic/`) : intercalaires à QR (repères papier), durée d'utilité administrative, bordereau de
+  versement / d'élimination, accusé de réception de courrier, plan de classement et nommage, volumétrie de
+  numérisation. Aucune durée ni règle légale codée : tout est saisi par l'utilisateur. Les anciens slugs
+  immobiliers sont supprimés, sans redirection (site neuf).
+- **Comparatif** : « DocuPro face aux approches courantes » (dossiers partagés + Excel, GED générique, SAE
+  spécialisé, papier). Seule DocuPro est chiffrée ; les autres colonnes sont des tendances (statuts par ligne).
+  Contrôle : `node scripts/check-comparatif-en.mjs`.
+- **Assistant** : « DocuPro IA » (`src/lib/assistant/`), sans prix ni dépendance à `pricing.ts`. L'écran d'acquisition
+  actuel travaille sans intercalaire (mode QR + OCR existant côté serveur, non proposé) : ne pas le promettre.
+- **Événements** : module conservé ; événement d'exemple « Démonstration DocuPro en ligne » en brouillon,
+  `featuredEvent` à `null` (aucun bandeau par défaut).
+- À reprendre par les autres lots : anciens liens `/outils/*` dans `dates.ts`, `blog.ts`, `guides.ts`,
+  `landings.ts`, wiki ; message d'accueil du chat (`chat-widget.tsx`) qui cite les tarifs ; ids de domaine du
+  comparatif dans `roles.tsx` et `ecosystem.tsx` (remplacement provisoire) ; images orphelines
+  `public/images/events/matinales-affiche.webp` et `public/images/hero/syndic.jpg`.
+
 ## Prochaines étapes
 
 1. Valider le lot 0 : `npm install`, `npm run lint`, `npm test`, `npm run build`.

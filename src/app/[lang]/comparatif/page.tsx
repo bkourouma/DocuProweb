@@ -10,12 +10,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/comparatif
   if (!hasLocale(lang)) return {};
   const t = translator(lang);
   const title = t(
-    "Comparatif DocuPro : fonctionnalités GED et courrier",
-    "DocuPro comparison: document management and mail features",
+    "Comparatif DocuPro : face aux approches courantes d'archivage et de courrier",
+    "DocuPro comparison: against common archiving and mail approaches",
   );
   const description = t(
-    `${rows.length} fonctionnalités comparées par domaine : archivage, courrier, recherche, sécurité. Sources publiques des éditeurs, septembre 2026.`,
-    `${rows.length} features compared by domain: archiving, mail, search, security. Vendors' public sources, September 2026.`,
+    `${rows.length} fonctions comparées par domaine : acquisition, recherche, cycle de vie, courrier, sécurité. Dossiers partagés, GED générique, SAE, papier : des tendances, à valider en démonstration.`,
+    `${rows.length} features compared by domain: acquisition, search, life cycle, mail, security. Shared folders, generic DMS, archiving system, paper: general trends, to be validated in a demo.`,
   );
   return {
     title,

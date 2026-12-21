@@ -20,8 +20,8 @@ export async function ToolsSection() {
             </h2>
             <p className="mt-5 text-base text-ink-900/60 md:text-lg">
               {t(
-                "Quittances, baux et calculateurs, gratuits et sans inscription.",
-                "Rent receipts, leases and calculators, free and with no sign-up.",
+                "Intercalaires à QR, échéances de conservation, bordereaux, accusés de réception : des outils gratuits et sans inscription.",
+                "QR dividers, retention deadlines, transfer slips, acknowledgements of receipt: free tools with no sign-up.",
               )}
             </p>
           </div>

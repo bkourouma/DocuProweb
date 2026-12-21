@@ -14,15 +14,15 @@ const time = await load("src/lib/events/time.ts");
 const auth = await load("src/lib/events/auth.ts");
 const mail = await load("src/lib/events/email.ts");
 const rl = await load("src/lib/events/rate-limit.ts");
-const { matinales } = await load("src/lib/events/seed-data.ts");
+const { demoEvent } = await load("src/lib/events/seed-data.ts");
 
 const base = {
   fullName: "Awa Koné",
-  company: "Syndic Plateau",
+  company: "Société Plateau",
   jobTitle: "Directrice",
   email: "awa@example.ci",
   phone: "+225 01 02 03 04 05",
-  activity: "Syndic de copropriété",
+  activity: "Service d'archives",
   seats: 1,
   comment: "",
   consentProcessing: true,
@@ -31,11 +31,11 @@ const base = {
 const reg = (n: number, extra: Record<string, unknown> = {}) => ({ ...base, email: `p${n}@example.ci`, company: `Société ${n}`, ...extra });
 
 function seed(overrides: Record<string, unknown> = {}) {
-  const { event } = svc.upsertEventBySlug({ ...matinales, directSeats: 0, publicationStatus: "published", ...overrides }, true);
+  const { event } = svc.upsertEventBySlug({ ...demoEvent, directSeats: 0, publicationStatus: "published", ...overrides }, true);
   return event;
 }
 
-// Horloge figée avant l'événement du seed (10 décembre 2026) : les tests ne dépendent pas de la date du jour.
+// Horloge figée avant l'événement du seed (14 janvier 2027) : les tests ne dépendent pas de la date du jour.
 mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-15T09:00:00Z") });
 after(() => mock.timers.reset());
 
@@ -46,25 +46,25 @@ beforeEach(() => {
 
 describe("initialisation du premier événement", () => {
   it("est idempotente : deux exécutions, un seul événement", () => {
-    const a = svc.upsertEventBySlug(matinales);
-    const b = svc.upsertEventBySlug(matinales);
+    const a = svc.upsertEventBySlug(demoEvent);
+    const b = svc.upsertEventBySlug(demoEvent);
     assert.equal(a.action, "created");
     assert.equal(b.action, "unchanged");
     assert.equal(svc.listAllEvents().length, 1);
-    assert.equal(svc.upsertEventBySlug(matinales, true).action, "updated");
+    assert.equal(svc.upsertEventBySlug(demoEvent, true).action, "updated");
     assert.equal(svc.listAllEvents().length, 1);
   });
 
-  it("enregistre les valeurs attendues (40 places, 10 inscrits directs, 10 décembre 2026, lieu provisoire, brouillon)", () => {
-    const e = svc.upsertEventBySlug(matinales).event;
+  it("enregistre les valeurs attendues (40 places, 14 janvier 2027, lieu provisoire, brouillon)", () => {
+    const e = svc.upsertEventBySlug(demoEvent).event;
     assert.equal(e.capacity, 40);
-    assert.equal(e.directSeats, 10);
+    assert.equal(e.directSeats, 0);
     assert.equal(e.venueStatus, "provisional");
     assert.equal(e.publicationStatus, "draft");
-    assert.equal(time.formatDateFr(e.startsAt, e.timezone), "Jeudi 10 décembre 2026");
+    assert.equal(time.formatDateFr(e.startsAt, e.timezone), "Jeudi 14 janvier 2027");
     assert.equal(time.formatTimeFr(e.startsAt, e.timezone), "09h00");
-    assert.equal(e.program.length, 5);
-    assert.equal(e.promo.visible, true);
+    assert.equal(e.program.length, 4);
+    assert.equal(e.promo.visible, false);
   });
 });
 
@@ -82,8 +82,8 @@ describe("validation", () => {
   });
 
   it("normalise les noms d'entreprise (casse, accents, ponctuation)", () => {
-    assert.equal(val.companyKey("  Société GÉNÉRALE-Immo. "), "societegeneraleimmo");
-    assert.equal(val.companyKey("SIGA immo"), val.companyKey("siga  Immo"));
+    assert.equal(val.companyKey("  Société GÉNÉRALE-Archives. "), "societegeneralearchives");
+    assert.equal(val.companyKey("SIGA archives"), val.companyKey("siga  Archives"));
   });
 
   it("n'accepte pas de consentement commercial implicite", () => {
@@ -102,7 +102,7 @@ describe("validation", () => {
 describe("inscription, capacité et doublons", () => {
   it("enregistre, attribue une référence unique et un statut confirmé", () => {
     seed();
-    const r = svc.registerForEvent("matinales-immobilier-digital-2026", base, new Date("2026-11-20T10:00:00Z"));
+    const r = svc.registerForEvent("demonstration-docupro-en-ligne", base, new Date("2026-11-20T10:00:00Z"));
     assert.equal(r.ok, true);
     assert.match(r.registration.reference, /^EVT-[A-Z2-9]{8}$/);
     assert.equal(r.registration.status, "confirmed");
@@ -112,7 +112,7 @@ describe("inscription, capacité et doublons", () => {
 
   it("refuse un doublon (même e-mail, casse différente) mais autorise après annulation", () => {
     seed();
-    const slug = "matinales-immobilier-digital-2026";
+    const slug = "demonstration-docupro-en-ligne";
     const first = svc.registerForEvent(slug, base);
     assert.equal(svc.registerForEvent(slug, { ...base, email: "AWA@example.ci".toLowerCase() }).code, "duplicate");
     svc.cancelRegistration(first.registration.id);
@@ -182,14 +182,14 @@ describe("inscription, capacité et doublons", () => {
 });
 
 describe("plafond par entreprise", () => {
-  const co = (n: number, name = "Siga Immo") => ({ ...reg(n), company: name });
+  const co = (n: number, name = "Siga Archives") => ({ ...reg(n), company: name });
 
   it("accepte 2 inscrits par entreprise puis met le 3e en liste d'attente (même avec des places libres)", () => {
     const ev = seed();
     assert.equal(ev.maxPerCompany, 2);
     assert.equal(svc.registerForEvent(ev.slug, co(1)).registration.status, "confirmed");
-    assert.equal(svc.registerForEvent(ev.slug, co(2, "SIGA  immo.")).registration.status, "confirmed");
-    const third = svc.registerForEvent(ev.slug, co(3, "siga-immo")).registration;
+    assert.equal(svc.registerForEvent(ev.slug, co(2, "SIGA  archives.")).registration.status, "confirmed");
+    const third = svc.registerForEvent(ev.slug, co(3, "siga-archives")).registration;
     assert.equal(third.status, "waitlist");
     assert.equal(third.waitlistReason, "company");
     assert.equal(svc.getStats(ev.id).confirmedSeats, 2);
@@ -246,7 +246,7 @@ describe("annulation, liste d'attente, présence", () => {
   it("marque les présences et calcule la répartition par activité", () => {
     const ev = seed();
     const a = svc.registerForEvent(ev.slug, reg(1)).registration;
-    svc.registerForEvent(ev.slug, reg(2, { activity: "Gestion locative" }));
+    svc.registerForEvent(ev.slug, reg(2, { activity: "Direction" }));
     svc.setAttendance(a.id, "present");
     const s = svc.getStats(ev.id);
     assert.equal(s.present, 1);
@@ -255,10 +255,10 @@ describe("annulation, liste d'attente, présence", () => {
 
   it("recherche et filtre les inscrits", () => {
     const ev = seed();
-    svc.registerForEvent(ev.slug, reg(1, { company: "Alpha Immo" }));
-    svc.registerForEvent(ev.slug, reg(2, { company: "Beta", activity: "Gestion locative" }));
+    svc.registerForEvent(ev.slug, reg(1, { company: "Alpha Archives" }));
+    svc.registerForEvent(ev.slug, reg(2, { company: "Beta", activity: "Direction" }));
     assert.equal(svc.listRegistrations(ev.id, { q: "alpha" }).length, 1);
-    assert.equal(svc.listRegistrations(ev.id, { activity: "Gestion locative" }).length, 1);
+    assert.equal(svc.listRegistrations(ev.id, { activity: "Direction" }).length, 1);
     assert.equal(svc.listRegistrations(ev.id, { q: "100%" }).length, 0);
   });
 
@@ -268,7 +268,7 @@ describe("annulation, liste d'attente, présence", () => {
     svc.registerForEvent(ev.slug, reg(2));
     assert.equal(svc.deleteRegistration(a.id), true);
     assert.equal(svc.purgeExpiredRegistrations(new Date("2026-12-20T00:00:00Z")).registrations, 0);
-    assert.equal(svc.purgeExpiredRegistrations(new Date("2027-02-01T00:00:00Z")).registrations, 1);
+    assert.equal(svc.purgeExpiredRegistrations(new Date("2027-03-01T00:00:00Z")).registrations, 1);
   });
 });
 
@@ -303,7 +303,7 @@ describe("fuseaux, authentification, e-mails, débit", () => {
   });
 
   it("produit les e-mails sans HTML injecté et avec le statut du lieu", () => {
-    const ev = svc.upsertEventBySlug(matinales).event;
+    const ev = svc.upsertEventBySlug(demoEvent).event;
     const r = { ...base, fullName: "<b>Awa</b> K", reference: "EVT-AAAAAAAA", cancelToken: "tok" };
     for (const kind of ["confirmation", "waitlist", "cancellation", "reminder"]) {
       const m = mail.renderEmail(kind, ev, r, "https://docupro.example");

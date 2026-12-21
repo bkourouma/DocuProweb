@@ -8,6 +8,7 @@ import { getEventBySlug, getStats } from "@/lib/events/service";
 
 export async function GET(request: Request) {
   if (!allow(`places:${clientIp(request.headers)}`, 60, 60 * 1000)) return jsonNoStore({ error: "Trop de requêtes." }, 429);
+  if (!featuredEvent) return jsonNoStore({ remaining: null }); // aucun événement mis en avant
   const event = getEventBySlug(featuredEvent.slug);
   if (!event || event.publicationStatus === "draft" || !event.showRemaining) return jsonNoStore({ remaining: null });
   return jsonNoStore({ remaining: getStats(event.id).remaining, capacity: event.capacity });

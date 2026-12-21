@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 
-// Les générateurs de documents utilisent la date du jour : ils sont rendus uniquement dans le navigateur.
+// Les outils utilisent la date du jour : ils sont rendus uniquement dans le navigateur.
 function Skeleton() {
   return (
     <div className="grid animate-pulse gap-6 lg:grid-cols-[1fr_1.05fr]">
@@ -12,7 +12,12 @@ function Skeleton() {
   );
 }
 
-export const ReceiptGenerator = dynamic(() => import("./documents").then((m) => m.ReceiptGenerator), { ssr: false, loading: Skeleton });
-export const ResidentialLeaseGenerator = dynamic(() => import("./documents").then((m) => m.ResidentialLeaseGenerator), { ssr: false, loading: Skeleton });
-export const CommercialLeaseGenerator = dynamic(() => import("./documents").then((m) => m.CommercialLeaseGenerator), { ssr: false, loading: Skeleton });
-export const InventoryGenerator = dynamic(() => import("./documents").then((m) => m.InventoryGenerator), { ssr: false, loading: Skeleton });
+const calc = () => import("./calculators");
+const doc = () => import("./documents");
+
+export const DividerSheetGenerator = dynamic(() => doc().then((m) => m.DividerSheetGenerator), { ssr: false, loading: Skeleton });
+export const RetentionCalculator = dynamic(() => calc().then((m) => m.RetentionCalculator), { ssr: false, loading: Skeleton });
+export const TransferSlipGenerator = dynamic(() => doc().then((m) => m.TransferSlipGenerator), { ssr: false, loading: Skeleton });
+export const MailAckGenerator = dynamic(() => doc().then((m) => m.MailAckGenerator), { ssr: false, loading: Skeleton });
+export const NamingPlanGenerator = dynamic(() => calc().then((m) => m.NamingPlanGenerator), { ssr: false, loading: Skeleton });
+export const VolumetryEstimator = dynamic(() => calc().then((m) => m.VolumetryEstimator), { ssr: false, loading: Skeleton });

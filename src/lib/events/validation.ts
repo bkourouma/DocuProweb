@@ -87,7 +87,7 @@ export function safeImage(value: string): string {
   return "";
 }
 
-/** Clé de comparaison d'un nom d'entreprise : sans accents, casse, ponctuation ni espaces (« Siga Immo. » = « SIGA immo »). */
+/** Clé de comparaison d'un nom d'entreprise : sans accents, casse, ponctuation ni espaces (« Siga Archives. » = « SIGA archives »). */
 export function companyKey(name: string): string {
   return name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }

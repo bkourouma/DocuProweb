@@ -1,68 +1,60 @@
-// Premier événement : Les Matinales de l'Immobilier Digital (10 décembre 2026, Abidjan).
+// Événement d'exemple : « Démonstration DocuPro en ligne ». Contenu neutre, à adapter avant toute publication.
 // Inséré par `scripts/seed-events.ts` ou par le bouton de l'administration (idempotent, clé : slug).
-// Créé en brouillon : la publication reste un acte explicite de l'administrateur.
+// Créé en brouillon : la publication reste un acte explicite de l'administrateur. Aucun événement n'est publié par défaut.
+// Les dates, la capacité et les créneaux du programme sont des VALEURS D'EXEMPLE (date fictive à venir) : à remplacer
+// depuis l'administration avant de publier.
 
 import type { EventInput } from "./service.ts";
 
-export const MATINALES_SLUG = "matinales-immobilier-digital-2026";
+export const DEMO_SLUG = "demonstration-docupro-en-ligne";
 
-export const matinales: EventInput = {
-  slug: MATINALES_SLUG,
-  title: "Les Matinales de l'Immobilier Digital",
-  theme: "Syndics et agences immobilières : optimisez votre gestion grâce au digital et à l'intelligence artificielle.",
-  tagline: "Charges de copropriété, loyers, impayés : découvrez comment simplifier et automatiser votre gestion immobilière.",
+export const demoEvent: EventInput = {
+  slug: DEMO_SLUG,
+  title: "Démonstration DocuPro en ligne",
+  theme: "Archives et courrier : découvrez Docu-Archives et Docu-Courriers lors d'une démonstration en ligne.",
+  tagline: "Une présentation en ligne des deux modules de DocuPro, avec temps de questions.",
   description: [
-    "Alliance Consultants organise une matinée professionnelle consacrée à la transformation digitale des métiers de l'immobilier.",
-    "Cette rencontre s'adresse principalement aux syndics de copropriété, aux gestionnaires locatifs et aux responsables d'agences immobilières.",
-    "Les participants découvriront comment les outils numériques peuvent faciliter le suivi des charges, des appels de fonds, des loyers, des règlements et des impayés.",
-    "Une démonstration de la plateforme DocuPro permettra d'illustrer les possibilités de centralisation et de pilotage des activités immobilières.",
-    "Un temps d'échange avec les participants et un cocktail sont également prévus.",
+    "Cette démonstration en ligne présente DocuPro, la plateforme de gestion électronique de documents et de système d'archivage électronique éditée par Alliance Consultants.",
+    "Docu-Archives : acquisition et indexation de documents, recherche, export, durée d'utilité administrative, sort final et épuration, prêt et communication des documents.",
+    "Docu-Courriers : bureau d'ordre, imputation, parapheur et suivi des échéances. Un temps d'échange permet de poser vos questions.",
   ].join("\n\n"),
-  organizer: "Alliance Consultants RCI",
+  organizer: "Alliance Consultants", // identique à `legal.publisher` (src/lib/site.ts), recopié ici car site.ts n'est pas importable sans alias
   solution: "DocuPro",
-  startsAt: "2026-12-10T09:00:00.000Z", // 09h00 à Abidjan (UTC+0, sans heure d'été)
-  endsAt: "2026-12-10T11:00:00.000Z",
+  startsAt: "2027-01-14T09:00:00.000Z", // DATE FICTIVE d'exemple : 09h00 à Abidjan (UTC+0, sans heure d'été)
+  endsAt: "2027-01-14T10:00:00.000Z",
   timezone: "Africa/Abidjan",
-  venueName: "Hôtel Tiama",
-  venueCity: "Abidjan",
-  venueDistrict: "Plateau",
-  venueStatus: "provisional", // cotation en cours : à passer en « confirmé » après validation administrative
-  capacity: 40,
-  directSeats: 10, // 10 inscrits directs par téléphone déduits des 40 places
-  maxPerCompany: 2, // une place par inscription ; au-delà de 2 par entreprise, liste d'attente
+  venueName: "En ligne",
+  venueCity: "", // événement en ligne : pas de ville
+  venueDistrict: "",
+  venueStatus: "provisional", // exemple : le lien de connexion sera envoyé par e-mail ; à passer en « confirmé » une fois les modalités arrêtées
+  capacity: 40, // valeur d'exemple, à ajuster
+  directSeats: 0,
+  maxPerCompany: 2, // valeur d'exemple : une place par inscription ; au-delà, liste d'attente
   waitlistEnabled: true,
-  showRemaining: true,
-  feeLabel: "Gratuite, sur inscription",
+  showRemaining: false,
+  feeLabel: "Sur inscription",
   publicationStatus: "draft",
   registrationStatus: "open",
   cancelled: false,
-  image: "/images/hero/syndic.jpg", // visuel provisoire : remplacer par le visuel officiel depuis l'administration
+  image: "", // aucun visuel : à renseigner depuis l'administration
   audience: [
-    "Syndics de copropriété",
-    "Gestionnaires de résidences",
-    "Administrateurs de biens",
-    "Agences immobilières",
-    "Responsables de gestion locative",
-    "Décideurs immobiliers",
+    "Services d'archives",
+    "Responsables de la gestion documentaire",
+    "Bureaux d'ordre et services courrier",
+    "Directions et services métiers",
   ],
-  topics: ["Suivi des charges et appels de fonds", "Loyers, règlements et impayés", "Centralisation et pilotage de l'activité", "Digital et intelligence artificielle pour l'immobilier"],
+  topics: [
+    "Docu-Archives : acquisition et indexation, recherche, export",
+    "Durée d'utilité administrative, sort final, épuration, prêt et communication",
+    "Docu-Courriers : bureau d'ordre, imputation, parapheur, échéances",
+  ],
   program: [
-    { time: "09h00 – 09h15", label: "Accueil et introduction" },
-    { time: "09h15 – 09h35", label: "Enjeux de la digitalisation des syndics et agences" },
-    { time: "09h35 – 10h15", label: "Démonstration DocuPro" },
-    { time: "10h15 – 10h35", label: "Questions et échanges" },
-    { time: "10h35 – 11h00", label: "Présentation de l'offre spéciale et cocktail" },
+    { time: "09h00 – 09h10", label: "Accueil et présentation de DocuPro" },
+    { time: "09h10 – 09h30", label: "Docu-Archives" },
+    { time: "09h30 – 09h45", label: "Docu-Courriers" },
+    { time: "09h45 – 10h00", label: "Questions et échanges" },
   ],
-  practicalInfo: "Participation gratuite, sur inscription, dans la limite des places disponibles (40). Accueil dès 08h45. Le lieu est en cours de confirmation : il vous sera communiqué par e-mail.",
-  promo: {
-    visible: true,
-    title: "Offre Privilège DocuPro",
-    items: [
-      "Premier mois d'abonnement offert.",
-      "10 % de réduction sur les 12 mensualités payantes suivantes.",
-      "Migration initiale standard des données offerte selon un périmètre convenu.",
-    ],
-    note: "Commandes signées du 10 au 17 décembre 2026 inclus.",
-  },
+  practicalInfo: "Événement en ligne, sur inscription, dans la limite des places disponibles. Les modalités de connexion sont communiquées par e-mail aux personnes inscrites.",
+  promo: { visible: false, title: "", items: [], note: "" },
   retentionMonths: 24,
 };

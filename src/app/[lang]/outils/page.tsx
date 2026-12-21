@@ -12,12 +12,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/outils">):
   if (!hasLocale(lang)) return {};
   const t = translator(lang);
   const title = t(
-    "Outils gratuits de gestion locative en Côte d'Ivoire",
-    "Free property management tools for Côte d'Ivoire",
+    "Outils gratuits pour l'archivage et le courrier",
+    "Free tools for archiving and mail",
   );
   const description = t(
-    "Quittance de loyer, bail d'habitation, bail commercial OHADA, état des lieux, caution, rendement, commission, charges : outils gratuits, sans inscription.",
-    "Rent receipts, residential and OHADA commercial leases, inventories, deposits, yield, commission and condominium charges: free tools, no sign-up.",
+    "Intercalaires à QR, échéance de conservation, bordereau de versement, accusé de réception, plan de classement, volumétrie : outils gratuits, sans inscription.",
+    "QR dividers, retention deadline, transfer slip, acknowledgement of receipt, filing plan, digitisation volume: free tools, no sign-up.",
   );
   return {
     title,
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/outils">):
 }
 
 export default async function OutilsPage() {
-  const { locale, t } = await getI18n();
+  const { t } = await getI18n();
   const badges = [
     { Icon: Sparkles, label: t("100 % gratuit", "100% free") },
     { Icon: Zap, label: t("Sans inscription", "No sign-up") },
@@ -52,13 +52,13 @@ export default async function OutilsPage() {
               <span className="size-1.5 rounded-full bg-mint-400" /> {t("Outils gratuits", "Free tools")}
             </span>
             <h1 className="mt-6 font-display text-[2rem] leading-[1.08] sm:text-4xl sm:leading-[1.03] font-bold tracking-tight text-balance md:text-7xl">
-              {t("La boîte à outils ", "The property manager's ")}
-              <span className="text-gradient">{t("du gestionnaire immobilier.", "toolbox.")}</span>
+              {t("La boîte à outils ", "The toolbox for ")}
+              <span className="text-gradient">{t("de l'archivage et du courrier.", "archiving and mail.")}</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base text-white/65 sm:text-lg">
               {t(
-                "Quittances, baux, états des lieux, caution, rendement, commissions, charges de copropriété : générez vos documents et faites vos calculs en quelques secondes. Et quand vous voulez que tout se fasse tout seul, DocuPro prend le relais.",
-                "Rent receipts, leases, inventories, deposits, yield, commissions, condominium charges: generate your documents and run your numbers in seconds. And when you want it all to run on its own, DocuPro takes over.",
+                "Intercalaires à QR, échéances de conservation, bordereaux, accusés de réception, plan de classement, volumétrie de numérisation : préparez vos documents et faites vos calculs en quelques secondes. Et pour gérer tout cela dans la durée, DocuPro prend le relais.",
+                "QR dividers, retention deadlines, transfer slips, acknowledgements of receipt, filing plans, digitisation volumes: prepare your documents and run your numbers in seconds. And to manage all of it over time, DocuPro takes over.",
               )}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm text-white/70">
@@ -94,10 +94,10 @@ export default async function OutilsPage() {
                 ),
               },
               {
-                title: t("Pensés pour la Côte d'Ivoire", "Built for Côte d'Ivoire"),
+                title: t("Vos règles, pas les nôtres", "Your rules, not ours"),
                 text: t(
-                  "Baux d'habitation et commercial OHADA, quittances, états des lieux, caution, commissions et charges de copropriété.",
-                  "Residential and OHADA commercial leases, rent receipts, inventories, deposits, commissions and condominium charges.",
+                  "Durées, préfixes, hypothèses : vous paramétrez tout et les calculs restent visibles. Aucune règle légale n'est imposée par les outils.",
+                  "Periods, prefixes, assumptions: you set everything and the calculations stay visible. The tools impose no legal rule.",
                 ),
               },
             ].map(({ title, text }) => (
@@ -108,29 +108,27 @@ export default async function OutilsPage() {
             ))}
           </div>
         </section>
-        {/* Page de destination française seulement : pas de bandeau en anglais */}
-        {locale === "fr" && (
-          <section className="mx-auto max-w-6xl px-5 pb-24">
-            <div className="flex flex-col gap-5 rounded-[28px] bg-white p-8 ring-1 ring-ink-900/[0.07] md:flex-row md:items-center md:justify-between md:p-10">
-              <div className="max-w-2xl">
-                <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Vos clients et vos visites méritent mieux qu&apos;un tableur</h2>
-                <p className="mt-3 text-ink-900/65">
-                  Les outils gratuits règlent un besoin ponctuel. Pour suivre vos prospects, vos visites, vos offres et vos relances au quotidien, découvrez le{" "}
-                  <SmartLink href="/crm-immobilier-cote-divoire" className="font-medium text-brand-600 hover:underline">
-                    logiciel CRM immobilier
-                  </SmartLink>{" "}
-                  de DocuPro, pour les agences comme pour les promoteurs.
-                </p>
-              </div>
-              <SmartLink
-                href="/crm-immobilier-cote-divoire"
-                className="inline-flex shrink-0 items-center justify-center rounded-full bg-ink-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-ink-800"
-              >
-                Découvrir le CRM immobilier
-              </SmartLink>
+        <section className="mx-auto max-w-6xl px-5 pb-24">
+          <div className="flex flex-col gap-5 rounded-[28px] bg-white p-8 ring-1 ring-ink-900/[0.07] md:flex-row md:items-center md:justify-between md:p-10">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+                {t("Vos archives et votre courrier méritent mieux qu'un tableur", "Your archives and your mail deserve better than a spreadsheet")}
+              </h2>
+              <p className="mt-3 text-ink-900/65">
+                {t(
+                  "Les outils gratuits règlent un besoin ponctuel. Pour gérer vos archives et votre courrier au quotidien, découvrez DocuPro : Docu-Archives pour l'archivage, Docu-Courriers pour le courrier.",
+                  "The free tools cover a one-off need. To manage your archives and your mail day to day, discover DocuPro: Docu-Archives for archiving, Docu-Courriers for mail.",
+                )}
+              </p>
             </div>
-          </section>
-        )}
+            <SmartLink
+              href="/tarifs"
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-ink-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-ink-800"
+            >
+              {t("Voir les tarifs", "See pricing")}
+            </SmartLink>
+          </div>
+        </section>
       </main>
       <FinalCta />
     </>

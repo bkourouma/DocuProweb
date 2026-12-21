@@ -1,37 +1,34 @@
-// Comparatif ImmoTopia face à trois éditeurs ivoiriens.
-// Les lignes et les sources sont générées depuis l'Excel de veille (voir comparatif-data.ts) ;
-// ce fichier porte ce qui ne se déduit pas du tableau : produits, domaines, libellés.
-// Le comparatif reprend tout le périmètre de l'Excel, fonctions en cours de développement comprises,
-// comme le permet la règle éditoriale de content.ts. Régénérer les données :
-// python scripts/comparatif-from-excel.py <chemin de l'Excel>
-// puis mettre à jour la traduction comparatif-data.en.ts et vérifier : node scripts/check-comparatif-en.mjs
+// Comparatif « DocuPro face aux approches courantes ».
+// Les lignes sont rédigées à la main à partir de la documentation fonctionnelle de DocuPro (comparatif-data.ts,
+// traduction dans comparatif-data.en.ts). Les quatre autres colonnes décrivent des approches, pas des produits :
+// des tendances générales, à valider en démonstration. Vérifier la traduction : node scripts/check-comparatif-en.mjs
 
-import { compareRows, compareSources } from "./comparatif-data";
-import { compareRowsEn, compareSourcesEn } from "./comparatif-data.en";
+import { compareRows } from "./comparatif-data";
+import { compareRowsEn } from "./comparatif-data.en";
 import type { DomainId } from "./comparatif-domains";
 import type { Locale } from "./i18n";
 
-export type Status = "oui" | "partiel" | "nd" | "absent" | "verif";
+/** couvert, partiel (ou « selon le produit »), non couvert. */
+export type Status = "oui" | "partiel" | "non";
 
 export type CompareRow = {
   domain: DomainId;
   feature: string;
-  /** ImmoTopia, ChezvousBO, Logestimmo, WIMMO */
-  statuses: [Status, Status, Status, Status];
+  /** DocuPro, dossiers partagés + Excel, GED générique, SAE spécialisé, solution papier */
+  statuses: [Status, Status, Status, Status, Status];
   note: string;
-  sources: string[];
 };
 
-export type CompareSource = { ref: string; editor: string; page: string; url: string; limit: string };
+type Bilingual = { fr: string; en: string };
 
-export const CONSULTED_ON: Record<Locale, string> = { fr: "23 septembre 2026", en: "23 September 2026" };
-
-export const products = [
-  { id: "immotopia", name: "ImmoTopia", color: "#5B5BF7", site: "" },
-  { id: "chezvousbo", name: "ChezvousBO", color: "#F472B6", site: "https://onboarding.chez-vous.ci/" },
-  { id: "logestimmo", name: "Logestimmo", color: "#38BDF8", site: "https://logestimmo.com/" },
-  { id: "wimmo", name: "WIMMO", color: "#FACC15", site: "https://www.wimmo-ci.com/" },
-] as const;
+/** Les cinq colonnes. Couleurs neutres, hors marques tierces ; seule la première reprend la couleur de la charte. */
+export const products: readonly { id: string; name: Bilingual; short: Bilingual; color: string }[] = [
+  { id: "docupro", name: { fr: "DocuPro", en: "DocuPro" }, short: { fr: "DocuPro", en: "DocuPro" }, color: "#5B5BF7" },
+  { id: "partages", name: { fr: "Dossiers partagés + Excel", en: "Shared folders + Excel" }, short: { fr: "Partagés + Excel", en: "Shared + Excel" }, color: "#64748B" },
+  { id: "ged", name: { fr: "GED générique", en: "Generic DMS" }, short: { fr: "GED générique", en: "Generic DMS" }, color: "#0D9488" },
+  { id: "sae", name: { fr: "SAE spécialisé", en: "Specialised archiving system" }, short: { fr: "SAE spécialisé", en: "Archiving system" }, color: "#B7791F" },
+  { id: "papier", name: { fr: "Solution papier", en: "Paper-based" }, short: { fr: "Papier", en: "Paper" }, color: "#A8A29E" },
+];
 
 export { comparatifHref, domains, type DomainId } from "./comparatif-domains";
 
@@ -40,34 +37,34 @@ type StatusInfo = { label: string; short: string; hint: string };
 /** Libellés des statuts par langue : `statusMeta[locale][status]`. */
 export const statusMeta: Record<Locale, Record<Status, StatusInfo>> = {
   fr: {
-    oui: { label: "Annoncé", short: "Oui", hint: "Fonction annoncée explicitement par l'éditeur." },
-    partiel: { label: "Partiel", short: "Partiel", hint: "Fonction proche, ou décrite en partie seulement." },
-    nd: { label: "Non documenté", short: "—", hint: "Rien trouvé dans les pages publiques examinées. Cela ne prouve pas que la fonction est absente." },
-    absent: { label: "Absent", short: "Absent", hint: "L'éditeur signale lui-même que la fonction manque." },
-    verif: { label: "En cours de vérification", short: "…", hint: "Pages publiques de l'éditeur pas encore examinées pour cette fonction." },
+    oui: { label: "Couvert", short: "Couvert", hint: "Fonction présente. Pour DocuPro : décrite dans sa documentation fonctionnelle. Pour une approche : ce qu'elle fait typiquement." },
+    partiel: { label: "Partiel", short: "Partiel", hint: "Fonction partielle, manuelle, ou variable selon le produit." },
+    non: { label: "Non couvert", short: "Non", hint: "Fonction généralement absente de cette approche." },
   },
   en: {
-    oui: { label: "Advertised", short: "Yes", hint: "Feature explicitly advertised by the vendor." },
-    partiel: { label: "Partial", short: "Partial", hint: "A similar feature, or one only partly described." },
-    nd: { label: "Not documented", short: "—", hint: "Nothing found in the public pages reviewed. This does not prove the feature is missing." },
-    absent: { label: "Missing", short: "Missing", hint: "The vendor itself states that the feature is missing." },
-    verif: { label: "Being verified", short: "…", hint: "The vendor's public pages have not yet been reviewed for this feature." },
+    oui: { label: "Covered", short: "Covered", hint: "Feature present. For DocuPro: described in its functional documentation. For an approach: what it typically does." },
+    partiel: { label: "Partial", short: "Partial", hint: "Partial or manual feature, or one that varies by product." },
+    non: { label: "Not covered", short: "No", hint: "Feature generally absent from this approach." },
   },
 };
 
 /** Lignes en français (ordre et statuts identiques dans les deux langues). */
 export const rows = compareRows;
-export const sources = compareSources;
 
 export const rowsFor = (locale: Locale): CompareRow[] => (locale === "en" ? compareRowsEn : compareRows);
-export const sourcesFor = (locale: Locale): CompareSource[] => (locale === "en" ? compareSourcesEn : compareSources);
 
 export const rowsOf = (domain: DomainId, locale: Locale = "fr") => rowsFor(locale).filter((r) => r.domain === domain);
 
-/** Nombre de fonctions annoncées (« Oui ») par produit, sur un ensemble de lignes. */
-export function scores(list: CompareRow[] = rows) {
-  return products.map((_, i) => list.filter((r) => r.statuses[i] === "oui").length);
+/**
+ * Nombre de fonctions « couvertes » par DocuPro (comptage réel des lignes).
+ * Seule DocuPro est chiffrée : les lignes viennent de ses fonctions, les autres colonnes sont des tendances.
+ */
+export function docuproScore(list: CompareRow[] = rows) {
+  return list.filter((r) => r.statuses[0] === "oui").length;
 }
 
-/** Ce qu'ImmoTopia annonce et qu'aucun des trois autres ne documente pleinement. */
+/** Statuts d'une approche (index de `products`) sur un ensemble de lignes : pour afficher des pastilles, jamais un total. */
+export const statusesOf = (list: CompareRow[], index: number): Status[] => list.map((r) => r.statuses[index]);
+
+/** Couvert par DocuPro et par aucune des quatre autres approches : aucune n'a « couvert » (un « partiel » n'enlève pas l'exclusivité). */
 export const isExclusive = (r: CompareRow) => r.statuses[0] === "oui" && r.statuses.slice(1).every((s) => s !== "oui");
