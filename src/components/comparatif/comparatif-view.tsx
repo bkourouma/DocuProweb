@@ -1,37 +1,35 @@
 "use client";
 
 import { AnimatePresence, animate, motion, useInView } from "framer-motion";
-import { ChevronDown, ExternalLink, Search, Sparkles, Swords } from "lucide-react";
+import { ChevronDown, Search, Sparkles, Swords } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  CONSULTED_ON,
+  docuproScore,
   domains,
   isExclusive,
   products,
   rowsFor,
-  scores,
-  sourcesFor,
+  statusesOf,
   statusMeta,
   type CompareRow,
   type DomainId,
+  type Status,
 } from "@/lib/comparatif";
 import { useI18n } from "../locale-provider";
 import { CoverageMap } from "./coverage-map";
-import { Legend, StatusDot } from "./status";
+import { Legend, StatusDot, StatusStrip } from "./status";
 
 const plain = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 export function ComparatifView() {
   const { locale, t } = useI18n();
   const rows = rowsFor(locale);
-  const sources = sourcesFor(locale);
-  const hasVerif = rows.some((r) => r.statuses.includes("verif"));
-  const [rival, setRival] = useState(0); // 0 = les trois, sinon index du concurrent en duel
+  const [rival, setRival] = useState(0); // 0 = toutes les approches, sinon index de l'approche en duel avec DocuPro
   const [onlyExclusive, setOnlyExclusive] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<DomainId>(domains[0].id);
 
-  const cols = rival ? [0, rival] : [0, 1, 2, 3];
+  const cols = rival ? [0, rival] : products.map((_, i) => i);
   const q = plain(query.trim());
   const visible = useMemo(
     () => rowsFor(locale).filter((r) => (!onlyExclusive || isExclusive(r)) && (!q || plain(`${r.feature} ${r.note}`).includes(q))),
@@ -57,7 +55,7 @@ export function ComparatifView() {
     <div className="flex flex-wrap items-center gap-2">
       <div role="radiogroup" aria-label={t("Mode de comparaison", "Comparison mode")} className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-ink-900/10 bg-white p-1 text-xs font-semibold whitespace-nowrap shadow-sm [scrollbar-width:none]">
         <Swords className="ms-2 me-1 size-3.5 text-ink-900/40" aria-hidden />
-        {[t("Les trois", "All three"), ...products.slice(1).map((p) => t(`Duel ${p.name}`, `vs ${p.name}`))].map((label, i) => (
+        {[t("Toutes les approches", "All approaches"), ...products.slice(1).map((p) => t(`DocuPro / ${p.short.fr}`, `DocuPro / ${p.short.en}`))].map((label, i) => (
           <button
             key={label}
             role="radio"
@@ -76,7 +74,7 @@ export function ComparatifView() {
           onlyExclusive ? "border-sun-500 bg-sun-500 text-ink-950" : "border-ink-900/10 bg-white text-ink-900/70 hover:text-ink-900"
         }`}
       >
-        <Sparkles className="size-3.5" /> {t("Ce que seul DocuPro annonce", "Only DocuPro advertises")}
+        <Sparkles className="size-3.5" /> {t("Ce que seul DocuPro couvre", "Only DocuPro covers")}
       </button>
       <label className="relative ms-auto w-full sm:w-64">
         <span className="sr-only">{t("Chercher une fonctionnalité", "Search for a feature")}</span>
@@ -85,14 +83,14 @@ export function ComparatifView() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={t("Chercher : caisse, WhatsApp, bail…", "Search: cash desk, WhatsApp, lease…")}
+          placeholder={t("Chercher : DUA, parapheur, courrier…", "Search: retention, sign-off, mail…")}
           className="min-h-11 w-full rounded-full border border-ink-900/10 bg-white py-2 ps-9 pe-4 text-base shadow-sm md:min-h-0 md:text-sm outline-none focus:border-brand-500"
         />
       </label>
     </div>
   );
 
-  const total = scores(rows);
+  const total = docuproScore(rows);
 
   return (
     <>
@@ -106,26 +104,30 @@ export function ComparatifView() {
               <span className="size-1.5 rounded-full bg-mint-400" /> {t("Comparatif", "Comparison")}
             </span>
             <h1 className="mt-6 font-display text-4xl leading-[1.03] font-bold tracking-tight text-balance md:text-7xl">
-              {t("DocuPro face à", "DocuPro versus")}{" "}
-              <span className="text-gradient">{t("trois logiciels similaires.", "three similar software products.")}</span>
+              {t("DocuPro face aux", "DocuPro compared with")}{" "}
+              <span className="text-gradient">{t("approches courantes.", "common approaches.")}</span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base text-white/65 md:mt-6 md:text-lg">
               {t(
-                `${rows.length} fonctionnalités passées au crible, domaine par domaine, à partir des pages publiques de chaque éditeur, consultées le ${CONSULTED_ON.fr}. Chaque case renvoie à sa source.`,
-                `${rows.length} features examined, domain by domain, based on each vendor's public pages, consulted on ${CONSULTED_ON.en}. Every cell links to its source.`,
+                `${rows.length} fonctions d'archivage et de courrier, domaine par domaine : ce que DocuPro couvre, et ce que font typiquement les dossiers partagés avec Excel, une GED générique, un SAE spécialisé ou une solution papier.`,
+                `${rows.length} archiving and mail features, domain by domain: what DocuPro covers, and what shared folders with Excel, a generic DMS, a specialised archiving system or a paper-based setup typically do.`,
               )}
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-2.5 sm:gap-3 md:mt-12 lg:grid-cols-4">
-            {products.map((p, i) => (
-              <ScoreCard key={p.id} name={p.name} color={p.color} value={total[i]} max={rows.length} lead={i === 0} />
-            ))}
+          <div className="mt-10 grid grid-cols-2 gap-2.5 sm:gap-3 md:mt-12 lg:grid-cols-5">
+            {products.map((p, i) =>
+              i === 0 ? (
+                <ScoreCard key={p.id} name={p.name[locale]} color={p.color} value={total} max={rows.length} />
+              ) : (
+                <ProfileCard key={p.id} name={p.name[locale]} color={p.color} statuses={statusesOf(rows, i)} label={t(`${p.name.fr} : une pastille par fonction`, `${p.name.en}: one dot per feature`)} />
+              ),
+            )}
           </div>
           <p className="mt-3 text-center text-xs text-white/45">
             {t(
-              `Nombre de fonctions annoncées explicitement par l'éditeur, sur ${rows.length}.`,
-              `Number of features explicitly advertised by the vendor, out of ${rows.length}.`,
+              `Seule DocuPro est chiffrée : ${total} fonctions couvertes sur ${rows.length}. Les lignes viennent des fonctions de DocuPro : sa colonne est donc la mieux fournie par construction. Les autres approches sont des tendances, montrées par une pastille par fonction, sans total.`,
+              `Only DocuPro is counted: ${total} features covered out of ${rows.length}. The rows come from DocuPro's own features, so its column is the fullest by design. The other approaches are trends, shown as one dot per feature, with no total.`,
             )}
           </p>
 
@@ -134,18 +136,18 @@ export function ComparatifView() {
               <h2 className="font-display text-3xl leading-tight font-bold tracking-tight md:text-4xl">{t("La carte, en un coup d'œil.", "The map, at a glance.")}</h2>
               <p className="mt-4 text-white/60">
                 {t(
-                  "Plus la bulle est pleine, plus l'éditeur couvre le domaine. Cliquez sur une ligne pour voir le détail, fonction par fonction.",
-                  "The fuller the bubble, the more of the domain the vendor covers. Click a row to see the detail, feature by feature.",
+                  "Plus la bulle de DocuPro est pleine, plus il couvre le domaine. Pour les autres approches, une pastille par fonction. Cliquez sur une ligne pour voir le détail.",
+                  "The fuller DocuPro's bubble, the more of the domain it covers. For the other approaches, one dot per feature. Click a row to see the detail.",
                 )}
               </p>
               <div className="mt-6">
-                <Legend dark withVerif={hasVerif} />
+                <Legend dark />
               </div>
               <p className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm text-white/60">
-                <strong className="text-white/85">{t("« Non documenté » ne veut pas dire « absent ».", "“Not documented” does not mean “missing”.")}</strong>{" "}
+                <strong className="text-white/85">{t("Des tendances, pas des produits.", "Trends, not products.")}</strong>{" "}
                 {t(
-                  "Cela signifie que nous n'avons rien trouvé dans les pages publiques de l'éditeur. Une démonstration chez lui peut montrer davantage.",
-                  "It means we found nothing in the vendor's public pages. A demo from the vendor may show more.",
+                  "Les colonnes des approches décrivent ce qu'elles font en général, sans produit ni total chiffré ; « partiel » signifie souvent « selon le produit ». À valider en démonstration.",
+                  "The approach columns describe what they generally do, with no product and no total; “partial” often means “depends on the product”. To be validated in a demo.",
                 )}
               </p>
             </div>
@@ -199,32 +201,15 @@ export function ComparatifView() {
         </div>
       </div>
 
-      {/* ——— Méthode et sources ——— */}
-      <section id="sources" className="bg-paper pb-20">
+      {/* ——— Méthode ——— */}
+      <section id="methode" className="bg-paper pb-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="rounded-[28px] border border-ink-900/[0.07] bg-white p-5 shadow-sm sm:p-6 md:p-10">
-            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">{t("Méthode et sources", "Method and sources")}</h2>
-            <p className="mt-3 max-w-3xl text-ink-900/60">
-              {t(
-                `Pour les trois concurrents, nous ne décrivons que ce qu'ils annoncent eux-mêmes publiquement, sans tester leurs logiciels. Pages consultées le ${CONSULTED_ON.fr}. Un éditeur cité peut nous écrire pour faire corriger une case : nous la mettrons à jour.`,
-                `For the three competitors, we only describe what they publicly advertise themselves, without testing their software. Pages consulted on ${CONSULTED_ON.en}. Any vendor listed can write to us to have a cell corrected: we will update it.`,
-              )}
-            </p>
-            <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-2 md:grid-cols-2">
-              {sources.map((s) => (
-                <li key={s.ref} id={`src-${s.ref}`} className="flex min-w-0 gap-3 rounded-2xl bg-paper p-3 text-sm target:ring-2 target:ring-brand-500">
-                  <span className="grid h-7 min-w-9 place-items-center rounded-lg bg-ink-900 px-1.5 font-mono text-xs font-bold text-white">{s.ref}</span>
-                  <span className="min-w-0">
-                    <span className="font-semibold">{s.editor}</span> · {s.page}
-                    {s.url.startsWith("http") && (
-                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="mt-0.5 flex min-h-11 items-center md:min-h-0 gap-1 truncate text-xs text-brand-600 hover:underline">
-                        <ExternalLink className="size-3 shrink-0" /> <span className="truncate">{s.url.replace(/^https?:\/\//, "")}</span>
-                      </a>
-                    )}
-                    <span className="mt-0.5 block text-xs text-ink-900/45">{s.limit}</span>
-                  </span>
-                </li>
-              ))}
+            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">{t("Méthode", "Method")}</h2>
+            <ul className="mt-4 max-w-3xl list-disc space-y-2 ps-5 text-ink-900/65">
+              <li>{t("Les lignes viennent de la documentation fonctionnelle de DocuPro : une fonction n'y figure que si l'application la réalise aujourd'hui.", "The rows come from DocuPro's functional documentation: a feature is listed only if the application does it today.")}</li>
+              <li>{t("Les colonnes des approches décrivent des tendances générales, pas des produits. Quand une approche varie beaucoup d'un produit à l'autre, la case indique « partiel ». Seule la colonne DocuPro est chiffrée, car les lignes en sont issues ; les autres approches ne le sont pas.", "The approach columns describe general trends, not products. When an approach varies a lot from one product to another, the cell says “partial”. Only the DocuPro column is counted, because the rows come from it; the other approaches are not.")}</li>
+              <li>{t("Ce comparatif est à valider en démonstration, sur vos propres documents et votre propre courrier.", "This comparison is to be validated in a demo, on your own documents and mail.")}</li>
             </ul>
           </div>
         </div>
@@ -233,7 +218,7 @@ export function ComparatifView() {
   );
 }
 
-function ScoreCard({ name, color, value, max, lead }: { name: string; color: string; value: number; max: number; lead: boolean }) {
+function ScoreCard({ name, color, value, max }: { name: string; color: string; value: number; max: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
   const [n, setN] = useState(0);
@@ -243,7 +228,7 @@ function ScoreCard({ name, color, value, max, lead }: { name: string; color: str
     return () => c.stop();
   }, [inView, value]);
   return (
-    <div ref={ref} className={`rounded-3xl p-4 sm:p-5 ${lead ? "glow-border" : "border border-white/10 bg-white/[0.035]"}`}>
+    <div ref={ref} className="glow-border rounded-3xl p-4 sm:p-5">
       <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-white/80">
         <span className="size-2.5 rounded-full" style={{ background: color, boxShadow: `0 0 12px ${color}` }} />
         {name}
@@ -265,9 +250,21 @@ function ScoreCard({ name, color, value, max, lead }: { name: string; color: str
   );
 }
 
+function ProfileCard({ name, color, statuses, label }: { name: string; color: string; statuses: Status[]; label: string }) {
+  return (
+    <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-4 text-white sm:p-5">
+      <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-white/80">
+        <span className="size-2.5 rounded-full" style={{ background: color }} />
+        {name}
+      </p>
+      <StatusStrip statuses={statuses} label={label} className="mt-4" />
+    </div>
+  );
+}
+
 function DomainBlock({ id, label, pitch, list, cols }: { id: DomainId; label: string; pitch: string; list: CompareRow[]; cols: number[] }) {
-  const { t } = useI18n();
-  const s = scores(list);
+  const { locale, t } = useI18n();
+  const n = docuproScore(list);
   return (
     <section id={id} className="scroll-mt-36 py-8 first:pt-0 md:scroll-mt-28">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -275,25 +272,21 @@ function DomainBlock({ id, label, pitch, list, cols }: { id: DomainId; label: st
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">{label}</h2>
           <p className="mt-1.5 text-ink-900/55">{pitch}</p>
         </div>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:flex sm:gap-4" aria-label={t("Fonctions annoncées dans ce domaine", "Features advertised in this domain")}>
-          {cols.map((i) => (
-            <div key={i} className="min-w-0 text-xs sm:w-20">
-              <p className="truncate font-semibold text-ink-900/70">{products[i].name}</p>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink-900/[0.07]">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${(s[i] / list.length) * 100}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                  className="h-full rounded-full"
-                  style={{ background: products[i].color }}
-                />
-              </div>
-              <p className="mt-0.5 tabular-nums text-ink-900/45">
-                {s[i]}/{list.length}
-              </p>
-            </div>
-          ))}
+        <div className="w-full min-w-0 text-xs sm:w-28" aria-label={t("Fonctions de DocuPro couvertes dans ce domaine", "DocuPro features covered in this domain")}>
+          <p className="truncate font-semibold text-ink-900/70">DocuPro</p>
+          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink-900/[0.07]">
+            <motion.div
+              initial={{ width: 0 }}
+              whileInView={{ width: `${(n / list.length) * 100}%` }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full rounded-full"
+              style={{ background: products[0].color }}
+            />
+          </div>
+          <p className="mt-0.5 tabular-nums text-ink-900/45">
+            {n}/{list.length}
+          </p>
         </div>
       </div>
 
@@ -301,8 +294,8 @@ function DomainBlock({ id, label, pitch, list, cols }: { id: DomainId; label: st
         <div className="hidden items-center gap-3 border-b border-ink-900/[0.06] px-5 py-3 text-xs font-semibold text-ink-900/45 md:flex">
           <span className="flex-1">{t("Fonctionnalité", "Feature")}</span>
           {cols.map((i) => (
-            <span key={i} className={`text-center ${cols.length === 2 ? "w-32" : "w-24"}`} style={{ color: i === 0 ? products[0].color : undefined }}>
-              {products[i].name}
+            <span key={i} className={`text-center leading-tight ${cols.length === 2 ? "w-32" : "w-24"}`} style={{ color: i === 0 ? products[0].color : undefined }}>
+              {products[i].short[locale]}
             </span>
           ))}
           <span className="w-6" />
@@ -327,7 +320,7 @@ function Row({ row, cols }: { row: CompareRow; cols: number[] }) {
         <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 md:flex-nowrap md:gap-y-0 font-medium break-words">
           {row.feature}
           {exclusive && (
-            <span className="shrink-0 rounded-full bg-sun-500/15 px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#b45309] uppercase">{t("Exclusif", "Exclusive")}</span>
+            <span className="shrink-0 rounded-full bg-sun-500/15 px-2 py-0.5 text-[10px] font-bold tracking-wide text-[#b45309] uppercase">{t("Seul DocuPro", "DocuPro only")}</span>
           )}
         </span>
         <span className="flex min-w-0 items-start gap-3 md:items-center">
@@ -336,7 +329,7 @@ function Row({ row, cols }: { row: CompareRow; cols: number[] }) {
             {cols.map((i) => (
               <span key={i} className={`flex min-w-0 items-center gap-1.5 md:justify-center ${cols.length === 2 ? "md:w-32" : "md:w-24"}`}>
                 <StatusDot status={row.statuses[i]} />
-                <span className="truncate text-xs text-ink-900/55 md:hidden">{products[i].name}</span>
+                <span className="truncate text-xs text-ink-900/55 md:hidden">{products[i].short[locale]}</span>
               </span>
             ))}
           </span>
@@ -351,20 +344,12 @@ function Row({ row, cols }: { row: CompareRow; cols: number[] }) {
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-900/50">
                 {cols.map((i) => (
                   <span key={i}>
-                    <strong className="text-ink-900/70">{products[i].name}</strong>
+                    <strong className="text-ink-900/70">{products[i].name[locale]}</strong>
                     {t(" : ", ": ")}
                     {statusMeta[locale][row.statuses[i]].label.toLowerCase()}
                   </span>
                 ))}
               </div>
-              <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-ink-900/50">
-                {t("Sources :", "Sources:")}
-                {row.sources.map((s) => (
-                  <a key={s} href={`#src-${s}`} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md bg-white px-2 py-1 font-mono md:min-h-0 md:min-w-0 md:px-1.5 md:py-0.5 font-semibold text-brand-600 ring-1 ring-ink-900/10 hover:bg-brand-500 hover:text-white">
-                    {s}
-                  </a>
-                ))}
-              </p>
             </div>
           </motion.div>
         )}

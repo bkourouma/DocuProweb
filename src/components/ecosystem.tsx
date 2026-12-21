@@ -117,9 +117,9 @@ export function Ecosystem() {
           <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm font-semibold">
             {(
               [
-                ["communication", t("Comparer la communication", "Compare communication")],
-                ["portails-service", t("Comparer les portails", "Compare portals")],
-                ["integrations", t("Comparer les intégrations", "Compare integrations")],
+                ["courrier", t("Comparer la communication", "Compare communication")],
+                ["pret", t("Comparer les portails", "Compare portals")],
+                ["export", t("Comparer les intégrations", "Compare integrations")],
               ] as const
             ).map(([d, label]) => (
               <SmartLink

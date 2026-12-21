@@ -13,31 +13,31 @@ import { Eyebrow, Reveal, trackSpotlight } from "./ui";
 // Domaine du comparatif qui prolonge chaque onglet
 const compareFor: Record<RoleId, { domain: DomainId; label: { fr: string; en: string } }> = {
   directeur: {
-    domain: "pilotage",
+    domain: "securite",
     label: { fr: "Comparer le pilotage face aux autres logiciels", en: "Compare oversight features with other software" },
   },
   comptable: {
-    domain: "gestion-locative",
+    domain: "acquisition",
     label: { fr: "Comparer la gestion locative face aux autres logiciels", en: "Compare rental management with other software" },
   },
   agent: {
-    domain: "biens-commercial",
+    domain: "classement",
     label: { fr: "Comparer le CRM et les biens face aux autres logiciels", en: "Compare CRM and listings with other software" },
   },
   gestionnaire: {
-    domain: "gestion-locative",
+    domain: "acquisition",
     label: { fr: "Comparer la gestion locative face aux autres logiciels", en: "Compare rental management with other software" },
   },
   proprietaire: {
-    domain: "portails-service",
+    domain: "recherche",
     label: { fr: "Comparer les portails face aux autres logiciels", en: "Compare portals with other software" },
   },
   locataire: {
-    domain: "portails-service",
+    domain: "recherche",
     label: { fr: "Comparer les portails face aux autres logiciels", en: "Compare portals with other software" },
   },
   coproprietaire: {
-    domain: "syndic",
+    domain: "cycle-de-vie",
     label: { fr: "Comparer le syndic face aux autres logiciels", en: "Compare condominium features with other software" },
   },
 };

@@ -8,17 +8,17 @@ const load = (rel: string) => import(new URL(`../../${rel}`, import.meta.url).hr
 const dbm = await load("src/lib/events/db.ts");
 const rl = await load("src/lib/events/rate-limit.ts");
 const svc = await load("src/lib/events/service.ts");
-const { matinales } = await load("src/lib/events/seed-data.ts");
+const { demoEvent } = await load("src/lib/events/seed-data.ts");
 const route = await load("src/app/api/events/checkin/route.ts");
 
-const SLUG = "matinales-immobilier-digital-2026";
+const SLUG = "demonstration-docupro-en-ligne";
 const online = (n: number) => ({
   fullName: `Invité Numéro${n}`,
   company: `Société ${n}`,
   jobTitle: "Directeur",
   email: `p${n}@example.ci`,
   phone: "+225 01 02 03 04 05",
-  activity: "Syndic de copropriété",
+  activity: "Service d'archives",
   seats: 1,
   comment: "",
   consentProcessing: true,
@@ -27,7 +27,7 @@ const online = (n: number) => ({
 const walk = (extra: Record<string, unknown> = {}) => ({
   action: "walkin",
   fullName: "Kofi Mensah",
-  company: "Agence Cocody",
+  company: "Société Cocody",
   jobTitle: "Gérant",
   email: "kofi.mensah@example.ci",
   phone: "+225 07 08 09 10 11",
@@ -36,7 +36,7 @@ const walk = (extra: Record<string, unknown> = {}) => ({
 });
 
 function seed(overrides: Record<string, unknown> = {}) {
-  return svc.upsertEventBySlug({ ...matinales, directSeats: 0, publicationStatus: "published", ...overrides }, true).event;
+  return svc.upsertEventBySlug({ ...demoEvent, directSeats: 0, publicationStatus: "published", ...overrides }, true).event;
 }
 const count = () => Number((dbm.getDb().prepare("SELECT COUNT(*) AS n FROM event_registrations").get() as { n: number }).n);
 
@@ -56,7 +56,7 @@ async function call(payload: unknown, opts: { ip?: string; origin?: string; raw?
 }
 
 let key = "";
-// Horloge figée avant l'événement du seed (10 décembre 2026) : les tests ne dépendent pas de la date du jour.
+// Horloge figée avant l'événement du seed (14 janvier 2027) : les tests ne dépendent pas de la date du jour.
 mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-15T09:00:00Z") });
 after(() => mock.timers.reset());
 
@@ -110,7 +110,7 @@ describe("list", () => {
     assert.equal(r.json.present, 1);
     assert.deepEqual(Object.keys(r.json).sort(), ["event", "ok", "present", "total"]);
     assert.deepEqual(Object.keys(r.json.event).sort(), ["startsAt", "startsAtLabel", "title"]);
-    assert.equal(r.json.event.startsAtLabel, "Jeudi 10 décembre 2026 à 09h00");
+    assert.equal(r.json.event.startsAtLabel, "Jeudi 14 janvier 2027 à 09h00");
     for (const needle of [key, "@example.ci", "+225", "Invité", "Société"]) assert.ok(!r.text.includes(needle), needle);
   });
 });
@@ -246,7 +246,7 @@ describe("walkin", () => {
     const before = count();
     const r = await call(ok(walk({ website: "http://spam.example", fullName: "  Robot   Spam " })));
     assert.equal(r.status, 200);
-    assert.deepEqual(r.json, { ok: true, matched: false, guest: { id: "", fullName: "Robot Spam", company: "Agence Cocody", checkedIn: true } });
+    assert.deepEqual(r.json, { ok: true, matched: false, guest: { id: "", fullName: "Robot Spam", company: "Société Cocody", checkedIn: true } });
     assert.equal(count(), before);
   });
 });

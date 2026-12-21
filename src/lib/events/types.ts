@@ -1,11 +1,10 @@
 // Types et constantes partagés entre serveur et client pour le module Événements (aucun code serveur ici).
 
 export const ACTIVITIES = [
-  "Syndic de copropriété",
-  "Gestion locative",
-  "Agence immobilière",
-  "Promoteur immobilier",
-  "Gestionnaire de patrimoine",
+  "Service d'archives",
+  "Bureau d'ordre / courrier",
+  "Direction",
+  "Service informatique",
   "Autre",
 ] as const;
 export type Activity = (typeof ACTIVITIES)[number];

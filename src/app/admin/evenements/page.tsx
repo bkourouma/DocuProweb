@@ -76,8 +76,8 @@ export default async function AdminEvents({ searchParams }: { searchParams: Prom
 
         {events.length === 0 ? (
           <div className={card}>
-            <p>Aucun événement. Vous pouvez créer le premier (« Les Matinales de l&apos;Immobilier Digital », 10 décembre 2026) en un clic, en brouillon :</p>
-            <form action={seedFirstEvent} className="mt-4"><button className={btnPrimary}>Initialiser l&apos;événement des Matinales</button></form>
+            <p>Aucun événement. Vous pouvez créer un événement d&apos;exemple (« Démonstration DocuPro en ligne », date fictive à modifier) en un clic, en brouillon :</p>
+            <form action={seedFirstEvent} className="mt-4"><button className={btnPrimary}>Créer l&apos;événement d&apos;exemple</button></form>
           </div>
         ) : (
           <>

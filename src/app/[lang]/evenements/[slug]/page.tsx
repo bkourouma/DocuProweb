@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/evenements
   const fullTitle = `${event.title} — ${formatDateFr(event.startsAt, event.timezone)}`;
   const title = fullTitle.length <= 60 ? fullTitle : `${event.title} — ${formatDateFr(event.startsAt, event.timezone).replace(/^\S+\s/, "")}`;
   // Description ≤ 160 caractères : l'accroche seule si l'ensemble est trop long
-  const details = `${event.venueCity}, ${formatTimeFr(event.startsAt, event.timezone)}–${formatTimeFr(event.endsAt, event.timezone)}. ${event.feeLabel}.`;
+  const details = `${event.venueCity ? `${event.venueCity}, ` : event.venueName ? `${event.venueName}, ` : ""}${formatTimeFr(event.startsAt, event.timezone)}–${formatTimeFr(event.endsAt, event.timezone)}. ${event.feeLabel}.`;
   const fullDescription = `${event.tagline} ${details}`;
   const description = fullDescription.length <= 160 ? fullDescription : clamp(fullDescription, 160);
   const images = event.image ? [{ url: event.image.startsWith("/") ? `${SITE_URL}${event.image}` : event.image, alt: event.title }] : undefined;
@@ -77,16 +77,16 @@ export default async function EventPage({ params }: PageProps<"/[lang]/evenement
     startDate: event.startsAt,
     endDate: event.endsAt,
     eventStatus: event.cancelled ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventAttendanceMode: event.venueCity ? "https://schema.org/OfflineEventAttendanceMode" : "https://schema.org/OnlineEventAttendanceMode",
     inLanguage: "fr-CI",
     image: absoluteImage ? [absoluteImage] : undefined,
-    location: { "@type": "Place", name: event.venueName || event.venueCity, address: { "@type": "PostalAddress", addressLocality: event.venueCity, addressRegion: event.venueDistrict, addressCountry: "CI" } },
+    location: event.venueCity
+      ? { "@type": "Place", name: event.venueName || event.venueCity, address: { "@type": "PostalAddress", addressLocality: event.venueCity, addressRegion: event.venueDistrict, addressCountry: "CI" } }
+      : { "@type": "VirtualLocation", url: `${SITE_URL}/evenements/${event.slug}` },
     organizer: { "@type": "Organization", name: event.organizer },
     offers: {
       "@type": "Offer",
       url: `${SITE_URL}/evenements/${event.slug}`,
-      price: 0,
-      priceCurrency: "XOF",
       availability: stats.remaining > 0 ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
     },
   };
@@ -192,7 +192,7 @@ export default async function EventPage({ params }: PageProps<"/[lang]/evenement
             <section aria-labelledby="docupro">
               <h2 id="docupro" className="font-display text-2xl font-bold tracking-tight md:text-3xl">À propos de DocuPro</h2>
               <p className="mt-3 text-ink-900/75">
-                DocuPro est l&apos;ERP immobilier conçu pour la Côte d&apos;Ivoire : gestion locative, syndic de copropriété, CRM, portails propriétaire et locataire, rappels e-mail et WhatsApp, sur une seule plateforme. Il est édité par Alliance Consultants.
+                DocuPro est une plateforme de gestion électronique de documents et d&apos;archivage électronique, avec deux modules : Docu-Archives (archives, durées d&apos;utilité administrative, sort final) et Docu-Courriers (bureau d&apos;ordre, imputation, parapheur, échéances). Elle est éditée par Alliance Consultants.
               </p>
             </section>
 

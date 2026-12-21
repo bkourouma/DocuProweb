@@ -26,8 +26,8 @@ export type ToolMeta = {
   /** Questions fréquentes affichées sur la page ET balisées FAQPage : ne jamais en ajouter une sans la montrer */
   faq: FaqItem[];
   /** Catégorie schema.org de l'application web */
-  appCategory: "BusinessApplication" | "FinanceApplication";
-  icon: "receipt" | "home" | "store" | "shield" | "trending" | "percent" | "building" | "clipboard";
+  appCategory: "BusinessApplication";
+  icon: "qr" | "hourglass" | "archive" | "mail" | "folder" | "storage";
   accent: string;
 };
 
@@ -45,37 +45,37 @@ type ToolSource = Omit<ToolMeta, "category" | "title" | "h1" | "short" | "descri
 
 const sources: ToolSource[] = [
   {
-    slug: "quittance-de-loyer",
-    category: { fr: "Quittances", en: "Receipts" },
+    slug: "intercalaires-qr",
+    category: { fr: "Organisation", en: "Organisation" },
     title: {
-      fr: "Générateur de quittance de loyer",
-      en: "Rent receipt generator",
+      fr: "Générateur de feuille d'intercalaires à QR",
+      en: "QR divider sheet generator",
     },
     short: {
-      fr: "Une quittance propre en PDF, montant en lettres inclus.",
-      en: "A clean PDF rent receipt, amount in words included.",
+      fr: "Des intercalaires à QR code prêts à imprimer pour repérer et séparer vos dossiers et vos lots de papier.",
+      en: "Print-ready QR dividers to mark and separate your files and batches of paper.",
     },
     description: {
-      fr: "Remplissez le formulaire, vérifiez l'aperçu et téléchargez une quittance de loyer au format PDF. Gratuit, sans inscription, rien n'est enregistré.",
-      en: "Fill in the form, check the preview and download a rent receipt as a PDF. Free, no sign-up, nothing is stored.",
+      fr: "Choisissez un préfixe et une plage de numéros, vérifiez l'aperçu et téléchargez une feuille de séparateurs papier à QR code au format PDF. Gratuit, sans inscription, rien n'est enregistré.",
+      en: "Choose a prefix and a number range, check the preview and download a sheet of paper QR code dividers as a PDF. Free, no sign-up, nothing is stored.",
     },
     seoTitle: {
-      fr: "Quittance de loyer Côte d'Ivoire : modèle PDF gratuit",
-      en: "Rent receipt in Côte d'Ivoire: free PDF generator",
+      fr: "Intercalaires à QR code à imprimer : PDF gratuit",
+      en: "Printable QR code divider sheets: free PDF",
     },
-    h1: {
-      fr: "Quittance de loyer en Côte d'Ivoire : générateur et modèle PDF",
-      en: "Rent receipt generator",
+    seoDescription: {
+      fr: "Générez gratuitement une feuille d'intercalaires à QR code en PDF pour repérer et trier vos dossiers et vos lots de papier. Sans inscription, dans votre navigateur.",
+      en: "Generate a free PDF sheet of QR code dividers to mark and sort your paper files and batches. No sign-up, runs in your browser.",
     },
     faq: [
       {
         q: {
-          fr: "La quittance de loyer est-elle obligatoire ?",
-          en: "Is a rent receipt compulsory?",
+          fr: "À quoi servent des intercalaires à QR code ?",
+          en: "What are QR code dividers for?",
         },
         a: {
-          fr: "Dans la pratique, le locataire a tout intérêt à la réclamer : c'est sa preuve de paiement. Le bailleur qui la remet garde lui aussi une trace claire de chaque encaissement. Pour la règle exacte qui s'applique à votre contrat, reportez-vous à votre bail ou demandez conseil à un professionnel du droit.",
-          en: "In practice, the tenant should always ask for one: it is proof of payment. The landlord who issues it also keeps a clear record of every payment. For the exact rule that applies to your lease, check your agreement or ask a legal professional.",
+          fr: "Ce sont des séparateurs papier glissés entre les dossiers ou les lots : ils marquent le début d'un nouvel ensemble et facilitent l'organisation, le tri et le repérage. Le QR code porte la référence de votre choix, lisible avec n'importe quelle application de lecture de QR.",
+          en: "They are paper dividers slipped between files or batches: they mark the start of a new set and help with organising, sorting and locating. The QR code carries the reference of your choice, readable with any QR reader app.",
         },
       },
       {
@@ -90,518 +90,316 @@ const sources: ToolSource[] = [
       },
       {
         q: {
-          fr: "Peut-on établir une quittance pour un paiement par Mobile Money ?",
-          en: "Can I issue a receipt for a Mobile Money payment?",
+          fr: "Que contient le QR code, et comment l'utiliser ?",
+          en: "What does the QR code contain, and how do I use it?",
         },
         a: {
-          fr: "Oui. Le formulaire propose Wave, Orange Money, MTN MoMo et Moov Money, ainsi que le virement, le chèque et les espèces : le mode choisi figure sur la quittance avec la date du paiement. Conservez aussi le message de confirmation de l'opérateur.",
-          en: "Yes. The form offers Wave, Orange Money, MTN MoMo and Moov Money, as well as bank transfer, cheque and cash: the chosen method appears on the receipt with the payment date. Also keep the operator's confirmation message.",
-        },
-      },
-      {
-        q: {
-          fr: "Quelle différence entre une quittance et un reçu de paiement ?",
-          en: "What is the difference between a rent receipt and a payment receipt?",
-        },
-        a: {
-          fr: "La quittance atteste que le loyer (et les charges) d'une période a été payé et la solde. Le reçu constate seulement qu'une somme a été remise, par exemple un acompte ou un paiement partiel, sans dire que la dette est soldée.",
-          en: "A rent receipt confirms that the rent (and charges) for a period has been paid and settled. A payment receipt only records that an amount was handed over, such as a deposit or part payment, without saying the debt is cleared.",
-        },
-      },
-      {
-        q: {
-          fr: "La quittance doit-elle être signée ?",
-          en: "Does the receipt need to be signed?",
-        },
-        a: {
-          fr: "Le document prévoit la signature du bailleur : imprimez le PDF et signez-le, ou signez-le avant de l'envoyer au locataire. Gardez-en un exemplaire.",
-          en: "The document includes space for the landlord's signature: print the PDF and sign it, or sign it before sending it to the tenant. Keep a copy.",
+          fr: "Le contenu du QR est libre : par défaut la référence (préfixe et numéro), ou le modèle que vous définissez. Vous l'utilisez avec votre propre organisation. Imprimez toujours une feuille d'essai avant de produire un grand nombre d'intercalaires.",
+          en: "The QR content is free: by default the reference (prefix and number), or the pattern you define. You use it with your own organisation. Always print a test sheet before producing a large number of dividers.",
         },
       },
     ],
     appCategory: "BusinessApplication",
-    icon: "receipt",
-    accent: "#2EE6A8",
-  },
-  {
-    slug: "bail-habitation",
-    category: { fr: "Contrats", en: "Contracts" },
-    title: {
-      fr: "Modèle de bail d'habitation (Côte d'Ivoire)",
-      en: "Residential lease template (Côte d'Ivoire)",
-    },
-    short: {
-      fr: "Un contrat de bail ivoirien prêt à signer, adapté au droit ivoirien.",
-      en: "A ready-to-sign Ivorian lease agreement, tailored to Ivorian law.",
-    },
-    description: {
-      fr: "Générez un contrat de bail à usage d'habitation inspiré du Code de la construction et de l'habitat ivoirien, puis téléchargez-le en PDF.",
-      en: "Generate a residential lease agreement based on the Ivorian Construction and Housing Code, then download it as a PDF.",
-    },
-    seoTitle: {
-      fr: "Modèle de bail d'habitation Côte d'Ivoire (PDF) | ImmoTopia",
-      en: "Residential lease template Côte d'Ivoire (PDF) | ImmoTopia",
-    },
-    faq: [
-      {
-        q: {
-          fr: "Quel est le plafond de la caution et de l'avance ?",
-          en: "What is the cap on the deposit and advance rent?",
-        },
-        a: {
-          fr: "Pour un logement d'habitation, la caution (dépôt de garantie) et l'avance sur loyer sont chacune plafonnées à deux mois de loyer, selon le Code de la construction et de l'habitat (loi n° 2019-576 du 26 juin 2019). Le modèle reprend ce plafond.",
-          en: "For a residential property, the security deposit and the advance rent are each capped at two months' rent under the Construction and Housing Code (Law No. 2019-576 of 26 June 2019). The template reflects this cap.",
-        },
-      },
-      {
-        q: {
-          fr: "Le bail d'habitation doit-il être enregistré ?",
-          en: "Does a residential lease have to be registered?",
-        },
-        a: {
-          fr: "Le bail doit être enregistré auprès des services des impôts, comme le rappelle le contrat généré. Renseignez-vous auprès de l'administration fiscale ou d'un professionnel du droit sur les droits et délais applicables.",
-          en: "The lease must be registered with the tax authorities, as the generated agreement points out. Check the applicable fees and deadlines with the tax administration or a legal professional.",
-        },
-      },
-      {
-        q: {
-          fr: "Un bail verbal est-il valable ?",
-          en: "Is a verbal lease valid?",
-        },
-        a: {
-          fr: "Nous ne tranchons pas la validité juridique d'un accord oral. Un contrat écrit reste le meilleur moyen de prouver le loyer, la durée, la caution et l'avance convenus : mieux vaut donc formaliser le bail par écrit et le faire relire par un professionnel du droit.",
-          en: "We do not rule on the legal validity of an oral agreement. A written contract remains the best way to prove the agreed rent, term, deposit and advance rent, so it is best to put the lease in writing and have a legal professional review it.",
-        },
-      },
-      {
-        q: {
-          fr: "Quelles mentions un bail d'habitation doit-il contenir ?",
-          en: "What must a residential lease contain?",
-        },
-        a: {
-          fr: "Un bon contrat précise au minimum la désignation du logement, la durée, le loyer et son échéance, la caution et l'avance, ainsi que les obligations de chaque partie. Le modèle couvre ces points.",
-          en: "A sound agreement sets out at least a description of the property, the term, the rent and its due date, the deposit and advance rent, and each party's obligations. The template covers these points.",
-        },
-      },
-      {
-        q: {
-          fr: "Peut-on télécharger le modèle de bail en Word ?",
-          en: "Can the lease template be downloaded in Word?",
-        },
-        a: {
-          fr: "Non : le modèle se télécharge en PDF, généré dans votre navigateur. Il n'existe pas de version Word sur cette page.",
-          en: "No: the template downloads as a PDF, generated in your browser. There is no Word version on this page.",
-        },
-      },
-      {
-        q: {
-          fr: "Faut-il faire un état des lieux avec le bail ?",
-          en: "Should a check-in inventory go with the lease?",
-        },
-        a: {
-          fr: "Un état des lieux contradictoire à l'entrée et à la sortie évite la plupart des litiges sur la caution. ImmoTopia propose aussi un modèle d'état des lieux gratuit.",
-          en: "A joint check-in and check-out inventory prevents most disputes over the deposit. ImmoTopia also offers a free inventory template.",
-        },
-      },
-      {
-        q: {
-          fr: "Le modèle de bail d'habitation est-il gratuit ?",
-          en: "Is the residential lease template free?",
-        },
-        a: {
-          fr: "Oui, il est gratuit et sans inscription. Rien n'est enregistré : le PDF est généré dans votre navigateur. Considérez-le comme un point de départ et faites-le relire par un professionnel du droit pour les situations particulières.",
-          en: "Yes, it is free and needs no sign-up. Nothing is stored: the PDF is generated in your browser. Treat it as a starting point and have a legal professional review it for specific situations.",
-        },
-      },
-    ],
-    appCategory: "BusinessApplication",
-    icon: "home",
+    icon: "qr",
     accent: "#8B8BFF",
   },
   {
-    slug: "bail-commercial",
-    category: { fr: "Contrats", en: "Contracts" },
+    slug: "duree-utilite-administrative",
+    category: { fr: "Cycle de vie", en: "Lifecycle" },
     title: {
-      fr: "Modèle de bail commercial (OHADA)",
-      en: "Commercial lease template (OHADA)",
+      fr: "Calculateur de durée d'utilité administrative et d'échéance de sort final",
+      en: "Administrative retention period and final disposition date calculator",
     },
     h1: {
-      fr: "Modèle de bail commercial OHADA (PDF) – Côte d'Ivoire",
-      en: "OHADA commercial lease template (PDF) – Côte d'Ivoire",
+      fr: "Calculateur de durée d'utilité administrative et d'échéance de sort final",
+      en: "Administrative retention period and final disposition date calculator",
     },
     short: {
-      fr: "Bail à usage professionnel fondé sur l'Acte uniforme OHADA.",
-      en: "A business lease based on the OHADA Uniform Act.",
+      fr: "Calculez l'échéance de conservation à partir d'une date de départ et d'une durée que vous fixez.",
+      en: "Compute the retention deadline from a start date and a period you set.",
     },
     description: {
-      fr: "Générez un modèle de contrat de bail commercial (bail à usage professionnel) fondé sur l'Acte uniforme OHADA, puis téléchargez-le gratuitement en PDF. Ce modèle sert aussi de contrat de bail à usage professionnel.",
-      en: "Generate a commercial lease agreement (business lease) based on the OHADA Uniform Act, then download it as a free PDF. This template also serves as a business lease agreement.",
+      fr: "Indiquez la date de départ, la durée de conservation et le sort final prévu par votre propre règle : l'outil calcule la date d'échéance. Gratuit, sans inscription, rien n'est enregistré.",
+      en: "Enter the start date, the retention period and the final disposition set by your own rule: the tool computes the due date. Free, no sign-up, nothing is stored.",
     },
     seoTitle: {
-      fr: "Modèle de bail commercial OHADA (PDF) – Côte d'Ivoire",
-      en: "OHADA commercial lease template (PDF) – Côte d'Ivoire",
+      fr: "Calcul d'échéance de conservation et de sort final : gratuit",
+      en: "Retention deadline and final disposition calculator: free",
     },
     seoDescription: {
-      fr: "Modèle de bail commercial ou à usage professionnel OHADA, gratuit, en PDF, pour la Côte d'Ivoire : remplissez, téléchargez, faites valider par un avocat.",
-      en: "Free OHADA commercial lease agreement template (PDF) for Côte d'Ivoire: fill in, check the preview, download. Have a lawyer or notary review it.",
+      fr: "Calculez une échéance de conservation et de sort final à partir de la date de départ et de la durée que vous paramétrez. Gratuit, dans votre navigateur.",
+      en: "Compute a retention and final disposition deadline from the start date and the period you set. Free, runs in your browser.",
     },
     faq: [
       {
         q: {
-          fr: "Le bail commercial doit-il être écrit ?",
-          en: "Does a commercial lease have to be in writing?",
+          fr: "Quelle durée de conservation faut-il saisir ?",
+          en: "Which retention period should I enter?",
         },
         a: {
-          fr: "L'Acte uniforme OHADA reconnaît un bail à usage professionnel conclu par une convention « écrite ou non » (art. 103). Mais à défaut d'écrit ou de terme fixé, le bail est réputé conclu pour une durée indéterminée (art. 104). Un écrit signé par les deux parties reste donc fortement conseillé, pour prouver la durée, le loyer et la destination des locaux.",
-          en: "The OHADA Uniform Act recognises a business lease concluded by an agreement that is \"written or not\" (art. 103). But where there is no written agreement or fixed term, the lease is deemed to be for an indefinite period (art. 104). A written lease signed by both parties is therefore strongly advisable, to prove the term, the rent and the permitted use of the premises.",
+          fr: "L'outil n'impose aucune durée : c'est vous qui la saisissez, d'après votre calendrier de conservation, vos règles internes ou les textes qui s'appliquent à votre organisation. Pour une obligation légale précise, rapprochez-vous de votre service juridique ou de vos archives.",
+          en: "The tool imposes no period: you enter it, based on your retention schedule, your internal rules or the texts that apply to your organisation. For a specific legal obligation, check with your legal or records team.",
         },
       },
       {
         q: {
-          fr: "Faut-il enregistrer le bail commercial ?",
-          en: "Does a commercial lease have to be registered?",
+          fr: "Comment l'échéance est-elle calculée ?",
+          en: "How is the deadline computed?",
         },
         a: {
-          fr: "Les articles de l'Acte uniforme consacrés au bail à usage professionnel (art. 101 à 134) ne traitent pas de l'enregistrement fiscal. En pratique, en Côte d'Ivoire, le contrat de bail est généralement enregistré auprès des services des impôts, et le modèle généré le rappelle. Les droits et les délais sont à vérifier auprès de l'administration fiscale ou de votre avocat ou notaire.",
-          en: "The articles of the Uniform Act on business leases (art. 101 to 134) do not deal with tax registration. In practice in Côte d'Ivoire, the lease is generally registered with the tax authorities, and the generated template says so. Check the fees and deadlines with the tax administration or your lawyer or notary.",
+          fr: "Le calcul est affiché : date de départ, plus la durée saisie, donne la date d'échéance, à laquelle s'applique le sort final que vous avez choisi. Vous pouvez modifier chaque paramètre et voir le résultat changer immédiatement.",
+          en: "The calculation is shown: the start date plus the period you entered gives the due date, to which the final disposition you chose applies. You can change any parameter and see the result update at once.",
         },
       },
       {
         q: {
-          fr: "Le modèle PDF est-il gratuit ?",
-          en: "Is the PDF template free?",
+          fr: "Mes données sont-elles envoyées quelque part ?",
+          en: "Is my data sent anywhere?",
         },
         a: {
-          fr: "Oui. Le modèle est gratuit, sans inscription, et rien n'est enregistré : le PDF est généré dans votre navigateur. Il est fourni à titre indicatif et doit être validé par un avocat ou un notaire avant signature.",
-          en: "Yes. The template is free, needs no sign-up, and nothing is stored: the PDF is generated in your browser. It is provided for guidance only and must be reviewed by a lawyer or notary before signing.",
-        },
-      },
-      {
-        q: {
-          fr: "Quelle est la durée d'un bail commercial OHADA ?",
-          en: "How long is an OHADA commercial lease?",
-        },
-        a: {
-          fr: "Les parties fixent librement la durée, déterminée ou indéterminée (art. 104). Le preneur qui a exploité l'activité prévue pendant au moins deux ans a droit au renouvellement ; en cas de renouvellement, le bail est conclu pour trois ans au minimum (art. 123).",
-          en: "The parties are free to set the term, fixed or open-ended (art. 104). A tenant who has run the agreed business for at least two years is entitled to renewal; on renewal, the lease is concluded for at least three years (art. 123).",
-        },
-      },
-      {
-        q: {
-          fr: "Le preneur peut-il sous-louer ou céder le bail ?",
-          en: "Can the tenant sublet or assign the lease?",
-        },
-        a: {
-          fr: "Sauf stipulation contraire du bail, toute sous-location est interdite (art. 121). La cession du bail est possible : elle doit être signifiée ou notifiée au bailleur, et son accord est requis sauf si le preneur cède le bail avec la totalité des éléments qui permettent l'activité (art. 118 à 120).",
-          en: "Unless the lease provides otherwise, any subletting is prohibited (art. 121). The lease can be assigned: the landlord must be formally notified, and their consent is required unless the tenant assigns the lease together with everything that makes the business operate (art. 118 to 120).",
+          fr: "Non. Le calcul est fait dans votre navigateur et rien n'est enregistré. Si vous fermez la page, les valeurs saisies disparaissent.",
+          en: "No. The calculation runs in your browser and nothing is saved. If you close the page, the values you entered are gone.",
         },
       },
     ],
     appCategory: "BusinessApplication",
-    icon: "store",
-    accent: "#38BDF8",
-  },
-  {
-    slug: "etat-des-lieux",
-    category: { fr: "États des lieux", en: "Inventories" },
-    title: {
-      fr: "Modèle d'état des lieux (entrée et sortie)",
-      en: "Move-in and move-out inventory template",
-    },
-    h1: {
-      fr: "Modèle d'état des lieux d'entrée et de sortie (PDF)",
-      en: "Move-in and move-out inventory report template (PDF)",
-    },
-    short: {
-      fr: "Un état des lieux pièce par pièce, à remplir sur place et à signer.",
-      en: "A room-by-room inventory report to fill in on site and sign.",
-    },
-    description: {
-      fr: "Choisissez les pièces, ajoutez les compteurs, les clés et vos observations, puis téléchargez un état des lieux au format PDF, prêt à remplir et à signer.",
-      en: "Pick the rooms, add the meters, keys and your remarks, then download an inventory report as a PDF, ready to fill in and sign.",
-    },
-    seoTitle: {
-      fr: "Modèle d'état des lieux (PDF) — Gratuit | ImmoTopia",
-      en: "Move-in and move-out inventory template (PDF) | ImmoTopia",
-    },
-    seoDescription: {
-      fr: "Modèle d'état des lieux d'entrée et de sortie gratuit en PDF : pièces, éléments et état, compteurs, clés, observations et signatures. Sans inscription.",
-      en: "Free move-in and move-out inventory template (PDF): rooms, items and condition, meters, keys, remarks and signatures. No sign-up needed.",
-    },
-    faq: [
-      {
-        q: {
-          fr: "Un état des lieux est-il obligatoire ?",
-          en: "Is an inventory report compulsory?",
-        },
-        a: {
-          fr: "C'est une pratique très recommandée : il fixe l'état du logement à l'entrée et sert de référence à la sortie. Votre contrat peut aussi le prévoir (le modèle de bail d'habitation de ce site prévoit un état des lieux contradictoire à l'entrée et à la sortie). Pour la règle exacte applicable à votre bail, demandez conseil à un professionnel du droit.",
-          en: "It is highly recommended practice: it records the condition of the property at move-in and serves as the reference at move-out. Your lease may also require it (this site's residential lease template provides for a joint inventory at move-in and move-out). For the exact rule applying to your lease, ask a legal professional.",
-        },
-      },
-      {
-        q: {
-          fr: "Quelle différence entre l'état des lieux d'entrée et celui de sortie ?",
-          en: "What is the difference between a move-in and a move-out inventory?",
-        },
-        a: {
-          fr: "L'état des lieux d'entrée décrit le logement remis au locataire. Celui de sortie décrit le logement rendu et se compare, pièce par pièce, à celui d'entrée : la différence, hors usure normale, éclaire les réparations à la charge du locataire.",
-          en: "The move-in inventory describes the property handed over to the tenant. The move-out inventory describes the property handed back and is compared, room by room, with the move-in one: the difference, beyond normal wear and tear, points to repairs the tenant may be responsible for.",
-        },
-      },
-      {
-        q: {
-          fr: "Quel lien entre l'état des lieux et le dépôt de garantie ?",
-          en: "How does the inventory relate to the security deposit?",
-        },
-        a: {
-          fr: "La caution est restituée à la fin du bail, déduction faite des sommes dues et des réparations locatives constatées à la sortie. Deux états des lieux précis et signés permettent de justifier chaque retenue, ou de la contester.",
-          en: "The deposit is returned at the end of the lease, minus any amounts due and tenant repairs noted at move-out. Two precise, signed inventories make it possible to justify each deduction, or to dispute it.",
-        },
-      },
-      {
-        q: {
-          fr: "Qui doit signer l'état des lieux ?",
-          en: "Who has to sign the inventory?",
-        },
-        a: {
-          fr: "Le bailleur (ou son représentant, par exemple l'agence) et le locataire, présents ensemble : c'est ce qui rend l'état des lieux contradictoire. Chacun garde un exemplaire. Sur le document imprimé, le nom et la signature se portent à la main.",
-          en: "The landlord (or their representative, such as the agency) and the tenant, together on site: this is what makes the inventory joint. Each keeps a copy. On the printed document, the name and signature are added by hand.",
-        },
-      },
-      {
-        q: {
-          fr: "Le modèle d'état des lieux est-il gratuit ?",
-          en: "Is the inventory template free?",
-        },
-        a: {
-          fr: "Oui, il est gratuit et sans inscription. Rien n'est enregistré : le PDF est généré dans votre navigateur, à imprimer et à remplir sur place.",
-          en: "Yes, it is free and needs no sign-up. Nothing is stored: the PDF is generated in your browser, ready to print and fill in on site.",
-        },
-      },
-    ],
-    appCategory: "BusinessApplication",
-    icon: "clipboard",
-    accent: "#34D399",
-  },
-  {
-    slug: "caution-et-avance",
-    category: { fr: "Caution", en: "Deposit" },
-    title: {
-      fr: "Calculateur de caution et d'avance",
-      en: "Deposit and advance rent calculator",
-    },
-    short: {
-      fr: "Le budget d'entrée du locataire, en un coup d'œil.",
-      en: "The tenant's move-in budget at a glance.",
-    },
-    description: {
-      fr: "Calculez le dépôt de garantie, l'avance sur loyer et les frais d'agence à prévoir à l'entrée dans un logement, avec les plafonds légaux ivoiriens.",
-      en: "Work out the security deposit, advance rent and agency fees due when moving in, with the Ivorian legal caps.",
-    },
-    seoTitle: {
-      fr: "Calculateur de caution et d'avance — Gratuit | ImmoTopia",
-      en: "Deposit and advance rent calculator — Free | ImmoTopia",
-    },
-    faq: [
-      {
-        q: {
-          fr: "Quelle différence entre la caution et l'avance ?",
-          en: "What is the difference between the deposit and the advance rent?",
-        },
-        a: {
-          fr: "La caution (dépôt de garantie) couvre d'éventuels impayés ou dégradations et est rendue au locataire en fin de bail. L'avance correspond à des loyers payés à l'avance, qui sont ensuite consommés mois après mois.",
-          en: "The security deposit (\"caution\") covers any unpaid rent or damage and is returned to the tenant at the end of the lease. The advance rent (\"avance\") is rent paid upfront, which is then used up month by month.",
-        },
-      },
-      {
-        q: {
-          fr: "Quel est le plafond légal de la caution et de l'avance ?",
-          en: "What is the legal cap on the deposit and advance rent?",
-        },
-        a: {
-          fr: "Depuis le Code de la construction et de l'habitat de 2019, la caution et l'avance ne peuvent chacune dépasser deux mois de loyer pour un logement d'habitation.",
-          en: "Since the 2019 Construction and Housing Code, neither the deposit nor the advance rent may exceed two months' rent for a residential property.",
-        },
-      },
-      {
-        q: {
-          fr: "Quand la caution est-elle rendue au locataire ?",
-          en: "When is the deposit returned to the tenant?",
-        },
-        a: {
-          fr: "À la fin du bail, déduction faite des sommes dues et du coût des réparations locatives constatées lors de l'état des lieux de sortie, comme le prévoit le modèle de bail d'habitation de ce site.",
-          en: "At the end of the lease, minus any amounts due and the cost of tenant repairs noted in the move-out inventory, as provided in this site's residential lease template.",
-        },
-      },
-    ],
-    appCategory: "FinanceApplication",
-    icon: "shield",
+    icon: "hourglass",
     accent: "#FACC15",
   },
   {
-    slug: "rendement-locatif",
-    category: { fr: "Investissement", en: "Investment" },
+    slug: "bordereau-versement-elimination",
+    category: { fr: "Archivage", en: "Archiving" },
     title: {
-      fr: "Calculateur de rendement locatif",
-      en: "Rental yield calculator",
+      fr: "Générateur de bordereau de versement / d'élimination",
+      en: "Transfer / disposal slip generator",
     },
     short: {
-      fr: "Rendement brut, net et cash-flow de votre investissement.",
-      en: "Gross yield, net yield and cash flow of your investment.",
+      fr: "Un bordereau PDF à signer pour accompagner un versement ou une élimination de documents.",
+      en: "A signable PDF slip to accompany a transfer or disposal of records.",
     },
     description: {
-      fr: "Prix, frais, travaux, loyer, charges, impôt foncier et vacance locative : obtenez le rendement brut, le rendement net et le cash-flow mensuel.",
-      en: "Price, fees, renovation, rent, charges, property tax and vacancy: get the gross yield, net yield and monthly cash flow.",
+      fr: "Renseignez les services concernés et la liste des documents, vérifiez l'aperçu et téléchargez le bordereau au format PDF. Gratuit, sans inscription, rien n'est enregistré.",
+      en: "Enter the offices involved and the list of records, check the preview and download the slip as a PDF. Free, no sign-up, nothing is stored.",
     },
     seoTitle: {
-      fr: "Calculateur de rendement locatif — Outil gratuit | ImmoTopia",
-      en: "Rental yield calculator — Free tool | ImmoTopia",
+      fr: "Bordereau de versement et d'élimination : modèle PDF gratuit",
+      en: "Records transfer and disposal slip: free PDF template",
+    },
+    seoDescription: {
+      fr: "Générez un bordereau de versement ou d'élimination d'archives en PDF : services, liste des documents, signatures. Gratuit, sans inscription.",
+      en: "Generate a records transfer or disposal slip as a PDF: offices, list of records, signatures. Free, no sign-up.",
     },
     faq: [
       {
         q: {
-          fr: "Quelle différence entre rendement brut et rendement net ?",
-          en: "What is the difference between gross and net yield?",
+          fr: "Quelle différence entre un versement et une élimination ?",
+          en: "What is the difference between a transfer and a disposal?",
         },
         a: {
-          fr: "Le rendement brut rapporte les loyers annuels au prix d'achat : c'est un premier repère rapide. Le rendement net tient compte des frais d'acquisition, des travaux, des mois sans locataire, des charges non récupérables, de l'impôt foncier et des frais de gestion.",
-          en: "Gross yield compares annual rent with the purchase price: a quick first benchmark. Net yield accounts for acquisition costs, renovation, months without a tenant, non-recoverable charges, property tax and management fees.",
+          fr: "Un versement déplace des documents d'un service vers un autre lieu de conservation, par exemple vers les archives. Une élimination détruit des documents arrivés au terme de leur durée de conservation. Dans les deux cas, un bordereau garde la trace de ce qui a été remis ou détruit.",
+          en: "A transfer moves records from one office to another place of custody, for example to the archives. A disposal destroys records that have reached the end of their retention period. In both cases, a slip keeps a record of what was handed over or destroyed.",
         },
       },
       {
         q: {
-          fr: "Le calcul tient-il compte d'un crédit immobilier ?",
-          en: "Does the calculation include a mortgage?",
+          fr: "Ce bordereau a-t-il une valeur réglementaire ?",
+          en: "Does this slip have regulatory value?",
         },
         a: {
-          fr: "Non, le calcul est présenté hors crédit. Ajoutez vos mensualités d'emprunt au cash-flow obtenu pour connaître votre effort d'épargne réel.",
-          en: "No, the calculation excludes financing. Factor your loan repayments into the cash flow you get to see how much you actually need to put in each month.",
+          fr: "Le modèle est un support de travail : il ne remplace pas la procédure ni le formulaire que votre organisation ou votre autorité de tutelle peut exiger. Vérifiez les règles qui s'appliquent à vous avant de procéder à une élimination.",
+          en: "The template is a working aid: it does not replace the procedure or form that your organisation or supervising authority may require. Check the rules that apply to you before carrying out any disposal.",
         },
       },
       {
         q: {
-          fr: "Mes données sont-elles conservées ?",
-          en: "Is my data stored?",
+          fr: "Le générateur est-il gratuit, et faut-il créer un compte ?",
+          en: "Is the generator free, and do I need an account?",
         },
         a: {
-          fr: "Non. Tout est calculé dans votre navigateur : aucune donnée n'est envoyée ni conservée. Le résultat est indicatif et ne constitue pas un conseil en investissement.",
-          en: "No. Everything is computed in your browser: no data is sent or stored. The result is indicative and is not investment advice.",
+          fr: "Il est gratuit et sans inscription. Tout est calculé dans votre navigateur : aucune donnée n'est envoyée ni conservée. Vous téléchargez directement le PDF.",
+          en: "It is free and needs no sign-up. Everything is computed in your browser: no data is sent or stored. You download the PDF straight away.",
         },
       },
     ],
-    appCategory: "FinanceApplication",
-    icon: "trending",
-    accent: "#FF8A3D",
+    appCategory: "BusinessApplication",
+    icon: "archive",
+    accent: "#34D399",
   },
   {
-    slug: "commission-agence",
-    category: { fr: "Agences", en: "Agencies" },
+    slug: "accuse-reception-courrier",
+    category: { fr: "Courrier", en: "Mail" },
     title: {
-      fr: "Calculateur de commission d'agence",
-      en: "Agency commission calculator",
+      fr: "Accusé de réception de courrier",
+      en: "Mail acknowledgement of receipt",
     },
     short: {
-      fr: "Commission HT, TVA et net à reverser au propriétaire.",
-      en: "Commission excl. VAT, VAT and net amount due to the landlord.",
+      fr: "Un accusé de réception PDF pour confirmer qu'un courrier ou un document a bien été reçu.",
+      en: "A PDF acknowledgement confirming that a letter or document was received.",
     },
     description: {
-      fr: "Calculez la commission de gestion d'une agence sur les loyers encaissés : taux, base de calcul, TVA et net reversé au bailleur.",
-      en: "Calculate an agency's management commission on collected rents: rate, calculation base, VAT and net amount paid to the landlord.",
+      fr: "Renseignez l'expéditeur, le destinataire et l'objet du courrier, vérifiez l'aperçu et téléchargez l'accusé de réception au format PDF. Gratuit, sans inscription, rien n'est enregistré.",
+      en: "Enter the sender, the recipient and the subject of the letter, check the preview and download the acknowledgement as a PDF. Free, no sign-up, nothing is stored.",
     },
     seoTitle: {
-      fr: "Calculateur de commission d'agence — Gratuit | ImmoTopia",
-      en: "Agency commission calculator — Free | ImmoTopia",
+      fr: "Accusé de réception de courrier : modèle PDF gratuit",
+      en: "Mail acknowledgement of receipt: free PDF generator",
+    },
+    seoDescription: {
+      fr: "Générez un accusé de réception de courrier en PDF : expéditeur, destinataire, objet, date de réception. Gratuit, sans inscription, dans votre navigateur.",
+      en: "Generate a mail acknowledgement of receipt as a PDF: sender, recipient, subject, date received. Free, no sign-up, in your browser.",
     },
     faq: [
       {
         q: {
-          fr: "Comment se calcule une commission de gestion locative ?",
-          en: "How is a property management commission calculated?",
+          fr: "À quoi sert un accusé de réception de courrier ?",
+          en: "What is a mail acknowledgement of receipt for?",
         },
         a: {
-          fr: "L'agence applique son taux, fixé dans le mandat de gestion, soit sur le loyer seul, soit sur le loyer et les charges. Le propriétaire reçoit ensuite le montant encaissé diminué de la commission TTC.",
-          en: "The agency applies the rate set in the management mandate, either to the rent alone or to the rent plus charges. The landlord then receives the amount collected, minus the commission including VAT.",
+          fr: "Il confirme à l'expéditeur que son courrier est arrivé, à telle date, chez tel destinataire. Il sert de preuve de dépôt ou de réception dans les échanges entre services ou avec des tiers.",
+          en: "It confirms to the sender that their letter arrived, on a given date, with a given recipient. It serves as proof of delivery or receipt in exchanges between offices or with third parties.",
         },
       },
       {
         q: {
-          fr: "La TVA s'ajoute-t-elle à la commission ?",
-          en: "Is VAT added to the commission?",
+          fr: "L'accusé de réception vaut-il acceptation du contenu ?",
+          en: "Does the acknowledgement mean the content is accepted?",
         },
         a: {
-          fr: "La TVA s'ajoute à la commission lorsque l'agence y est assujettie. Le calculateur affiche la commission hors taxes, la TVA et le net à reverser au bailleur.",
-          en: "VAT is added to the commission when the agency is VAT-registered. The calculator shows the commission excluding VAT, the VAT and the net amount payable to the landlord.",
+          fr: "Non, il atteste seulement la réception et ne dit rien de la suite donnée au courrier.",
+          en: "No, it only attests receipt and states nothing about the follow-up given to the letter.",
         },
       },
       {
         q: {
-          fr: "Quel taux de commission faut-il saisir ?",
-          en: "Which commission rate should I enter?",
+          fr: "Le générateur est-il gratuit, et faut-il créer un compte ?",
+          en: "Is the generator free, and do I need an account?",
         },
         a: {
-          fr: "Celui qui est prévu dans votre mandat de gestion avec le propriétaire. Le calculateur ne fixe pas de taux : il applique celui que vous indiquez.",
-          en: "The one set out in your management mandate with the landlord. The calculator does not set a rate: it applies the one you enter.",
+          fr: "Il est gratuit et sans inscription. Tout est calculé dans votre navigateur : aucune donnée n'est envoyée ni conservée. Vous téléchargez directement le PDF.",
+          en: "It is free and needs no sign-up. Everything is computed in your browser: no data is sent or stored. You download the PDF straight away.",
         },
       },
     ],
-    appCategory: "FinanceApplication",
-    icon: "percent",
+    appCategory: "BusinessApplication",
+    icon: "mail",
+    accent: "#38BDF8",
+  },
+  {
+    slug: "nomenclature-plan-classement",
+    category: { fr: "Classement", en: "Filing" },
+    title: {
+      fr: "Plan de classement et nomenclature de nommage de fichiers",
+      en: "Filing plan and file naming convention",
+    },
+    short: {
+      fr: "Construisez un plan de classement et une règle de nommage de fichiers, avec des exemples en direct.",
+      en: "Build a filing plan and a file naming rule, with live examples.",
+    },
+    description: {
+      fr: "Définissez vos rubriques et les éléments du nom de fichier, voyez des exemples se construire en direct et téléchargez le résultat. Gratuit, sans inscription, rien n'est enregistré.",
+      en: "Define your headings and the parts of the file name, see examples build up live and download the result. Free, no sign-up, nothing is stored.",
+    },
+    seoTitle: {
+      fr: "Plan de classement et nommage de fichiers : outil gratuit",
+      en: "Filing plan and file naming convention: free tool",
+    },
+    seoDescription: {
+      fr: "Créez un plan de classement et une règle de nommage de fichiers cohérents, avec exemples en direct. Gratuit, sans inscription, dans votre navigateur.",
+      en: "Create a consistent filing plan and file naming convention, with live examples. Free, no sign-up, runs in your browser.",
+    },
+    faq: [
+      {
+        q: {
+          fr: "Pourquoi normaliser le nom des fichiers ?",
+          en: "Why standardise file names?",
+        },
+        a: {
+          fr: "Des noms construits de la même façon se trient, se retrouvent et s'échangent plus facilement. Une règle partagée évite que chacun invente sa propre manière de nommer.",
+          en: "Names built the same way are easier to sort, find and share. A shared rule stops everyone from inventing their own way of naming.",
+        },
+      },
+      {
+        q: {
+          fr: "Le plan proposé est-il un modèle officiel ?",
+          en: "Is the proposed plan an official model?",
+        },
+        a: {
+          fr: "Non. Vous définissez vous-même vos rubriques et vos éléments de nom : l'outil ne fait que les assembler et les présenter. Adaptez le résultat à votre organisation et validez-le avec les personnes concernées.",
+          en: "No. You define your own headings and name parts: the tool only assembles and presents them. Adapt the result to your organisation and validate it with the people concerned.",
+        },
+      },
+      {
+        q: {
+          fr: "Mes données sont-elles envoyées quelque part ?",
+          en: "Is my data sent anywhere?",
+        },
+        a: {
+          fr: "Non. Tout est calculé dans votre navigateur et rien n'est enregistré. Si vous fermez la page, vos saisies disparaissent : téléchargez le résultat avant de partir.",
+          en: "No. Everything runs in your browser and nothing is saved. If you close the page, your entries are gone: download the result before leaving.",
+        },
+      },
+    ],
+    appCategory: "BusinessApplication",
+    icon: "folder",
     accent: "#F472B6",
   },
   {
-    slug: "repartition-charges-copropriete",
-    category: { fr: "Syndic", en: "Condominium" },
+    slug: "volumetrie-numerisation",
+    category: { fr: "Numérisation", en: "Digitisation" },
     title: {
-      fr: "Répartition des charges de copropriété",
-      en: "Condominium service charge allocation",
+      fr: "Estimateur de volumétrie de numérisation",
+      en: "Digitisation volume estimator",
     },
     short: {
-      fr: "La quote-part de chaque lot selon ses tantièmes.",
-      en: "Each unit's share based on its ownership shares.",
+      fr: "Estimez le nombre de pages et l'espace de stockage d'un projet de numérisation à partir de vos propres hypothèses.",
+      en: "Estimate the page count and storage space of a digitisation project from your own assumptions.",
     },
     description: {
-      fr: "Saisissez le budget de la copropriété et les tantièmes de chaque lot pour obtenir la quote-part annuelle, trimestrielle et mensuelle de chacun.",
-      en: "Enter the condominium budget and each unit's ownership shares to get everyone's annual, quarterly and monthly contribution.",
+      fr: "Saisissez vos quantités et vos hypothèses (pages par unité, résolution, mode couleur, compression) : l'outil détaille le calcul et estime le volume. Gratuit, sans inscription, rien n'est enregistré.",
+      en: "Enter your quantities and assumptions (pages per unit, resolution, colour mode, compression): the tool shows the calculation and estimates the volume. Free, no sign-up, nothing is stored.",
     },
     seoTitle: {
-      fr: "Répartition des charges de copropriété — Gratuit | ImmoTopia",
-      en: "Condominium service charge allocation — Free | ImmoTopia",
+      fr: "Estimateur de volumétrie de numérisation : outil gratuit",
+      en: "Digitisation volume estimator: free tool",
+    },
+    seoDescription: {
+      fr: "Estimez le nombre de pages et l'espace de stockage d'un projet de numérisation, avec le calcul détaillé et vos propres hypothèses. Gratuit.",
+      en: "Estimate the page count and storage space of a digitisation project, with the detailed calculation and your own assumptions. Free.",
     },
     faq: [
       {
         q: {
-          fr: "Qu'est-ce qu'un tantième ?",
-          en: "What is an ownership share (\"tantième\")?",
+          fr: "Sur quelles valeurs repose l'estimation ?",
+          en: "What values is the estimate based on?",
         },
         a: {
-          fr: "Chaque lot d'une copropriété possède un nombre de tantièmes, fixé dans le règlement de copropriété selon sa surface et sa situation. Il sert de clé pour répartir les charges communes.",
-          en: "Each unit in a condominium has a number of ownership shares, set in the condominium regulations according to its size and location. It is the key used to allocate the common charges.",
+          fr: "Uniquement sur celles que vous saisissez : quantités, pages par unité, résolution (dpi), mode couleur et compression. Aucune valeur moyenne n'est imposée, et le calcul est affiché étape par étape pour que vous puissiez le vérifier.",
+          en: "Only on those you enter: quantities, pages per unit, resolution (dpi), colour mode and compression. No average value is imposed, and the calculation is shown step by step so you can check it.",
         },
       },
       {
         q: {
-          fr: "Comment calculer la quote-part d'un lot ?",
-          en: "How do I calculate a unit's share?",
+          fr: "L'estimation est-elle fiable ?",
+          en: "Is the estimate reliable?",
         },
         a: {
-          fr: "La quote-part d'un lot est égale à ses tantièmes divisés par le total des tantièmes, appliquée au budget de la copropriété. Le calculateur donne le résultat par an, par trimestre et par mois.",
-          en: "A unit's share equals its ownership shares divided by the total number of shares, applied to the condominium budget. The calculator gives the result per year, per quarter and per month.",
+          fr: "C'est un ordre de grandeur, aussi bon que vos hypothèses. Pesez quelques échantillons de vos propres documents numérisés avec vos réglages réels, puis reportez ces mesures dans l'outil.",
+          en: "It is an order of magnitude, only as good as your assumptions. Weigh a few samples of your own scanned documents with your real settings, then enter those measurements in the tool.",
         },
       },
       {
         q: {
-          fr: "Et pour les charges qui suivent une clé spécifique, comme l'ascenseur ?",
-          en: "What about charges that follow a specific key, such as the lift?",
+          fr: "Le calcul est-il gratuit, et faut-il créer un compte ?",
+          en: "Is the calculation free, and do I need an account?",
         },
         a: {
-          fr: "Faites un calcul par poste avec les tantièmes concernés : par exemple, le budget de l'ascenseur réparti uniquement entre les lots qui l'utilisent.",
-          en: "Run a separate calculation for each item using the relevant shares: for example, the lift budget allocated only between the units that use it.",
+          fr: "Il est gratuit et sans inscription. Tout est calculé dans votre navigateur : aucune donnée n'est envoyée ni conservée.",
+          en: "It is free and needs no sign-up. Everything is computed in your browser: no data is sent or stored.",
         },
       },
     ],
-    appCategory: "FinanceApplication",
-    icon: "building",
+    appCategory: "BusinessApplication",
+    icon: "storage",
     accent: "#A78BFA",
   },
 ];

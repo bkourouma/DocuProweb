@@ -2,17 +2,15 @@
 // Libellés bilingues : `d.label[locale]`, `d.pitch[locale]`.
 
 export const domains = [
-  { id: "socle", label: { fr: "Socle", en: "Foundation" }, pitch: { fr: "Plusieurs agences, droits par rôle, trois langues.", en: "Several agencies, role-based access, three languages." } },
-  { id: "pilotage", label: { fr: "Pilotage", en: "Management" }, pitch: { fr: "Le travail du jour et l'objectif du mois, dès la connexion.", en: "Today's work and this month's target, as soon as you log in." } },
-  { id: "biens-commercial", label: { fr: "Biens & commercial", en: "Properties & sales" }, pitch: { fr: "Du mandat à la visite, avec un vrai pipeline CRM.", en: "From mandate to viewing, with a real CRM pipeline." } },
-  { id: "gestion-locative", label: { fr: "Gestion locative", en: "Property management" }, pitch: { fr: "Baux, échéances, paiements et compte du propriétaire.", en: "Leases, due dates, payments and the owner's account." } },
-  { id: "portails-service", label: { fr: "Portails & service", en: "Portals & service" }, pitch: { fr: "Propriétaires et locataires ont chacun leur espace.", en: "Owners and tenants each have their own space." } },
-  { id: "finance-documents", label: { fr: "Finance & documents", en: "Finance & documents" }, pitch: { fr: "Balances, caisse contrôlée, comptabilité exportable.", en: "Trial balances, controlled cash desk, exportable accounting." } },
-  { id: "syndic", label: { fr: "Syndic", en: "Condominium" }, pitch: { fr: "Tantièmes, appels de fonds, assemblées et votes.", en: "Ownership shares, calls for funds, general meetings and votes." } },
-  { id: "chantiers-btp", label: { fr: "Chantiers & BTP", en: "Construction sites" }, pitch: { fr: "Budget, stock, tâcherons et coût de revient par lot.", en: "Budget, stock, subcontractors and cost price per unit." } },
-  { id: "patrimoine", label: { fr: "Patrimoine", en: "Portfolio" }, pitch: { fr: "Valeur, rendement et crédits de chaque bien.", en: "Value, yield and loans for each property." } },
-  { id: "communication", label: { fr: "Communication", en: "Communication" }, pitch: { fr: "E-mail, WhatsApp et newsletter qui partent seuls.", en: "E-mail, WhatsApp and newsletters that go out on their own." } },
-  { id: "integrations", label: { fr: "Intégrations", en: "Integrations" }, pitch: { fr: "Une API pour publier vos annonces ailleurs.", en: "An API to publish your listings elsewhere." } },
+  { id: "acquisition", label: { fr: "Acquisition et numérisation", en: "Acquisition and scanning" }, pitch: { fr: "Acquisition par lot, indexation, dépôt des scans du courrier depuis le poste de scan.", en: "Batch acquisition, indexing, hand-off of mail scans from the scanning workstation." } },
+  { id: "recherche", label: { fr: "Recherche et consultation", en: "Search and viewing" }, pitch: { fr: "Plein texte, filtres combinés et visionneuse intégrée.", en: "Full text, combined filters and a built-in viewer." } },
+  { id: "classement", label: { fr: "Classement et métadonnées", en: "Filing and metadata" }, pitch: { fr: "Plan de classement, types de document, champs d'indexation.", en: "Classification plan, document types, indexing fields." } },
+  { id: "cycle-de-vie", label: { fr: "Cycle de vie archivistique", en: "Archival life cycle" }, pitch: { fr: "DUA, sort final, mode de destruction et épuration.", en: "Retention period, final disposition, destruction method and purge." } },
+  { id: "pret", label: { fr: "Prêt et communication", en: "Lending and circulation" }, pitch: { fr: "Sortie d'un document, retour et historique.", en: "Checking a document out, return and history." } },
+  { id: "courrier", label: { fr: "Courrier", en: "Mail" }, pitch: { fr: "Enregistrement, imputation, parapheur et échéances.", en: "Registration, assignment, sign-off queue and due dates." } },
+  { id: "securite", label: { fr: "Sécurité, droits et traçabilité", en: "Security, rights and traceability" }, pitch: { fr: "Rôles, droits par type et par document, scellement, journaux.", en: "Roles, rights per type and per document, sealing, logs." } },
+  { id: "export", label: { fr: "Export et réversibilité", en: "Export and reversibility" }, pitch: { fr: "Sortir vos données et vos fichiers, sans les perdre.", en: "Get your data and files out, without losing them." } },
+  { id: "deploiement", label: { fr: "Déploiement et exploitation", en: "Deployment and operations" }, pitch: { fr: "Votre infrastructure, tableaux de bord et notifications.", en: "Your infrastructure, dashboards and notifications." } },
 ] as const;
 
 export type DomainId = (typeof domains)[number]["id"];

@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
-import { ArrowRight, Building2, ClipboardList, Download, Home, Loader2, Percent, Receipt, ShieldCheck, Store, TrendingUp } from "lucide-react";
+import { Archive, Download, FolderTree, HardDrive, Hourglass, Loader2, MailCheck, QrCode } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import { downloadPdf, type Block, type Doc } from "@/lib/document";
 import type { ToolMeta } from "@/lib/tools";
@@ -12,14 +11,12 @@ import { MagneticButton } from "../ui";
 
 export function ToolIcon({ name, className = "size-5" }: { name: ToolMeta["icon"]; className?: string }) {
   const I = {
-    receipt: Receipt,
-    home: Home,
-    store: Store,
-    shield: ShieldCheck,
-    trending: TrendingUp,
-    percent: Percent,
-    building: Building2,
-    clipboard: ClipboardList,
+    qr: QrCode,
+    hourglass: Hourglass,
+    archive: Archive,
+    mail: MailCheck,
+    folder: FolderTree,
+    storage: HardDrive,
   }[name];
   return <I className={className} aria-hidden />;
 }
@@ -72,12 +69,12 @@ export function Text({
   );
 }
 
-/** Champ numérique avec séparateur de milliers et unité (FCFA, %, mois…) */
+/** Champ numérique avec séparateur de milliers et unité (%, mois, Mo…) */
 export function Num({
   label,
   value,
   onChange,
-  suffix = "FCFA",
+  suffix = "",
   wide,
   hint,
   step,
@@ -310,7 +307,9 @@ export function DocPreview({ blocks }: { blocks: Block[] }) {
                     .map((s) => (
                       <div key={s} className="min-w-0">
                         <p className="font-semibold">{s}</p>
-                        <p className="text-[11px] text-ink-900/45 italic">Signature précédée de « Lu et approuvé »</p>
+                        {!b.plain && (
+                          <p className="text-[11px] text-ink-900/45 italic">{t("Signature précédée de « Lu et approuvé »", "Signature preceded by “Read and approved”")}</p>
+                        )}
                         <div className="mt-3 h-14 rounded-lg border border-dashed border-ink-900/15" />
                       </div>
                     ))}
@@ -346,17 +345,6 @@ export function DownloadButton({ doc, label }: { doc: Doc; label?: string }) {
   );
 }
 
-/** En anglais uniquement : rappelle que le document généré reste en français (langue juridique ivoirienne). */
-export function DocLanguageNote() {
-  const { locale } = useI18n();
-  if (locale !== "en") return null;
-  return (
-    <p className="rounded-xl bg-brand-500/[0.07] px-4 py-3 text-sm text-ink-900/70 ring-1 ring-brand-500/15">
-      The document is generated in French, the legal language in Côte d&apos;Ivoire.
-    </p>
-  );
-}
-
 /** Encart de conversion affiché sous chaque outil */
 export function UpsellCta({ text }: { text: string }) {
   const { open } = useDemo();
@@ -371,21 +359,6 @@ export function UpsellCta({ text }: { text: string }) {
       >
         {t("Demander une démonstration", "Request a demo")}
       </button>
-    </div>
-  );
-}
-
-/** Bandeau vers une fiche du wiki du logiciel (le wiki est publié en français seulement : lien non préfixé par la langue). */
-export function SoftwareBanner({ text, linkLabel, href }: { text: string; linkLabel: string; href: string }) {
-  return (
-    <div className="flex flex-col gap-3 rounded-[24px] border border-brand-500/20 bg-brand-500/[0.06] p-5 md:flex-row md:items-center md:justify-between md:p-6">
-      <p className="font-display text-base leading-snug font-bold md:text-lg">{text}</p>
-      <Link
-        href={href}
-        className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-600 hover:underline"
-      >
-        {linkLabel} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-      </Link>
     </div>
   );
 }

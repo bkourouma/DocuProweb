@@ -9,9 +9,16 @@ export type Block =
   | { t: "parties"; left: Party; right: Party }
   | { t: "table"; rows: [string, string][]; total?: [string, string] }
   | { t: "note"; text: string }
-  | { t: "sign"; place: string; left: string; right?: string };
+  | {
+      t: "sign";
+      place: string;
+      left: string;
+      right?: string;
+      /** Signataire sans mention « Lu et approuvé » (ex. visa) */
+      plain?: boolean;
+    };
 
-export type Doc = { filename: string; blocks: Block[] };
+export type Doc = { filename: string; blocks: Block[]; /** Langue des mentions fixes du PDF (français par défaut) */ locale?: "fr" | "en" };
 
 const M = 20; // marge (mm)
 const W = 210 - 2 * M; // largeur utile A4
@@ -147,11 +154,13 @@ export async function downloadPdf(doc: Doc) {
           pdf.setFont("helvetica", "bold");
           pdf.setFontSize(10);
           pdf.text(s, x, y + 4);
-          pdf.setFont("helvetica", "italic");
-          pdf.setFontSize(8.5);
-          pdf.setTextColor(110);
-          pdf.text("Signature précédée de « Lu et approuvé »", x, y + 9);
-          pdf.setTextColor(0);
+          if (!b.plain) {
+            pdf.setFont("helvetica", "italic");
+            pdf.setFontSize(8.5);
+            pdf.setTextColor(110);
+            pdf.text(doc.locale === "en" ? "Signature preceded by \"Read and approved\"" : "Signature précédée de « Lu et approuvé »", x, y + 9);
+            pdf.setTextColor(0);
+          }
         });
         pdf.setTextColor(0);
         y += 30;
@@ -167,7 +176,7 @@ export async function downloadPdf(doc: Doc) {
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(7.5);
     pdf.setTextColor(150);
-    pdf.text("Document généré gratuitement avec DocuPro, logiciel immobilier pour agences et syndics.", M, 297 - 10);
+    pdf.text(doc.locale === "en" ? "Document generated for free with DocuPro, document and mail management software." : "Document généré gratuitement avec DocuPro, logiciel de gestion documentaire et de courrier.", M, 297 - 10);
     pdf.text(`Page ${i} / ${n}`, 210 - M, 297 - 10, { align: "right" });
   }
 

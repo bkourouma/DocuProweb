@@ -12,16 +12,16 @@ const load = (rel: string) => import(new URL(`../../${rel}`, import.meta.url).hr
 const dbm = await load("src/lib/events/db.ts");
 const svc = await load("src/lib/events/service.ts");
 const val = await load("src/lib/events/validation.ts");
-const { matinales } = await load("src/lib/events/seed-data.ts");
+const { demoEvent } = await load("src/lib/events/seed-data.ts");
 
-const SLUG = "matinales-immobilier-digital-2026";
+const SLUG = "demonstration-docupro-en-ligne";
 const online = (n: number, extra: Record<string, unknown> = {}) => ({
   fullName: `Invité Numéro${n}`,
   company: `Société ${n}`,
   jobTitle: "Directeur",
   email: `p${n}@example.ci`,
   phone: "+225 01 02 03 04 05",
-  activity: "Syndic de copropriété",
+  activity: "Service d'archives",
   seats: 1,
   comment: "",
   consentProcessing: true,
@@ -33,7 +33,7 @@ const walk = (extra: Record<string, unknown> = {}) => {
   const fullName = String(extra.fullName ?? "Kofi Mensah");
   return {
     fullName,
-    company: "Agence Cocody",
+    company: "Société Cocody",
     jobTitle: "Gérant",
     email: `${fullName.toLowerCase().replace(/[^a-z0-9]+/g, ".")}@example.ci`,
     phone: "+225 07 08 09 10 11",
@@ -42,7 +42,7 @@ const walk = (extra: Record<string, unknown> = {}) => {
 };
 
 function seed(overrides: Record<string, unknown> = {}) {
-  return svc.upsertEventBySlug({ ...matinales, directSeats: 0, publicationStatus: "published", ...overrides }, true).event;
+  return svc.upsertEventBySlug({ ...demoEvent, directSeats: 0, publicationStatus: "published", ...overrides }, true).event;
 }
 const count = (sql: string, ...args: unknown[]) => Number((dbm.getDb().prepare(sql).get(...args) as { n: number }).n);
 
@@ -54,11 +54,11 @@ function insertWalkInNoEmail(eventId: string, fullName: string) {
   dbm.getDb().prepare(
     `INSERT INTO event_registrations (id, reference, event_id, full_name, company, job_title, email, phone, activity, seats, comment, status, attendance, source, checked_in_at, waitlist_reason, company_key, cancel_token, created_at, updated_at)
      VALUES (?,?,?,?,?,?,?,?,?,1,'','confirmed','present','onsite',?,'',?,?,?,?)`,
-  ).run(id, reference, eventId, fullName, "Agence Cocody", "Gérant", "", "+225 07 08 09 10 11", "Autre", ts, "agence cocody", randomBytes(18).toString("base64url"), ts, ts);
+  ).run(id, reference, eventId, fullName, "Société Cocody", "Gérant", "", "+225 07 08 09 10 11", "Autre", ts, "société cocody", randomBytes(18).toString("base64url"), ts, ts);
   return id;
 }
 
-// Horloge figée avant l'événement du seed (10 décembre 2026) : les tests ne dépendent pas de la date du jour.
+// Horloge figée avant l'événement du seed (14 janvier 2027) : les tests ne dépendent pas de la date du jour.
 mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-15T09:00:00Z") });
 after(() => mock.timers.reset());
 
@@ -166,9 +166,9 @@ describe("liste de pointage", () => {
   it("expose uniquement id, nom, entreprise et état, triés par entreprise puis nom sans tenir compte de la casse ni des accents", () => {
     const ev = seed();
     const mk = (n: number, fullName: string, company: string) => svc.registerForEvent(SLUG, online(n, { fullName, company }));
-    mk(1, "Zoé Bamba", "Émeraude Immo");
-    mk(2, "Adama Traoré", "émeraude immo");
-    mk(3, "Yao Kouassi", "Agence Zéta");
+    mk(1, "Zoé Bamba", "Émeraude Archives");
+    mk(2, "Adama Traoré", "émeraude archives");
+    mk(3, "Yao Kouassi", "Archives Zéta");
     mk(4, "Éric Dosso", "Zénith");
     const list = svc.listCheckinGuests(ev.id);
     assert.deepEqual(
@@ -186,7 +186,7 @@ describe("liste de pointage", () => {
     const c = svc.registerForEvent(SLUG, online(3));
     assert.equal(w.registration.status, "waitlist");
     svc.cancelRegistration(c.registration.id);
-    const other = svc.createEvent({ ...matinales, slug: "autre", directSeats: 0 });
+    const other = svc.createEvent({ ...demoEvent, slug: "autre", directSeats: 0 });
     const list = svc.listCheckinGuests(ev.id);
     assert.deepEqual(list.map((g: { id: string }) => g.id).sort(), [a.registration.id, w.registration.id].sort());
     assert.equal(svc.listCheckinGuests(other.id).length, 0);
@@ -315,7 +315,7 @@ describe("pointage", () => {
 
   it("n'agit que dans l'événement donné", () => {
     const ev = seed();
-    const other = svc.createEvent({ ...matinales, slug: "autre", directSeats: 0 });
+    const other = svc.createEvent({ ...demoEvent, slug: "autre", directSeats: 0 });
     const a = svc.registerForEvent(SLUG, online(1));
     assert.deepEqual(svc.checkIn(other.id, a.registration.id), { ok: false, code: "not_found" });
     assert.equal(svc.getRegistration(a.registration.id).attendance, "unknown");
@@ -461,7 +461,7 @@ describe("inscription sur place", () => {
 
   it("n'est bloquée ni par la capacité ni par le plafond par entreprise", () => {
     const ev = seed({ capacity: 1, maxPerCompany: 1 });
-    svc.registerForEvent(SLUG, online(1, { company: "Agence Cocody" }));
+    svc.registerForEvent(SLUG, online(1, { company: "Société Cocody" }));
     const a = svc.walkInCheckin(ev.id, walk({ fullName: "Sur Place Un" }));
     const b = svc.walkInCheckin(ev.id, walk({ fullName: "Sur Place Deux" }));
     assert.equal(a.ok && b.ok, true);

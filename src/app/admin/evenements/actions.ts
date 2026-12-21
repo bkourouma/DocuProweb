@@ -10,7 +10,7 @@ import { ADMIN_COOKIE, adminConfigured, checkPassword, createSessionToken, SESSI
 import { renderEmail, sendEmail } from "@/lib/events/email";
 import { parseEventForm } from "@/lib/events/event-form";
 import { allow, clientIp } from "@/lib/events/rate-limit";
-import { matinales } from "@/lib/events/seed-data";
+import { demoEvent } from "@/lib/events/seed-data";
 import {
   audit,
   cancelRegistration,
@@ -204,10 +204,10 @@ export async function bulkDeleteRegistrations(formData: FormData) {
   back(safeReturn, `${n} inscription(s) supprimée(s) définitivement.`);
 }
 
-/** Insère « Les Matinales de l'Immobilier Digital » si elle n'existe pas (idempotent ; ne touche pas à une version existante). */
+/** Insère l'événement d'exemple « Démonstration DocuPro en ligne » s'il n'existe pas (idempotent ; ne touche pas à une version existante). */
 export async function seedFirstEvent() {
   await requireAdmin();
-  const { event, action } = upsertEventBySlug(matinales);
+  const { event, action } = upsertEventBySlug(demoEvent);
   audit("seed", event.slug, action);
   back(`${BASE}/${event.id}`, action === "created" ? "Événement initial créé (brouillon)." : "L'événement initial existe déjà : rien n'a été modifié.");
 }

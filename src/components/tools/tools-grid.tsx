@@ -24,8 +24,8 @@ export function ToolsGrid({ dark = false }: { dark?: boolean }) {
             delay: (i % 3) * 0.08,
             ease: [0.16, 1, 0.3, 1],
           }}
-          // 2 grandes cartes en tête, puis des cartes d'un tiers
-          className={i < 2 ? "md:col-span-3" : "md:col-span-3 lg:col-span-2"}
+          // deux cartes par ligne, puis trois sur grand écran
+          className="md:col-span-3 lg:col-span-2"
         >
           <Link
             href={href(`/outils/${t.slug}`)}

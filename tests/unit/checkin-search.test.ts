@@ -56,7 +56,7 @@ describe("queryLongEnough", () => {
 });
 
 describe("validateWalkin", () => {
-  const ok = { fullName: "Awa Koné", company: "Immo Plus", jobTitle: "Gérante", phone: "+225 01 02 03 04 05", email: "awa@exemple.ci", consent: true };
+  const ok = { fullName: "Awa Koné", company: "Société Plus", jobTitle: "Gérante", phone: "+225 01 02 03 04 05", email: "awa@exemple.ci", consent: true };
   it("accepte un formulaire valide", () => assert.deepEqual(m.validateWalkin(ok), {}));
   it("signale chaque champ obligatoire", () => {
     const e = m.validateWalkin({ fullName: "Awa", company: "", jobTitle: "", phone: "12", email: "", consent: false });
@@ -72,7 +72,7 @@ describe("validateWalkin", () => {
 
 describe("isCheckinPath", () => {
   it("détecte la route de pointage, avec ou sans langue", () => {
-    for (const p of ["/evenements/x/presence", "/fr/evenements/x/presence", "/en/evenements/x/presence/", "/evenements/matinales-2026/presence"])
+    for (const p of ["/evenements/x/presence", "/fr/evenements/x/presence", "/en/evenements/x/presence/", "/evenements/exemple-2026/presence"])
       assert.equal(m.isCheckinPath(p), true, p);
   });
   it("ignore les autres routes", () => {
