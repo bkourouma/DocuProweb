@@ -1,19 +1,19 @@
 // Tout le texte du site est centralisé ici pour pouvoir être modifié sans toucher aux composants.
-// Règle éditoriale (23/09/2026) : le site peut présenter les fonctions en production ET celles en cours
-// de développement. Ne jamais annoncer de date de livraison ; une fonction qui n'existe nulle part
-// (ni en production ni en développement) ne s'annonce pas.
+// Règle éditoriale : le site présente les fonctions réellement disponibles dans l'application DocuPro
+// (Docu-Archives et Docu-Courriers). Ne jamais annoncer de date de livraison, de chiffre, de client,
+// de partenaire ni de certification qui ne soit pas établi.
 
 import { comparatifHref, domains } from "./comparatif-domains";
 import type { Locale } from "./i18n";
 
 export type MockupKind =
-  | "payments"
-  | "owners"
-  | "accounting"
-  | "ecosystem"
-  | "crm"
-  | "syndic"
-  | "commissions";
+  | "intercalaires"
+  | "acquisition"
+  | "recherche"
+  | "cycle-vie"
+  | "courrier"
+  | "parapheur"
+  | "tableau-bord";
 
 export type HeroCard = {
   id: MockupKind;
@@ -24,7 +24,7 @@ export type HeroCard = {
   href: string;
   image: string;
   imageAlt: string;
-  /** Cadrage de la photo : les groupes sont calés en bas pour que le titre ne couvre pas les visages */
+  /** Cadrage de l'illustration (classe object-position de Tailwind) */
   imageClass?: string;
   accent: string; // couleur d'accent de la carte (halo, sur-titre)
   /** Liens vers des pages thématiques (en français seulement : elles n'existent pas en anglais). */
@@ -44,141 +44,144 @@ type HeroCardSource = Omit<HeroCard, "eyebrow" | "title" | "description" | "cta"
 
 const heroCardsSource: HeroCardSource[] = [
   {
-    id: "payments",
-    eyebrow: { fr: "Loyers et encaissements", en: "Rent & collections" },
-    title: { fr: "Chaque loyer suivi, du rappel à la quittance.", en: "Every rent tracked, from reminder to receipt." },
-    description: {
-      fr: "Échéances générées depuis le bail, paiements enregistrés par moyen de règlement (espèces, virement, Wave, Orange Money, MTN, Moov), prélèvement bancaire des loyers sans commission ImmoTopia et déclarations des locataires validées en un clic.",
-      en: "Due dates generated from the lease, payments recorded by method (cash, bank transfer, Wave, Orange Money, MTN, Moov), bank direct debit of rent with no ImmoTopia commission and tenant payment notices approved in one click.",
+    id: "intercalaires",
+    eyebrow: { fr: "Intercalaires à QR code", en: "QR code slip sheets" },
+    title: {
+      fr: "Préparez vos dossiers papier avec des intercalaires à QR.",
+      en: "Prepare your paper files with QR code slip sheets.",
     },
-    cta: { fr: "Voir le suivi des loyers", en: "See rent tracking" },
+    description: {
+      fr: "Générez en un clic des feuilles A4 à QR code pour chaque type de document, plan de classement ou dossier, ainsi qu'un séparateur vierge. Elles servent de séparateurs et de repères pour vos dossiers papier.",
+      en: "Generate A4 QR code sheets in one click for each document type, classification plan or folder, plus a blank separator. They serve as separators and markers for your paper files.",
+    },
+    cta: { fr: "Voir le poste de numérisation", en: "See the scanning role" },
     href: "#roles-comptable",
-    image: "/images/hero/paiements.jpg",
+    image: "/images/hero/intercalaires.jpg",
     imageAlt: {
-      fr: "Jeune femme souriante réglant son loyer sur smartphone, sur un balcon d'Abidjan",
-      en: "Smiling young woman paying her rent on her smartphone, on a balcony in Abidjan",
+      fr: "Illustration : pile de feuilles A4 avec un grand QR code sur la feuille du dessus",
+      en: "Illustration: stack of A4 sheets with a large QR code on the top sheet",
     },
-    accent: "#2EE6A8",
-    links: [
-      { label: "Logiciel de gestion locative", href: "/gestion-locative-cote-divoire" },
-    ],
+    accent: "#34D399",
+    links: [{ label: "Wiki des fonctionnalités", href: "/wiki" }],
   },
   {
-    id: "owners",
-    eyebrow: { fr: "Relation propriétaires", en: "Landlord relations" },
-    title: { fr: "Donnez aux propriétaires une vue claire sur leurs loyers.", en: "Give landlords a clear view of their rents." },
+    id: "acquisition",
+    eyebrow: { fr: "Acquisition par lot", en: "Batch acquisition" },
+    title: {
+      fr: "Numérisez par lots, indexez en une seule passe.",
+      en: "Scan in batches, index in a single pass.",
+    },
     description: {
-      fr: "Relevés de gérance par période et portail propriétaire : loyers encaissés, revenus, dépôts de garantie et tickets en cours, consultables à tout moment.",
-      en: "Periodic management statements and a landlord portal: rent collected, income, security deposits and open tickets, available at any time.",
+      fr: "Téléversez vos PDF scannés, y compris les gros lots, envoyés par tronçons. Le lot est traité, puis indexé : destination pré-remplie selon le type de document, champs de métadonnées adaptés, champs communs appliqués d'un coup, validation du document ou du lot.",
+      en: "Upload your scanned PDFs, including large batches, sent in chunks. The batch is processed, then indexed: destination pre-filled from the document type, metadata fields adapted to it, shared fields applied in one go, and validation of the document or the whole batch.",
     },
-    cta: { fr: "Voir l'espace propriétaire", en: "See the landlord portal" },
-    href: "#roles-directeur",
-    image: "/images/hero/proprietaires.jpg",
+    cta: { fr: "Voir l'acquisition par lot", en: "See batch acquisition" },
+    href: "#roles-comptable",
+    image: "/images/hero/acquisition.jpg",
     imageAlt: {
-      fr: "Directeur d'agence serrant la main d'un propriétaire dans une agence moderne",
-      en: "Agency director shaking hands with a landlord in a modern office",
+      fr: "Illustration : plusieurs fichiers PDF réunis en un document à indexer",
+      en: "Illustration: several PDF files brought together into one document to index",
     },
-    accent: "#8B8BFF",
+    accent: "#818CF8",
   },
   {
-    id: "accounting",
-    eyebrow: { fr: "Pilotage", en: "Oversight" },
-    title: { fr: "Toute votre activité, d'un coup d'œil.", en: "Your whole business, at a glance." },
-    description: {
-      fr: "Impayés, encaissements du mois face à l'objectif, taux d'occupation et file « À traiter aujourd'hui » : chaque rôle voit l'essentiel dès la connexion.",
-      en: "Arrears, monthly collections against target, occupancy rate and a “To do today” queue: every role sees what matters the moment they log in.",
+    id: "recherche",
+    eyebrow: { fr: "Recherche & export", en: "Search & export" },
+    title: {
+      fr: "Retrouvez un document en quelques secondes, même dans son texte.",
+      en: "Find a document in seconds, even from its text.",
     },
-    cta: { fr: "Découvrir le tableau de bord", en: "Explore the dashboard" },
-    href: "#roles-directeur",
-    image: "/images/hero/comptabilite.jpg",
+    description: {
+      fr: "Recherche plein texte dans le libellé, la référence et le texte OCR, filtres par type, dossier, plan de classement et dates, puis export des résultats en Excel, CSV, PDF ou Word. Chacun ne voit que ce que ses droits autorisent.",
+      en: "Full-text search across title, reference and OCR text, filters by type, folder, classification plan and dates, then export results to Excel, CSV, PDF or Word. Everyone sees only what their rights allow.",
+    },
+    cta: { fr: "Voir la recherche", en: "See search" },
+    href: "#roles-locataire",
+    image: "/images/hero/recherche.jpg",
     imageAlt: {
-      fr: "Collaboratrice analysant les tableaux de bord de l'agence sur deux écrans",
-      en: "Team member reviewing the agency dashboards on two screens",
+      fr: "Illustration : loupe sur une pile de documents avec un mot surligné",
+      en: "Illustration: magnifying glass over a stack of documents with a highlighted word",
     },
     accent: "#38BDF8",
   },
   {
-    id: "ecosystem",
-    eyebrow: { fr: "L'ERP tout-en-un", en: "The all-in-one ERP" },
-    title: { fr: "Retrouvez vos biens, baux et encaissements au même endroit.", en: "Find your properties, leases and collections in one place." },
+    id: "cycle-vie",
+    eyebrow: { fr: "Cycle de vie documentaire", en: "Document lifecycle" },
+    title: {
+      fr: "Conservez, communiquez, épurez : chaque document suit sa règle.",
+      en: "Retain, lend, purge: every document follows its rule.",
+    },
     description: {
-      fr: "Biens, baux, encaissements, CRM, syndic, maintenance et communication sur une plateforme rapide, accessible depuis un navigateur, sur ordinateur comme sur mobile, et installable sur le téléphone comme une application.",
-      en: "Properties, leases, collections, CRM, condominium management, maintenance and communication on one fast platform, right in your browser, on desktop or mobile, and installable on your phone like an app.",
+      fr: "Durée d'utilité administrative (DUA), sort final et mode de destruction se paramètrent par type de document. Les DUA expirés sont signalés, l'épuration est tracée et la communication de documents (prêt) est suivie jusqu'au retour.",
+      en: "Administrative retention period (DUA), final fate and destruction mode are set per document type. Expired retention periods are flagged, purging is tracked and document lending is followed until return.",
     },
-    cta: { fr: "Découvrir la suite complète", en: "Explore the full suite" },
-    href: "#ecosysteme",
-    image: "/images/hero/tout-en-un.jpg",
+    cta: { fr: "Voir le poste d'archiviste", en: "See the archivist role" },
+    href: "#roles-gestionnaire",
+    image: "/images/hero/cycle-vie.jpg",
     imageAlt: {
-      fr: "Femme d'affaires souriante consultant l'application sur tablette à son bureau",
-      en: "Smiling businesswoman using the app on a tablet at her desk",
+      fr: "Illustration : frise du cycle de vie d'un document, de la conservation au sort final",
+      en: "Illustration: a document's lifecycle timeline, from retention to final fate",
     },
-    accent: "#FF8A3D",
-    links: [
-      { label: "Logiciel immobilier tout-en-un", href: "/logiciel-immobilier-cote-divoire" },
-      { label: "logiciel de gestion immobilière", href: "/logiciel-immobilier-cote-divoire" },
-    ],
-  },
-  {
-    id: "crm",
-    eyebrow: { fr: "CRM & relation client", en: "CRM & client relations" },
-    title: { fr: "Suivez les demandes, les visites et les relances.", en: "Follow enquiries, viewings and follow-ups." },
-    description: {
-      fr: "Centralisez vos prospects et organisez vos visites. Ne ratez aucune affaire grâce au pipeline commercial visuel et au rapprochement entre besoins et biens disponibles.",
-      en: "Keep all your leads in one place and organize your viewings. Never miss a deal with a visual sales pipeline and matching between client needs and available properties.",
-    },
-    cta: { fr: "Explorer le CRM", en: "Explore the CRM" },
-    href: "#roles-agent",
-    image: "/images/hero/crm.jpg",
-    imageAlt: {
-      fr: "Agente immobilière présentant un bien sur tablette à un couple d'acheteurs",
-      en: "Real estate agent showing a property on a tablet to a couple of buyers",
-    },
-    imageClass: "object-bottom",
-    accent: "#F472B6",
-    links: [
-      { label: "Logiciel CRM immobilier", href: "/crm-immobilier-cote-divoire" },
-      { label: "CRM pour promoteur immobilier", href: "/crm-promoteur-immobilier-cote-divoire" },
-    ],
-  },
-  {
-    id: "syndic",
-    eyebrow: { fr: "Gestion de syndic", en: "condominium management" },
-    title: { fr: "La copropriété gérée d'une main de maître.", en: "Condominium, masterfully managed." },
-    description: {
-      fr: "Budgets et appels de charges par lot selon les tantièmes, relances des impayés, paiement des charges par Mobile Money, assemblées générales en direct avec vote en ligne (visio en option payante), comptabilité de copropriété.",
-      en: "Budgets and service charge calls per unit based on ownership shares, arrears follow-ups, service charges paid by Mobile Money, live general meetings with online voting (video conferencing as a paid option), and condominium accounting.",
-    },
-    cta: { fr: "Découvrir le module Syndic", en: "Explore the Condo module" },
-    href: "#tarifs",
-    image: "/images/hero/syndic.jpg",
-    imageAlt: {
-      fr: "Gestionnaire de copropriété échangeant avec des résidents devant leur immeuble",
-      en: "Property manager talking with residents in front of their building",
-    },
-    imageClass: "object-bottom",
-    accent: "#FACC15",
-    links: [
-      { label: "Logiciel de syndic de copropriété", href: "/logiciel-syndic-copropriete-cote-divoire" },
-      { label: "Portail copropriété", href: "/wiki/portails-clients/portail-coproprietaire" },
-    ],
-  },
-  {
-    id: "commissions",
-    eyebrow: { fr: "E-mail & WhatsApp", en: "Email & WhatsApp" },
-    title: { fr: "Des rappels qui partent tout seuls.", en: "Reminders that send themselves." },
-    description: {
-      fr: "Rappels d'échéance, confirmations de paiement, baux arrivant à terme : locataires et propriétaires sont prévenus par e-mail ou WhatsApp, selon leurs préférences. Sur les chantiers, l'inventaire se fait en envoyant des photos sur WhatsApp (option payante).",
-      en: "Due-date reminders, payment confirmations, leases nearing expiry: tenants and landlords are notified by email or WhatsApp, according to their preferences. On building sites, inventory is done by sending photos over WhatsApp (paid option).",
-    },
-    cta: { fr: "Voir les rappels automatiques", en: "See automated reminders" },
-    href: "#ecosysteme",
-    image: "/images/hero/commissions.jpg",
-    imageAlt: {
-      fr: "Équipe d'agence souriante, libérée des relances manuelles",
-      en: "Smiling agency team, freed from manual follow-ups",
-    },
-    imageClass: "object-bottom",
     accent: "#A78BFA",
+  },
+  {
+    id: "courrier",
+    eyebrow: { fr: "Docu-Courriers", en: "Docu-Courriers" },
+    title: {
+      fr: "Chaque courrier enregistré, imputé et suivi jusqu'à sa réponse.",
+      en: "Every letter registered, assigned and tracked through to its reply.",
+    },
+    description: {
+      fr: "Bureau d'ordre numérique : numéro d'enregistrement automatique, courriers arrivée et départ, correspondants, scan rattaché au courrier et imputation aux services (validation, suivi, copie). L'extraction IA du scan est optionnelle.",
+      en: "A digital mail registry: automatic registration numbers, incoming and outgoing mail, correspondents, scans attached to each letter and assignment to departments (validation, follow-up, copy). AI extraction from the scan is optional.",
+    },
+    cta: { fr: "Voir le bureau d'ordre", en: "See the mail registry" },
+    href: "#roles-agent",
+    image: "/images/hero/courrier.jpg",
+    imageAlt: {
+      fr: "Illustration : enveloppe avec tampon d'enregistrement et chemins vers trois services",
+      en: "Illustration: envelope with a registration stamp and paths leading to three departments",
+    },
+    imageClass: "object-[center_30%]",
+    accent: "#F59E0B",
+    links: [{ label: "Wiki des fonctionnalités", href: "/wiki" }],
+  },
+  {
+    id: "parapheur",
+    eyebrow: { fr: "Parapheur & validation", en: "Signing tray & validation" },
+    title: {
+      fr: "Des échéances tenues, des validations qui avancent.",
+      en: "Deadlines met, validations moving forward.",
+    },
+    description: {
+      fr: "Chaque agent retrouve dans son parapheur les courriers à traiter, répondre ou valider. Les rappels suivent les paliers J-7, J-3, J-1 et J0, puis le retard, par notification dans l'application et par e-mail. La décharge signée se rattache au courrier départ.",
+      en: "Each officer finds the mail to handle, answer or approve in their signing tray. Reminders follow the D-7, D-3, D-1 and D0 stages, then overdue, through in-app notifications and email. The signed receipt is attached to the outgoing letter.",
+    },
+    cta: { fr: "Voir le parapheur", en: "See the signing tray" },
+    href: "#roles-proprietaire",
+    image: "/images/hero/parapheur.jpg",
+    imageAlt: {
+      fr: "Illustration : chemise de parapheur ouverte avec zone de signature et sablier",
+      en: "Illustration: open signing folder with a signature area and an hourglass",
+    },
+    accent: "#2EE6A8",
+  },
+  {
+    id: "tableau-bord",
+    eyebrow: { fr: "Pilotage", en: "Oversight" },
+    title: { fr: "Toute l'activité documentaire, d'un coup d'œil.", en: "All your document activity, at a glance." },
+    description: {
+      fr: "Tableaux de bord personnalisables : flux d'entrées et de sorties du courrier, retards par palier, charge par agent et par service, répartition du fonds par type et par dossier. Les droits par rôle et le journal d'audit gardent le contrôle.",
+      en: "Customizable dashboards: incoming and outgoing mail flow, overdue items by stage, workload per officer and department, archive breakdown by type and folder. Role-based rights and an audit log keep you in control.",
+    },
+    cta: { fr: "Découvrir le tableau de bord", en: "Explore the dashboard" },
+    href: "#roles-directeur",
+    image: "/images/hero/tableau-bord.jpg",
+    imageAlt: {
+      fr: "Illustration : tableau de bord avec tuiles d'indicateurs, histogramme et anneau",
+      en: "Illustration: dashboard with indicator tiles, bar chart and ring chart",
+    },
+    accent: "#8B8BFF",
   },
 ];
 
@@ -197,30 +200,35 @@ export const heroCards: Record<Locale, HeroCard[]> = { fr: heroCardsFor("fr"), e
 
 export type Partner = { name: string; color: string; badge?: boolean };
 
-// Bandeau : moyens de paiement suivis dans l'application et canaux réellement intégrés
-const paymentPartners: Partner[] = [
-  { name: "Wave", color: "#1DC8FF" },
-  { name: "Orange Money", color: "#FF7900" },
-  { name: "MTN MoMo", color: "#FFCB05" },
-  { name: "Moov Money", color: "#0066B3" },
-  { name: "WhatsApp", color: "#25D366" },
+// Bandeau : technologies et capacités réellement présentes dans l'application (aucun partenaire ni client)
+const techPartners: Partner[] = [
+  { name: "QR code", color: "#818CF8" },
+  { name: "Excel", color: "#22C55E" },
+  { name: "PDF", color: "#F87171" },
+  { name: "Word", color: "#38BDF8" },
+  { name: "CSV", color: "#FACC15" },
 ];
 
 export const partners: Record<Locale, Partner[]> = {
   fr: [
-    ...paymentPartners,
-    { name: "Portails propriétaire & locataire", color: "#5B5BF7", badge: true },
-    { name: "Newsletter & e-mail", color: "#FF8A3D", badge: true },
-    { name: "Rôles & journal d'audit", color: "#2EE6A8", badge: true },
+    ...techPartners,
+    { name: "E-mail SMTP", color: "#FF8A3D" },
+    { name: "Recherche plein texte", color: "#5B5BF7", badge: true },
+    { name: "Agent de numérisation", color: "#34D399", badge: true },
+    { name: "Rôles & journal d'audit", color: "#8B8BFF", badge: true },
   ],
   en: [
-    ...paymentPartners,
-    { name: "Landlord & tenant portals", color: "#5B5BF7", badge: true },
-    { name: "Newsletter & email", color: "#FF8A3D", badge: true },
-    { name: "Roles & audit log", color: "#2EE6A8", badge: true },
+    ...techPartners,
+    { name: "SMTP email", color: "#FF8A3D" },
+    { name: "Full-text search", color: "#5B5BF7", badge: true },
+    { name: "Scanning agent", color: "#34D399", badge: true },
+    { name: "Roles & audit log", color: "#8B8BFF", badge: true },
   ],
 };
 
+// Les identifiants de rôle sont figés (ils servent d'ancres : #roles-<id>, voir nav.ts) ; leur sens est celui de DocuPro :
+// directeur = direction, gestionnaire = archiviste, comptable = agent de numérisation, agent = bureau d'ordre,
+// proprietaire = agent traitant, locataire = demandeur de documents, coproprietaire = administrateur.
 export type RoleId =
   | "directeur"
   | "gestionnaire"
@@ -242,176 +250,178 @@ export const roles: Record<Locale, Role[]> = {
   fr: [
     {
       id: "directeur",
-      label: "Directeur d'agence",
-      headline: "Pilotez la croissance, même à distance.",
+      label: "Direction",
+      headline: "Pilotez l'activité documentaire, sans courir après l'information.",
       pitch:
-        "Un tableau de bord qui va à l'essentiel : impayés, encaissements du mois face à l'objectif, taux d'occupation et file de travail du jour. Des droits par rôle et un journal d'audit pour garder le contrôle, et tous les tableaux s'exportent en Excel, CSV ou PDF.",
+        "Un tableau de bord personnalisable : flux du courrier, retards par palier d'échéance, charge par agent et par service, répartition du fonds. Des droits par rôle et un journal d'audit pour garder le contrôle, et des exports Excel, CSV, PDF ou Word.",
       features: [
-        { title: "Tableau de bord", text: "Impayés, encaissé du mois, occupation, en un écran." },
-        { title: "Rôles et permissions", text: "Chacun voit uniquement ce qui le concerne." },
+        { title: "Tableau de bord", text: "Courriers en cours, retards et fonds archivé en un écran." },
+        { title: "Rôles et permissions", text: "Chacun voit uniquement les écrans et documents qui le concernent." },
         { title: "Journal d'audit", text: "Qui a fait quoi, quand, sur quelle donnée." },
       ],
     },
     {
       id: "gestionnaire",
-      label: "Gestionnaire",
-      headline: "Les baux et les incidents sous contrôle.",
+      label: "Archiviste",
+      headline: "Le cycle de vie des documents sous contrôle.",
       pitch:
-        "Baux, états des lieux, échéanciers, relevés de gérance et tickets de maintenance : le quotidien de la gestion locative se pilote depuis un seul endroit, sans ressaisie.",
+        "Plan de classement, dossiers, règles de conservation, DUA expirés, épuration et communication de documents : l'archiviste applique la politique d'archivage depuis un seul endroit, avec une trace de chaque opération.",
       features: [
-        { title: "Baux et états des lieux", text: "Création, renouvellement, avenants, entrée et sortie, avec signature électronique (option payante)." },
-        { title: "Relevés de gérance", text: "Générés par période et envoyés au propriétaire." },
-        { title: "Maintenance", text: "Incidents signalés, suivis et commentés jusqu'à leur clôture." },
+        { title: "DUA et sort final", text: "Règle de conservation par type, échéances et mode de destruction." },
+        { title: "Épuration tracée", text: "Les documents arrivés à échéance se déclarent épurés, avec historique." },
+        { title: "Communication de documents", text: "Prêt avec motif, bénéficiaire, durée et suivi des retours." },
       ],
     },
     {
       id: "comptable",
-      label: "Comptable",
-      headline: "Des loyers suivis sans ressaisie.",
+      label: "Agent de numérisation",
+      headline: "De la liasse papier au document indexé.",
       pitch:
-        "Les échéances sont générées depuis les baux, chaque paiement est affecté à ses échéances, les pénalités de retard se calculent seules et chaque dépôt de garantie est tracé. Côté syndic, une comptabilité de copropriété complète.",
+        "L'agent imprime les intercalaires à QR, numérise, téléverse le lot, puis indexe : champs de métadonnées adaptés au type, champs communs appliqués d'un coup, validation du document ou du lot entier.",
       features: [
-        { title: "Échéances et paiements", text: "Statut, reste à encaisser, prélèvement bancaire des loyers." },
-        { title: "Pénalités automatiques", text: "Montant fixe ou pourcentage, avec délai de grâce." },
-        { title: "Comptabilité syndic", text: "Journaux, grand livre et balance de copropriété." },
+        { title: "Intercalaires A4 à QR", text: "Par type, plan de classement ou dossier, plus un séparateur vierge." },
+        { title: "Acquisition par lot", text: "Gros lots envoyés par tronçons, suivi du traitement et relance en cas d'échec." },
+        { title: "Indexation guidée", text: "Visionneuse PDF, champs dynamiques et garde « modifications non enregistrées »." },
       ],
     },
     {
       id: "agent",
-      label: "Agent commercial",
-      headline: "Toute l'agence dans votre poche.",
+      label: "Bureau d'ordre",
+      headline: "Chaque courrier reçu, enregistré et imputé.",
       pitch:
-        "Pipeline CRM, agenda des visites, contrats générés depuis vos modèles et rappels automatiques par e-mail ou WhatsApp : l'outil pensé pour le terrain, utilisable sur mobile et installable sur le téléphone comme une application.",
+        "Le scan arrive de l'agent de numérisation du poste, le courrier s'enregistre avec son numéro automatique et ses correspondants, puis s'impute aux services avec le bon type d'imputation. Une extraction IA optionnelle peut pré-remplir les champs.",
       features: [
-        { title: "Contrats générés", text: "Baux, avenants et quittances depuis vos modèles Word." },
-        { title: "Rappels WhatsApp", text: "Échéances rappelées automatiquement aux locataires." },
-        { title: "Visites organisées", text: "Agenda partagé et fiche prospect sur mobile." },
+        { title: "Numéro automatique", text: "Numérotation propre à l'arrivée et par type de courrier départ." },
+        { title: "Documents scannés", text: "File des scans reçus, à enregistrer en un clic (PDF, JPG, PNG, TIFF)." },
+        { title: "Imputations", text: "Validation DG, pour suivi, validation Direction, en copie." },
       ],
     },
     {
       id: "proprietaire",
-      label: "Propriétaire",
-      headline: "Vos loyers et vos biens, en toute transparence.",
+      label: "Agent traitant",
+      headline: "Votre parapheur, vos échéances.",
       pitch:
-        "Un portail en ligne où le propriétaire retrouve ses biens, ses baux, ses revenus, les échéances de ses locataires, les dépôts de garantie, ses documents et le suivi des incidents, sans appeler l'agence.",
+        "L'agent retrouve dans sa boîte de travail les courriers confiés pour traitement, réponse ou avis, avec leurs échéances. Les rappels l'alertent avant le retard, et chaque action est horodatée dans le journal du courrier.",
       features: [
-        { title: "Revenus et paiements", text: "Loyers perçus, échéances et compte courant." },
-        { title: "Biens et baux", text: "Fiches, baux en cours et dépôts de garantie." },
-        { title: "Documents et rapports", text: "Relevés, rapports de revenus et d'occupation à télécharger." },
+        { title: "Boîte de travail", text: "Courriers imputés, à traiter, à répondre ou à valider." },
+        { title: "Rappels d'échéance", text: "Paliers J-7, J-3, J-1, J0, puis retard, dans l'application et par e-mail." },
+        { title: "Fiche d'imputation", text: "Consultable et exportable en PDF." },
       ],
     },
     {
       id: "locataire",
-      label: "Locataire",
-      headline: "Son loyer et son bail, à portée de main.",
+      label: "Demandeur",
+      headline: "Les documents dont il a besoin, quand il y a droit.",
       pitch:
-        "Le locataire consulte son bail et ses échéances, déclare ses paiements, retrouve ses quittances, suit sa caution et signale un incident depuis son portail ou le lien reçu par message.",
+        "Le demandeur recherche dans le fonds ce que son niveau d'habilitation autorise, consulte les documents qui lui ont été communiqués par l'archiviste et suit leur restitution.",
       features: [
-        { title: "Échéances et paiements", text: "Déclaration de paiement et historique." },
-        { title: "Quittances et documents", text: "Bail, quittances et pièces à télécharger." },
-        { title: "Incidents signalés", text: "Déclaration, suivi du ticket et commentaires." },
+        { title: "Recherche plein texte", text: "Dans le libellé, la référence et le texte OCR, selon ses droits." },
+        { title: "Mes documents communiqués", text: "Ce qui lui a été remis, avec le retour attendu." },
+        { title: "Historique", text: "Les communications terminées, en consultation seule." },
       ],
     },
     {
       id: "coproprietaire",
-      label: "Copropriétaire",
-      headline: "Sa copropriété en toute clarté.",
+      label: "Administrateur",
+      headline: "Les droits et les référentiels, maîtrisés.",
       pitch:
-        "Côté syndic, le copropriétaire consulte ses lots, le compte de chaque lot, ses appels de charges, ses paiements, les documents de la copropriété et les assemblées générales.",
+        "L'administrateur crée les utilisateurs et les rôles, choisit les menus accessibles, attribue les droits par type de document et fixe les niveaux de confidentialité. Les référentiels se modifient en place, avec confirmation avant toute suppression.",
       features: [
-        { title: "Lots et comptes", text: "Compte, relevé et suivi mensuel par lot." },
-        { title: "Appels de charges", text: "Avis à télécharger, paiement par Mobile Money et quittances." },
-        { title: "Documents et assemblées", text: "Pièces de la copropriété, assemblées en direct et vote en ligne." },
+        { title: "Rôles et menus", text: "Chaque rôle détermine ce que l'utilisateur voit dans le menu." },
+        { title: "Droits par type et par document", text: "Consultation, modification, administration, archivistique." },
+        { title: "Confidentialité", text: "Niveaux ordonnés et habilitation de chaque utilisateur." },
       ],
     },
   ],
   en: [
     {
       id: "directeur",
-      label: "Agency director",
-      headline: "Drive growth, even from afar.",
+      label: "Management",
+      headline: "Steer document activity without chasing information.",
       pitch:
-        "A dashboard that cuts straight to what matters: arrears, monthly collections against target, occupancy rate and today's work queue. Role-based permissions and an audit log keep you in control, and every table can be exported to Excel, CSV or PDF.",
+        "A customizable dashboard: mail flow, overdue items by deadline stage, workload per officer and department, archive breakdown. Role-based rights and an audit log keep you in control, with exports to Excel, CSV, PDF or Word.",
       features: [
-        { title: "Dashboard", text: "Arrears, monthly collections and occupancy on one screen." },
-        { title: "Roles & permissions", text: "Everyone sees only what concerns them." },
+        { title: "Dashboard", text: "Mail in progress, overdue items and archived holdings on one screen." },
+        { title: "Roles & permissions", text: "Everyone sees only the screens and documents that concern them." },
         { title: "Audit log", text: "Who did what, when, and to which record." },
       ],
     },
     {
       id: "gestionnaire",
-      label: "Property manager",
-      headline: "Leases and incidents under control.",
+      label: "Archivist",
+      headline: "Document lifecycles under control.",
       pitch:
-        "Leases, inspections, payment schedules, management statements and maintenance tickets: day-to-day rental management runs from one place, with no double entry.",
+        "Classification plan, folders, retention rules, expired retention periods, purging and document lending: the archivist applies the archiving policy from a single place, with a trace of every operation.",
       features: [
-        { title: "Leases & inspections", text: "Creation, renewal, amendments, move-in and move-out, with electronic signature (paid option)." },
-        { title: "Management statements", text: "Generated by period and sent to the landlord." },
-        { title: "Maintenance", text: "Incidents reported, tracked and commented until closed." },
+        { title: "DUA & final fate", text: "Retention rule per type, deadlines and destruction mode." },
+        { title: "Tracked purging", text: "Documents past their deadline are declared purged, with history." },
+        { title: "Document lending", text: "Loans with reason, borrower, duration and return tracking." },
       ],
     },
     {
       id: "comptable",
-      label: "Accountant",
-      headline: "Rent tracked, no double entry.",
+      label: "Scanning clerk",
+      headline: "From paper batch to indexed document.",
       pitch:
-        "Due dates are generated from leases, each payment is allocated to its installments, late fees calculate themselves and every security deposit is tracked. For condominium management, full condominium accounting.",
+        "The clerk prints the QR slip sheets, scans, uploads the batch, then indexes: metadata fields adapted to the type, shared fields applied in one go, validation of one document or the entire batch.",
       features: [
-        { title: "Due dates & payments", text: "Status, outstanding balance, bank direct debit of rent." },
-        { title: "Automatic late fees", text: "Fixed amount or percentage, with a grace period." },
-        { title: "Condominium accounting", text: "Journals, general ledger and condominium trial balance." },
+        { title: "A4 QR slip sheets", text: "By type, classification plan or folder, plus a blank separator." },
+        { title: "Batch acquisition", text: "Large batches sent in chunks, processing follow-up and retry on failure." },
+        { title: "Guided indexing", text: "PDF viewer, dynamic fields and an “unsaved changes” guard." },
       ],
     },
     {
       id: "agent",
-      label: "Sales agent",
-      headline: "Your whole agency in your pocket.",
+      label: "Mail registry",
+      headline: "Every letter received, registered and assigned.",
       pitch:
-        "CRM pipeline, viewing calendar, contracts generated from your templates and automatic reminders by email or WhatsApp: a tool built for the field, ready on mobile and installable on your phone like an app.",
+        "The scan arrives from the workstation scanning agent, the letter is registered with its automatic number and correspondents, then assigned to departments with the right assignment type. Optional AI extraction can pre-fill the fields.",
       features: [
-        { title: "Generated contracts", text: "Leases, amendments and receipts from your Word templates." },
-        { title: "WhatsApp reminders", text: "Tenants automatically reminded of due dates." },
-        { title: "Organized viewings", text: "Shared calendar and lead profiles on mobile." },
+        { title: "Automatic numbering", text: "Dedicated numbering for incoming mail and per outgoing mail type." },
+        { title: "Scanned documents", text: "Queue of received scans, registered in one click (PDF, JPG, PNG, TIFF)." },
+        { title: "Assignments", text: "DG approval, for follow-up, Management approval, copied." },
       ],
     },
     {
       id: "proprietaire",
-      label: "Landlord",
-      headline: "Your rents and properties, fully transparent.",
+      label: "Case handler",
+      headline: "Your signing tray, your deadlines.",
       pitch:
-        "An online portal where the landlord finds their properties, leases, income, tenants' due dates, security deposits, documents and incident tracking, without calling the agency.",
+        "The officer finds in their workbox the mail entrusted for handling, reply or opinion, with its deadlines. Reminders alert them before it is late, and every action is time-stamped in the mail's log.",
       features: [
-        { title: "Income & payments", text: "Rent received, due dates and current account." },
-        { title: "Properties & leases", text: "Property files, current leases and security deposits." },
-        { title: "Documents & reports", text: "Statements, income and occupancy reports to download." },
+        { title: "Workbox", text: "Assigned mail to handle, answer or approve." },
+        { title: "Deadline reminders", text: "D-7, D-3, D-1, D0 stages, then overdue, in the app and by email." },
+        { title: "Assignment sheet", text: "Viewable and exportable as PDF." },
       ],
     },
     {
       id: "locataire",
-      label: "Tenant",
-      headline: "Their rent and lease, within reach.",
+      label: "Requester",
+      headline: "The documents they need, when they are entitled to them.",
       pitch:
-        "Tenants view their lease and due dates, report payments, find their receipts, follow their deposit and report an incident from their portal or the link received by message.",
+        "The requester searches the archive for whatever their clearance level allows, consults the documents the archivist has lent to them and follows their return.",
       features: [
-        { title: "Due dates & payments", text: "Payment notices and history." },
-        { title: "Receipts & documents", text: "Lease, receipts and files to download." },
-        { title: "Reported incidents", text: "Report, follow the ticket and comment." },
+        { title: "Full-text search", text: "Across title, reference and OCR text, according to their rights." },
+        { title: "My lent documents", text: "What was handed over to them, with the expected return." },
+        { title: "History", text: "Completed communications, read-only." },
       ],
     },
     {
       id: "coproprietaire",
-      label: "Co-owner",
-      headline: "Their condominium, crystal clear.",
+      label: "Administrator",
+      headline: "Rights and reference data, under control.",
       pitch:
-        "For condominium management, co-owners view their units, each unit's account, service charge calls, payments, condominium documents and general meetings.",
+        "The administrator creates users and roles, chooses accessible menus, grants rights per document type and sets confidentiality levels. Reference tables are edited in place, with confirmation before any deletion.",
       features: [
-        { title: "Units & accounts", text: "Account, statement and monthly follow-up per unit." },
-        { title: "Charge calls", text: "Notices to download, Mobile Money payment and receipts." },
-        { title: "Documents & meetings", text: "Condominium files, live meetings and online voting." },
+        { title: "Roles & menus", text: "Each role determines what the user sees in the menu." },
+        { title: "Rights per type and per document", text: "Read, edit, administer, archival." },
+        { title: "Confidentiality", text: "Ordered levels and clearance for every user." },
       ],
     },
   ],
 };
+
+// Aucun tarif n'est affiché sur l'accueil : voir src/lib/pricing.ts (sur devis)
 
 // Les tarifs sont dans src/lib/pricing.ts
 
@@ -438,10 +448,10 @@ export const navLinks: Record<Locale, NavLink[]> = {
       label: "Produit",
       href: "#top",
       children: [
-        { label: "Fonctionnalités", href: "#top", text: "Les grands volets d'ImmoTopia en un coup d'œil" },
-        { label: "Rôles", href: "#roles", text: "Une interface pour chaque métier de l'agence" },
-        { label: "Écosystème", href: "#ecosysteme", text: "Contacts, biens, baux et finances reliés" },
-        { label: "Wiki des fonctionnalités", href: "/wiki", text: "Chaque action détaillée, pack par pack" },
+        { label: "Fonctionnalités", href: "#top", text: "Docu-Archives et Docu-Courriers en un coup d'œil" },
+        { label: "Rôles", href: "#roles", text: "Une interface pour chaque métier de l'organisation" },
+        { label: "Écosystème", href: "#ecosysteme", text: "Numérisation, archives et courrier reliés" },
+        { label: "Wiki des fonctionnalités", href: "/wiki", text: "Chaque fonction détaillée, écran par écran" },
       ],
     },
     {
@@ -456,13 +466,13 @@ export const navLinks: Record<Locale, NavLink[]> = {
       href: "/wiki",
       footerColumn: "resources",
       children: [
-        { label: "Wiki des fonctionnalités", href: "/wiki", text: "Tout ce que fait ImmoTopia, action par action" },
-        { label: "Outils gratuits", href: "/outils", text: "Quittance, bail, rendement locatif, commission…" },
-        { label: "Blog", href: "/blog", text: "Conseils et méthodes pour la gestion immobilière" },
-        { label: "Guides", href: "/guides", text: "Choisir son CRM, états des lieux, bail commercial OHADA" },
-        { label: "Événements", href: "/evenements", text: "Matinales et rencontres de l'immobilier digital" },
+        { label: "Wiki des fonctionnalités", href: "/wiki", text: "Tout ce que fait DocuPro, fonction par fonction" },
+        { label: "Outils gratuits", href: "/outils", text: "Outils pratiques pour vos archives et votre courrier" },
+        { label: "Blog", href: "/blog", text: "Conseils et méthodes pour l'archivage et la gestion du courrier" },
+        { label: "Guides", href: "/guides", text: "Guides pratiques pour archiver et organiser le courrier" },
+        { label: "Événements", href: "/evenements", text: "Rencontres et démonstrations DocuPro" },
         { label: "FAQ", href: "/faq", text: "Les réponses aux questions fréquentes" },
-        { label: "Historique des versions", href: "/versions", text: "Les nouveautés d'ImmoTopia, version par version" },
+        { label: "Historique des versions", href: "/versions", text: "Les nouveautés de DocuPro, version par version" },
         { label: "Contact", href: "/contact", text: "Parler à l'équipe, réserver une démonstration" },
       ],
     },
@@ -474,9 +484,9 @@ export const navLinks: Record<Locale, NavLink[]> = {
       label: "Product",
       href: "#top",
       children: [
-        { label: "Features", href: "#top", text: "ImmoTopia's main modules at a glance" },
-        { label: "Roles", href: "#roles", text: "An interface for every job in the agency" },
-        { label: "Ecosystem", href: "#ecosysteme", text: "Contacts, properties, leases and finance, connected" },
+        { label: "Features", href: "#top", text: "Docu-Archives and Docu-Courriers at a glance" },
+        { label: "Roles", href: "#roles", text: "An interface for every job in the organization" },
+        { label: "Ecosystem", href: "#ecosysteme", text: "Scanning, archives and mail, connected" },
       ],
     },
     {
@@ -491,9 +501,9 @@ export const navLinks: Record<Locale, NavLink[]> = {
       href: "/outils",
       footerColumn: "resources",
       children: [
-        { label: "Free tools", href: "/outils", text: "Rent receipt, lease, rental yield, commission…" },
-        { label: "Blog", href: "/blog", text: "Tips and methods for property management" },
-        { label: "Version history", href: "/versions", text: "What's new in ImmoTopia, release by release" },
+        { label: "Free tools", href: "/outils", text: "Practical tools for your archives and mail" },
+        { label: "Blog", href: "/blog", text: "Tips and methods for archiving and mail management" },
+        { label: "Version history", href: "/versions", text: "What's new in DocuPro, release by release" },
         { label: "Contact", href: "/contact", text: "Talk to the team, book a demo" },
       ],
     },

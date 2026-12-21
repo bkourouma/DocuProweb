@@ -25,9 +25,9 @@ export async function Marquee() {
   const { locale, t } = await getI18n();
   const list = partners[locale];
   return (
-    <section aria-label={t("Partenaires et conformité", "Partners and compliance")} className="border-y border-ink-900/5 bg-white py-8 sm:py-10">
+    <section aria-label={t("Technologies et capacités intégrées", "Built-in technologies and capabilities")} className="border-y border-ink-900/5 bg-white py-8 sm:py-10">
       <p className="mb-6 text-center text-xs font-semibold tracking-[0.18em] text-ink-900/60 uppercase">
-        {t("Règlements Wave, Orange Money, MTN MoMo et Moov Money, validés par l'agence", "Wave, Orange Money, MTN MoMo and Moov Money payments, approved by the agency")}
+        {t("Intégré à DocuPro : QR, exports et e-mail", "Built into DocuPro: QR, exports and email")}
       </p>
       <div className="mask-fade-x group flex overflow-hidden motion-reduce:overflow-x-auto">
         <ul className="flex w-max animate-marquee items-center will-change-transform motion-reduce:animate-none [@media(hover:hover)]:group-hover:[animation-play-state:paused]">

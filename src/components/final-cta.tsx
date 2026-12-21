@@ -33,8 +33,8 @@ export function FinalCta() {
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base sm:text-lg text-white/65">
             {t(
-              "30 minutes pour voir DocuPro appliqué à votre portefeuille. Sans engagement.",
-              "30 minutes to see DocuPro applied to your own portfolio. No commitment.",
+              "30 minutes pour voir DocuPro appliqué à vos archives et à votre courrier. Sans engagement.",
+              "30 minutes to see DocuPro applied to your own archives and mail. No commitment.",
             )}
           </p>
           <MagneticButton
