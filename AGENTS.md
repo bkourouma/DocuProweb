@@ -40,8 +40,8 @@ Le détail vit dans `docs/` et se charge à la demande (voir `CLAUDE.md`).
   est déclarée dans `src/lib/french-only.ts`.
 - **Contenus dans `src/lib/`** : textes, prix, outils et pages thématiques ne sont pas
   écrits en dur dans un composant.
-- **Domaine** : une seule constante, `SITE_URL` dans `src/lib/site.ts` (placeholder
-  `docupro.example`). Ne pas écrire le domaine en dur ailleurs.
+- **Domaine** : une seule constante, `SITE_URL` dans `src/lib/site.ts` (domaine public
+  `docupro.cloud`). Ne pas écrire le domaine en dur ailleurs.
 - **Secrets** : jamais dans le code, ni sous `NEXT_PUBLIC_*` (valeur figée dans le bundle).
   Le fichier `.env` n'est jamais suivi, et un agent ne le lit ni ne l'écrit.
   `.env.example` liste chaque variable avec une valeur vide ; une nouvelle variable y

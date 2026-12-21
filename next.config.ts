@@ -10,12 +10,14 @@ const commitSha = buildSha?.length === 40 && /^[a-f0-9]{40}$/.test(buildSha) ? b
 const legacyRedirects: [string, string][] = [
   ["/index.html", "/"],
   // Accès clients : vers l'application
-  ["/login", "https://app.docupro.example/login"],
-  ["/connexion", "https://app.docupro.example/login"],
+  ["/login", "https://app.docupro.cloud/login"],
+  ["/connexion", "https://app.docupro.cloud/login"],
 ];
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Empêche `next dev` de réécrire AGENTS.md (règles d'agents générées par Next)
+  agentRules: false,
   poweredByHeader: false,
   async headers() {
     return [

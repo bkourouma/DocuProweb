@@ -15,8 +15,8 @@ type Msg = { role: "user" | "assistant"; content: string };
 const STORAGE_KEY = "docupro-chat-v1";
 const MAX_CHARS = 1500;
 const WELCOME: Record<Locale, string> = {
-  fr: "Bonjour, je suis **DocuPro IA**, l'assistant de DocuPro. Je peux vous renseigner sur les fonctionnalités, les tarifs, la mise en route ou sur Alliance Consultants. Que souhaitez-vous savoir ?",
-  en: "Hello, I'm **DocuPro IA**, DocuPro's assistant. I can tell you about features, pricing, onboarding or Alliance Consultants. What would you like to know?",
+  fr: "Bonjour, je suis **DocuPro IA**, l'assistant de DocuPro. Je réponds à vos questions sur DocuPro : Docu-Archives, Docu-Courriers, les fonctionnalités et la démonstration. Que souhaitez-vous savoir ?",
+  en: "Hello, I'm **DocuPro IA**, DocuPro's assistant. I answer your questions about DocuPro: Docu-Archives, Docu-Courriers, features and the demo. What would you like to know?",
 };
 const SUGGESTIONS: Record<Locale, string[]> = {
   fr: [

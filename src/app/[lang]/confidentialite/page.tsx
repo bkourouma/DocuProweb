@@ -58,7 +58,7 @@ function ConfidentialiteFr() {
         </li>
       </ul>
       <p>
-        Les <strong>outils gratuits</strong> (quittances, baux, calculateurs) fonctionnent entièrement dans votre navigateur : les
+        Les <strong>outils gratuits</strong> (intercalaires, bordereaux, calculateurs d&rsquo;archivage) fonctionnent entièrement dans votre navigateur : les
         informations que vous y saisissez ne nous sont jamais transmises.
       </p>
 

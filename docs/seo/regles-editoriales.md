@@ -1,56 +1,44 @@
-**À réécrire pour DocuPro (hérité de la vitrine).**
+# Règles éditoriales et SEO · docupro.cloud
 
-# Règles éditoriales et SEO · docupro.example
+Ces règles s'appliquent à tout texte visible du site : pages, balises `title`, H1, meta descriptions, FAQ, liens internes et contenus bilingues. Une modification qui les enfreint n'est pas livrée. Ce fichier se modifie à la main, après accord de l'équipe DocuPro.
 
-Ces règles s'appliquent à toute modification du contenu du site : textes des pages, balises `title`, H1, meta descriptions, FAQ et liens internes. Elles s'ajoutent aux consignes de l'autopilote SEO de Mission Control : l'agent qui rédige les respecte, l'agent qui vérifie les contrôle.
+## 1. Vérité produit
 
-**Une pull request qui enfreint l'une de ces règles est refusée.** Le vérificateur emploie le code de motif le plus précis (`UNSOURCED_CLAIM`, `INVENTED_PRICE`, `SCOPE_CREEP`…) ou, à défaut, `OTHER`, en citant le numéro de la règle (par exemple « R5 : « Côte d'Ivoire » retiré du title »).
+- **R1. Source.** Une fonction n'est annoncée que si l'application la propose aujourd'hui. Référence : `src/lib/assistant/knowledge.md`, dont la section « Limites connues et points à ne pas promettre » prime, et les pages publiées.
+- **R2. Acquisition (Docu-Archives).** L'acquisition travaille sans intercalaire : tous les PDF d'un lot sont fusionnés en un seul document, sans OCR ni découpage, puis le document est indexé à la main. Ne pas écrire que DocuPro lit les QR ou découpe les lots à l'acquisition. Le mode QR + OCR existe côté serveur mais n'est pas proposé : ne pas le présenter.
+- **R3. Intercalaires.** Ce sont des repères papier (feuilles A4 à QR code, imprimées et glissées entre les documents à numériser).
+- **R4. Recherche.** La recherche porte sur le libellé, la référence et, quand il existe, le texte OCR (l'écran l'affiche « texte OCR »). Ne pas promettre de taux de reconnaissance.
+- **R5. Limites.** Rien de la section « Limites connues » n'est présenté comme disponible : signature électronique, application mobile native, intégrations non documentées, disponibilité ou sauvegarde garanties, conformité à un texte.
+- **R6. Fonctions à venir.** Elles sont présentées comme telles, sans date ni formule floue (« prochainement », « bientôt disponible », « d'ici… »).
 
-Ce fichier ne se modifie qu'à la main, après accord de l'équipe DocuPro.
+## 2. Chiffres, prix et preuves
 
-## 1. Ce que le site a le droit d'affirmer
+- **R7. Aucun chiffre inventé** : ni prix, délai, volume, performance, statistique ni nombre d'utilisateurs.
+- **R8. Tarifs sur devis.** Aucun prix, remise, offre ni durée d'essai n'est affiché. Les renvois vont vers `/tarifs` et `/contact`.
+- **R9. Aucune preuve non avérée.** Pas de client, témoignage, certification, norme, label ni récompense qui ne soit établi. Pas de superlatif affirmé comme un fait (« le meilleur », « n°1 », « leader », « le seul »).
+- **R10. Droit et durées.** Aucune loi, article ni durée légale de conservation n'est cité sans vérification. Les outils de durée d'utilité administrative (`/outils/duree-utilite-administrative`) n'embarquent aucune durée : c'est l'utilisateur qui la saisit. DocuPro n'est jamais présenté comme « conforme » à un texte ou à une norme.
 
-- **R1. Source de vérité.** Une fonctionnalité, un prix, un chiffre ou une condition commerciale n'est affirmé que s'il figure déjà dans `src/lib/assistant/knowledge.md`, `src/lib/pricing.ts` ou une page publiée du site, sur la branche `main`. Dans `knowledge.md`, la section « Disponibilité » prime sur tout le reste.
-- **R2. Limites.** Rien de ce que liste la section « Limites connues et points à ne pas promettre » de `knowledge.md` n'est présenté comme disponible, en particulier :
-  - pour les loyers, aucun paiement en ligne Mobile Money avec rapprochement automatique : seuls l'enregistrement du paiement et la déclaration par le locataire, validée par l'agence, sont établis (le paiement en ligne existe seulement pour les charges de copropriété) ;
-  - aucune application mobile native (App Store, Google Play) : DocuPro s'utilise dans le navigateur et s'installe sur l'écran d'accueil ;
-  - aucun « WhatsApp illimité » : WhatsApp est facturé à la consommation ;
-  - pour un promoteur, ni portail acquéreur, ni réservation de lots, ni échéancier de l'acquéreur (l'échéancier existe seulement pour la vente sous mandat d'agence).
-- **R3. Fonctions en cours de développement.** Les fonctions de la section « Fonctions en cours de développement » de `knowledge.md` sont toujours présentées comme telles, sans date ni formule floue (« prochainement », « bientôt disponible », « d'ici… »).
-- **R4. Prix et offres.** Aucun prix, aucune remise, aucune offre ni durée d'essai qui ne figure pas dans `src/lib/pricing.ts` ou `knowledge.md`. Les prix s'écrivent en FCFA, hors taxes.
-- **R5. Preuves.** Aucun nom de client, aucun témoignage, aucun nombre d'utilisateurs, aucune certification ni aucune récompense qui ne figure pas déjà sur le site. Aucun superlatif présenté comme un fait (« le meilleur », « n°1 », « leader », « le seul ») : l'expression « meilleur logiciel immobilier » peut figurer comme sujet traité (« comment choisir le meilleur logiciel immobilier »), jamais comme une affirmation sur DocuPro.
-- **R6. Modèles juridiques.** Dans les outils gratuits (`/outils`), les clauses des modèles de bail, d'état des lieux ou de quittance, et les articles de loi qu'ils citent, ne sont jamais modifiés par une pull request SEO. Quand une page de modèle conseille de faire valider le document par un avocat ou un notaire, ce conseil reste, dans le texte comme dans la meta description.
+## 3. Langues
 
-## 2. Mots-clés et ancrage local
+- **R11. Bilingue FR/EN** : wiki, FAQ, blog, outils et pages fixes. Un texte bilingue (champs `fr` et `en`) change dans les deux langues à la fois. Statut du wiki : voir la note de `docs/seo/matrice-mots-cles.md`.
+- **R12. Français seulement** : pages thématiques et guides, déclarés dans `src/lib/french-only.ts`. Ils n'ont pas de version anglaise.
 
-Le site s'adresse aux professionnels de l'immobilier en Côte d'Ivoire (Abidjan en premier). C'est son principal avantage dans les recherches.
+## 4. Balises
 
-- **R7. « Côte d'Ivoire » reste.** Quand le title, le H1 ou la meta description d'une page contient « Côte d'Ivoire » ou « Abidjan », une pull request ne retire jamais cette mention. Si une limite de longueur oblige à choisir, raccourcissez autre chose (« (PDF) », « modèle de contrat de » devient « modèle de », un adjectif) plutôt que le pays.
-- **R8. Mots-clés suivis.** Les mots-clés suivis par Mission Control (liste et positions dans le dernier état des lieux) ne disparaissent jamais du title ni du H1 de la page qui se positionne dessus. Le mot-clé principal se place de préférence au début du title.
-- **R9. Outils gratuits.** Les outils de `/outils` sont gratuits : quand la meta description française d'un outil contient « gratuit » ou « gratuitement » (« free » en anglais), le mot reste.
-- **R10. Une page, une intention.** Le title, le H1 et la meta description de chaque page sont uniques sur le site. Une pull request ne reprend pas le mot-clé principal d'une autre page dans son title (pas de cannibalisation).
+- **R13. Un seul H1 par page**, et aucun H1 identique sur deux pages.
+- **R14. Longueurs.** Pages thématiques : title de 66 caractères au plus, meta de 110 à 165 (contrôlé par `scripts/check-landings.mjs`). Guides et blog : title de 60 au plus, meta de 160 au plus. Outils : title de 60 au plus, meta de 155 au plus. Le suffixe « | DocuPro » compte dans la longueur.
+- **R15. Pas de bourrage ni de redite.** Un mot-clé apparaît là où il se lit naturellement. Une phrase ne répète pas ce que la phrase ou la parenthèse précédente vient de dire.
+- **R16. Une page, une intention.** Le title, le H1 et la meta d'une page ne reprennent pas le mot-clé principal d'une autre page. Voir `docs/seo/matrice-mots-cles.md`.
 
-## 3. Longueurs
+## 5. Adresses et liens
 
-Certaines limites sont vérifiées par la CI : une pull request qui les dépasse ne passe pas.
+- **R17. Slugs.** Aucun slug d'une page existante ne change sans redirection 301 dans `next.config.ts`.
+- **R18. Liens internes.** Ils pointent vers des pages qui existent. Les pages thématiques gardent leurs liens vers `/tarifs` et `/contact`.
+- **R19. Domaine.** Le domaine public est `docupro.cloud` (constante `SITE_URL` de `src/lib/site.ts`). L'application est sur `app.docupro.cloud`.
 
-| Type de page | Fichier | Title | Meta description | Contrôle |
-| --- | --- | --- | --- | --- |
-| Pages thématiques | `src/lib/landings.ts` | 66 caractères au plus | 110 à 165 caractères | `scripts/check-landings.mjs`, dans la CI |
-| Guides | `src/lib/guides.ts` | 60 caractères au plus | 160 caractères au plus | à la construction |
-| Outils gratuits | `src/lib/tools.ts` (`seoTitle`, `seoDescription`) | 60 caractères au plus | 160 caractères au plus | aucun : à respecter quand même |
+## 6. Contrôles
 
-- **R11.** Les titles sont posés tels quels (pas de suffixe « | DocuPro » ajouté automatiquement) : la longueur affichée est celle du texte écrit.
-- **R12.** Une limite ne justifie jamais d'enfreindre R7, R8 ou R9 : reformulez.
+Après toute retouche des pages thématiques ou du comparatif, lancer :
 
-## 4. Style
-
-- **R13. Langue.** Français soigné, au vouvoiement, avec les accents et la typographie du site : « Côte d'Ivoire » avec majuscules et apostrophe dans le texte visible (les slugs gardent leur forme sans accent). Les noms s'écrivent « DocuPro » (l'application), « DocuPro IA » (l'assistant du site), « Alliance Consultants » (l'éditeur).
-- **R14. Pas de redite.** Une phrase n'ajoute rien qui soit déjà dit dans la phrase ou la parenthèse qui précède (exemple à éviter : « bail commercial (bail à usage professionnel) […]. Ce modèle sert aussi de contrat de bail à usage professionnel. »).
-- **R15. Lisibilité.** Des phrases courtes, un vocabulaire de professionnel de l'immobilier, pas de remplissage pour placer un mot-clé : un mot-clé apparaît là où il se lit naturellement.
-- **R16. Deux langues.** Les textes bilingues (champs `fr` et `en`, par exemple les outils de `src/lib/tools.ts`) changent ensemble : quand le français change, l'anglais est mis à jour pour dire la même chose (R7 et R9 s'y appliquent avec « Côte d'Ivoire » et « free »). Les pages et rubriques en français seulement (`src/lib/french-only.ts` : pages thématiques, FAQ, wiki, guides) ne reçoivent pas de version anglaise.
-
-## 5. Liens et adresses
-
-- **R17.** Les liens internes pointent vers des pages qui existent (pages thématiques, wiki, guides, outils, `/tarifs`, `/contact`). Les pages thématiques gardent leur lien vers `/tarifs` et `/contact`.
-- **R18.** Une pull request ne change jamais le slug (l'adresse) d'une page existante : la page perdrait ses positions, et les redirections relèvent de la configuration, qui est un chemin protégé.
+- `node scripts/check-landings.mjs`
+- `node scripts/check-comparatif-en.mjs`

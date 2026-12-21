@@ -104,7 +104,7 @@ const volumes: Option[] = [
 ];
 const roles: Option[] = [
   { value: "Directeur / Gérant", en: "Director / Manager" },
-  { value: "Comptable", en: "Accountant" },
+  { value: "Responsable archives / Greffe", en: "Archives manager / Registry" },
   { value: "Archiviste / Responsable courrier", en: "Archivist / Mail manager" },
   { value: "Autre", en: "Other" },
 ];

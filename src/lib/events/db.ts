@@ -96,7 +96,6 @@ const MIGRATIONS: string[] = [
   // 3 : inscriptions reçues directement hors site (téléphone…), déduites des places restantes
   `
   ALTER TABLE events ADD COLUMN direct_seats INTEGER NOT NULL DEFAULT 0 CHECK (direct_seats >= 0);
-  UPDATE events SET direct_seats = 10 WHERE slug = 'matinales-immobilier-digital-2026';
   `,
   // 4 : pointage de présence le jour J : clé d'accès secrète par événement, origine de l'inscription (en ligne / sur place),
   // horodatage du pointage. L'e-mail est facultatif sur place : l'unicité (événement, e-mail) ignore les e-mails vides.

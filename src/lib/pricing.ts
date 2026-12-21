@@ -51,8 +51,8 @@ export const packs: Pack[] = [
     extension: "Dimensionnement, déploiement et options : sur devis, après cadrage",
     available: true,
     highlights: [
-      "Intercalaires à QR code pour séparer les documents papier",
-      "Acquisition par lot : découpage par QR, OCR, indexation et validation",
+      "Intercalaires à QR code : repères papier à générer et imprimer",
+      "Acquisition par lot : fusion des PDF en un document, indexation manuelle et validation",
       "Recherche plein texte et filtres combinés, export Excel, CSV, PDF et Word",
       "Cycle de vie : DUA, sort final, épuration",
       "Prêt et communication de documents, avec historique",
@@ -88,7 +88,7 @@ export const packs: Pack[] = [
     extension: "Dimensionnement, déploiement et options : sur devis, après cadrage",
     available: true,
     highlights: [
-      "Tout Docu-Archives : intercalaires QR, acquisition par lot, OCR, recherche, export, cycle de vie, communication",
+      "Tout Docu-Archives : intercalaires QR, acquisition par lot, recherche, export, cycle de vie, communication",
       "Tout Docu-Courriers : bureau d'ordre, imputation, parapheur, échéances, validation, décharges",
       "Une seule interface, des droits d'accès par rôle communs",
     ],
@@ -107,8 +107,8 @@ export const packsEnText: Record<string, Pick<Pack, "name" | "audience" | "inclu
     included: "Batch scanning, search, document lifecycle and document lending",
     extension: "Sizing, deployment and options: on quote, after scoping",
     highlights: [
-      "QR-code divider sheets to separate paper documents",
-      "Batch acquisition: QR splitting, OCR, indexing and validation",
+      "QR-code divider sheets: paper markers to generate and print",
+      "Batch acquisition: PDFs merged into one document, manual indexing and validation",
       "Full-text search and combined filters, export to Excel, CSV, PDF and Word",
       "Lifecycle: retention period (DUA), final disposition, purge",
       "Document lending and release, with history",
@@ -135,7 +135,7 @@ export const packsEnText: Record<string, Pick<Pack, "name" | "audience" | "inclu
     included: "The full Docu-Archives and Docu-Courriers scope",
     extension: "Sizing, deployment and options: on quote, after scoping",
     highlights: [
-      "All of Docu-Archives: QR dividers, batch acquisition, OCR, search, export, lifecycle, lending",
+      "All of Docu-Archives: QR dividers, batch acquisition, search, export, lifecycle, lending",
       "All of Docu-Courriers: mail registry, assignment, signing folder, due dates, validation, discharges",
       "One interface, shared role-based access rights",
     ],
@@ -184,7 +184,7 @@ export const sizingCriteria: Record<Locale, SizingCriterion[]> = {
 type Cells = [boolean, boolean, boolean];
 const coverageAll: { label: string; en: string; cells: Cells; live: boolean }[] = [
   { label: "Intercalaires à QR code", en: "QR-code divider sheets", cells: [true, false, true], live: true },
-  { label: "Acquisition par lot et OCR", en: "Batch acquisition and OCR", cells: [true, false, true], live: true },
+  { label: "Acquisition par lot", en: "Batch acquisition", cells: [true, false, true], live: true },
   { label: "Indexation par métadonnées paramétrables", en: "Indexing with configurable metadata", cells: [true, false, true], live: true },
   { label: "Recherche plein texte du fonds documentaire", en: "Full-text search of the document collection", cells: [true, false, true], live: true },
   { label: "Export Excel, CSV, PDF et Word", en: "Export to Excel, CSV, PDF and Word", cells: [true, false, true], live: true },

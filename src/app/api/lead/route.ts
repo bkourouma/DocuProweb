@@ -15,7 +15,7 @@ const environment = () => ({
 const receive = createLeadHandler({
   source: 'site-vitrine',
   sourceId: 'site-form-docupro-v1',
-  siteOrigin: 'https://docupro.example',
+  siteOrigin: 'https://docupro.cloud',
   fields: ['structure', 'volume', 'role', 'name', 'company', 'email', 'phone'],
 }, {
   env: environment,

@@ -7,60 +7,61 @@ AGENTS.md et CLAUDE.md).
 Ce fichier décrit l'état présent du chantier, pas son historique (l'historique est
 dans `git log`). Dates absolues (`AAAA-MM-JJ`). Pas de secret, pas de contenu de `.env`.
 
-## Plan de clonage
+## État (2026-12-21, après le lot 6)
 
-- **Lot 0 — fondations** : import de la vitrine technique, marque DocuPro (noms,
-  domaine placeholder `docupro.example`, Docker, documentation, CLAUDE.md et AGENTS.md).
-- **Lot 1 — contenus et images de hero** : textes d'accueil et visuels DocuPro.
-- **Autres lots — réécriture des contenus**, par fichier ou groupe de fichiers :
-  - `src/lib/content.ts`, `pricing.ts`, `landings.ts`, `guides.ts`, `blog.ts`, `tools.ts`, `releases.ts` ;
-  - `src/lib/wiki/*` (fonctionnalités) ;
-  - `src/lib/comparatif-*` (comparatif) ;
-  - `src/lib/assistant/*` (`prompt.ts`, `knowledge.md`, assistant DocuPro IA) ;
-  - `src/components/mockups.tsx`, `src/components/hero.tsx`.
+Site vitrine DocuPro (GED / SAE : Docu-Archives et Docu-Courriers), bilingue FR/EN,
+domaine public `docupro.cloud` (constante unique `SITE_DOMAIN` dans `src/lib/site.ts` ;
+l'application est sur `app.docupro.cloud`). Tous les lots de réécriture sont faits.
 
-## État (lot 0)
+| Lot | Contenu |
+| --- | --- |
+| 0 | Fondations : import technique, marque DocuPro, Docker, documentation |
+| 1 | Accueil, carrousel, maquettes, rôles, images de hero |
+| 2 | Tarifs sur devis, FAQ, historique des versions |
+| 3 | Wiki des fonctionnalités, bilingue |
+| 4 | Pages thématiques (15), guides, blog |
+| 5 | 6 outils gratuits, comparatif, assistant « DocuPro IA », événements |
+| 6 | Intégration : domaine, langues et sitemap, liens internes, cohérence acquisition, restes |
 
-- Fondations faites : code importé, nom et domaine DocuPro dans le code, Dockerfile
-  et `docker-compose.yml`, documentation réécrite (README, RUNBOOK, gouvernance,
-  formulaire, événements, SEO).
-- Contenus de la vitrine précédente encore présents dans les fichiers de contenu
-  listés ci-dessus : ils décrivent une offre immobilière et ne sont pas réécrits.
-- Images hero : fichiers hérités dans `public/images/hero/` (`*.jpg`), à remplacer par
-  les visuels DocuPro au lot 1.
+Points structurants :
 
-## État (lot 5 : outils, comparatif, assistant, événements)
-
-- **Outils gratuits** : 6 outils GED/archivage, 100 % navigateur (`src/lib/tools.ts`, logique pure testée dans
-  `src/lib/tools-logic/`) : intercalaires à QR (repères papier), durée d'utilité administrative, bordereau de
-  versement / d'élimination, accusé de réception de courrier, plan de classement et nommage, volumétrie de
-  numérisation. Aucune durée ni règle légale codée : tout est saisi par l'utilisateur. Les anciens slugs
-  immobiliers sont supprimés, sans redirection (site neuf).
-- **Comparatif** : « DocuPro face aux approches courantes » (dossiers partagés + Excel, GED générique, SAE
-  spécialisé, papier). Seule DocuPro est chiffrée ; les autres colonnes sont des tendances (statuts par ligne).
-  Contrôle : `node scripts/check-comparatif-en.mjs`.
-- **Assistant** : « DocuPro IA » (`src/lib/assistant/`), sans prix ni dépendance à `pricing.ts`. L'écran d'acquisition
-  actuel travaille sans intercalaire (mode QR + OCR existant côté serveur, non proposé) : ne pas le promettre.
-- **Événements** : module conservé ; événement d'exemple « Démonstration DocuPro en ligne » en brouillon,
-  `featuredEvent` à `null` (aucun bandeau par défaut).
-- À reprendre par les autres lots : anciens liens `/outils/*` dans `dates.ts`, `blog.ts`, `guides.ts`,
-  `landings.ts`, wiki ; message d'accueil du chat (`chat-widget.tsx`) qui cite les tarifs ; ids de domaine du
-  comparatif dans `roles.tsx` et `ecosystem.tsx` (remplacement provisoire) ; images orphelines
-  `public/images/events/matinales-affiche.webp` et `public/images/hero/syndic.jpg`.
+- **Langues** : pages thématiques, guides et événements en français seulement
+  (`src/lib/french-only.ts`) ; wiki, FAQ, blog, outils, comparatif et pages fixes bilingues.
+- **Liens internes** : `tests/unit/internal-links.test.ts` extrait tous les liens internes
+  de `src/` et vérifie qu'ils pointent vers une route existante. Un lien mort fait échouer `npm test`.
+- **Acquisition** : l'écran d'acquisition actuel travaille TOUJOURS sans intercalaire (choix
+  retiré le 2026-09-16). Tous les PDF d'un lot sont fusionnés en un seul document, sans OCR ni
+  découpage, puis indexés à la main. Le mode QR + OCR reste dans le worker et l'API mais n'est
+  pas proposé : ne pas le promettre. Les intercalaires sont des repères papier générables
+  (`/outils/intercalaires-qr`) ; la recherche affiche « texte OCR » quand il existe.
+- **Rôles de la page d'accueil** : identifiants `directeur`, `archiviste`, `numerisation`,
+  `bureau-ordre`, `agent`, `demandeur`, `administrateur` (`src/lib/content.ts`, ancres `#roles-*`).
+- **Tarifs** : sur devis, aucun prix public. Seule DocuPro est chiffrée dans le comparatif.
+- **Slugs** : trois slugs gardent un vocabulaire QR/OCR alors que leur contenu est aligné sur la
+  vérité produit (`numerisation-par-qr-intercalaires`, `ocr-recherche-plein-texte`, guide
+  `numeriser-par-lot-qr-bonnes-pratiques`). À renommer avec redirection 301 si l'on veut.
 
 ## Prochaines étapes
 
-1. Valider le lot 0 : `npm install`, `npm run lint`, `npm test`, `npm run build`.
-   Corriger le `Dockerfile` (voir ci-dessous) avant tout `docker build`.
-2. Lot 1 : fournir les visuels hero et les textes d'accueil DocuPro.
-3. Réécrire les fichiers de contenu, lot par lot, en gardant les règles de
-   `docs/seo/regles-editoriales.md` et le bilingue FR/EN.
+1. **Domaine** : brancher `docupro.cloud` (DNS, certificat, `deploy/nginx-docupro.conf`),
+   vérifier `www`, la redirection et `app.docupro.cloud/login`.
+2. **Mesure d'audience** : renseigner l'identifiant GA4 (`src/lib/ga.ts`) et
+   `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, puis vérifier le bandeau de consentement sur le domaine réel.
+3. **Réservation de démonstration** : brancher l'outil de réservation et tester le parcours.
+4. **E-mails** : configurer les envois (SMTP des événements, réception des formulaires :
+   `docs/FORM-RECEPTION.md`) et la boîte `support@docupro.cloud`.
+5. **`npm audit`** : des vulnérabilités sont signalées (next, nodemailer, etc.) ; à traiter dans
+   un lot dédié de montée de versions.
+6. **Mentions légales** : l'identité de l'éditeur (raison sociale, RCCM, compte contribuable,
+   adresse postale, hébergeur) est reprise de `src/lib/site.ts` ; à confirmer par l'éditeur.
+   Profils sociaux officiels de DocuPro (`docuproProfiles`) : à renseigner s'ils existent.
+7. Valider les points métier listés dans le rapport du lot 6.
 
 ## Points d'attention
 
 - Le chemin du dossier de production (`/var/www/docupro-web`) est celui de
   `docker-compose.yml` ; à confirmer avant mise en production.
-- Le module Événements présente un événement hérité de la vitrine précédente
-  (`docs/workflows/EVENEMENTS.md`) : à remplacer ou à retirer avec le lot 1.
-- `npm audit` signale des vulnérabilités (next, nodemailer, etc.) : à traiter dans un lot
-  dédié ; les versions n'ont pas été modifiées au lot 0.
+- Module Événements : l'événement d'exemple « Démonstration DocuPro en ligne » est en
+  brouillon et `featuredEvent` vaut `null` (aucun bandeau par défaut).
+- `next dev` réécrivait `AGENTS.md` ; `agentRules: false` est posé dans `next.config.ts`.
+  Si le fichier est modifié malgré cela, `git checkout AGENTS.md`.

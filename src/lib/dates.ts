@@ -19,14 +19,12 @@ const pageDates: Record<string, string> = {
   "/faq": "2026-10-13",
   "/mentions-legales": "2026-12-18", // raison sociale et année de création de l'éditeur ajoutées
   "/confidentialite": "2026-11-20",
-  "/outils/quittance-de-loyer": "2026-11-17",
-  "/outils/bail-habitation": "2026-12-12",
-  "/outils/bail-commercial": "2026-11-04",
-  "/outils/etat-des-lieux": "2026-10-13",
-  "/outils/caution-et-avance": "2026-09-24",
-  "/outils/rendement-locatif": "2026-09-24",
-  "/outils/commission-agence": "2026-09-24",
-  "/outils/repartition-charges-copropriete": "2026-09-24",
+  "/outils/intercalaires-qr": "2026-12-18",
+  "/outils/duree-utilite-administrative": "2026-12-18",
+  "/outils/bordereau-versement-elimination": "2026-12-18",
+  "/outils/accuse-reception-courrier": "2026-12-18",
+  "/outils/nomenclature-plan-classement": "2026-12-18",
+  "/outils/volumetrie-numerisation": "2026-12-18",
 };
 
 /** Date de dernière mise à jour réelle d'une page fixe (chemin français sans préfixe de langue), ou `undefined` si inconnue. */

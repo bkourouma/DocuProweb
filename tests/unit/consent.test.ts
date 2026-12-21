@@ -68,12 +68,12 @@ describe("consentement : états et durée de validité", () => {
 });
 
 describe("balise Google Analytics : conditions de chargement", () => {
-  const host = "docupro.example";
+  const host = "docupro.cloud";
   const ok = { nodeEnv: "production", hostname: host, consent: "accepted" };
 
   it("ne charge que si production + bon domaine + accepté", () => {
     assert.equal(consent.shouldLoadAnalytics(ok), true);
-    assert.equal(consent.shouldLoadAnalytics({ ...ok, hostname: "www.docupro.example" }), true);
+    assert.equal(consent.shouldLoadAnalytics({ ...ok, hostname: "www.docupro.cloud" }), true);
   });
   it("ne charge jamais sans accord", () => {
     for (const c of ["unset", "refused", "loading"]) assert.equal(consent.shouldLoadAnalytics({ ...ok, consent: c }), false, c);
@@ -82,7 +82,7 @@ describe("balise Google Analytics : conditions de chargement", () => {
     for (const env of ["development", "test", undefined]) assert.equal(consent.shouldLoadAnalytics({ ...ok, nodeEnv: env }), false);
   });
   it("ne charge pas hors du bon domaine (local, application, aperçu, autre site)", () => {
-    for (const h of ["localhost", "", "app.docupro.example", "docupro.example.evil.example", "staging.docupro.example", "allianceconsultants.net", "evil.example"]) {
+    for (const h of ["localhost", "", "app.docupro.cloud", "docupro.cloud.evil.test", "staging.docupro.cloud", "allianceconsultants.net", "evil.test"]) {
       assert.equal(consent.shouldLoadAnalytics({ ...ok, hostname: h }), false, h);
     }
   });
@@ -121,7 +121,7 @@ describe("retrait du consentement", () => {
   });
 
   it("liste l'hôte et ses domaines parents", () => {
-    assert.deepEqual(consent.cookieDomains("www.docupro.example"), ["www.docupro.example", "docupro.example"]);
+    assert.deepEqual(consent.cookieDomains("www.docupro.cloud"), ["www.docupro.cloud", "docupro.cloud"]);
   });
 
   it("refus : drapeau ga-disable à vrai et cookies _ga*, _gid, _gat* expirés", () => {
@@ -135,12 +135,12 @@ describe("retrait du consentement", () => {
       },
     };
     const win: Record<string, unknown> = {};
-    consent.applyConsentEffects(win, doc, "www.docupro.example", ga.GA_MEASUREMENT_ID, "refused");
+    consent.applyConsentEffects(win, doc, "www.docupro.cloud", ga.GA_MEASUREMENT_ID, "refused");
     assert.equal(win["ga-disable-G-0000000000"], true);
     for (const n of ["_ga", "_ga_0000000000", "_gid", "_gat_gtag"]) {
       assert.ok(writes.some((w) => w.startsWith(`${n}=;`) && w.includes("max-age=0")), n);
     }
-    assert.ok(writes.some((w) => w.includes("domain=.docupro.example")));
+    assert.ok(writes.some((w) => w.includes("domain=.docupro.cloud")));
     assert.ok(!writes.some((w) => w.startsWith("autre=")));
   });
 
@@ -155,7 +155,7 @@ describe("retrait du consentement", () => {
       },
     };
     const win: Record<string, unknown> = {};
-    consent.applyConsentEffects(win, doc, "docupro.example", ga.GA_MEASUREMENT_ID, "accepted");
+    consent.applyConsentEffects(win, doc, "docupro.cloud", ga.GA_MEASUREMENT_ID, "accepted");
     assert.equal(win["ga-disable-G-0000000000"], false);
     assert.deepEqual(writes, []);
   });

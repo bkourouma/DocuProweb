@@ -94,7 +94,7 @@ export function applyConsentEffects(
 
 /** Domaines où la balise est autorisée (comme Umami) : le vrai site, ni le développement ni un aperçu. */
 // Doit rester aligné sur SITE_DOMAIN (src/lib/site.ts) : ce module est importé tel quel par les tests node, sans alias « @/ ».
-export const ANALYTICS_HOSTS = ["docupro.example", "www.docupro.example"];
+export const ANALYTICS_HOSTS = ["docupro.cloud", "www.docupro.cloud"];
 
 export function shouldLoadAnalytics(opts: {
   nodeEnv: string | undefined;

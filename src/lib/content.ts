@@ -55,7 +55,7 @@ const heroCardsSource: HeroCardSource[] = [
       en: "Generate A4 QR code sheets in one click for each document type, classification plan or folder, plus a blank separator. They serve as separators and markers for your paper files.",
     },
     cta: { fr: "Voir le poste de numérisation", en: "See the scanning role" },
-    href: "#roles-comptable",
+    href: "#roles-numerisation",
     image: "/images/hero/intercalaires.jpg",
     imageAlt: {
       fr: "Illustration : pile de feuilles A4 avec un grand QR code sur la feuille du dessus",
@@ -72,11 +72,11 @@ const heroCardsSource: HeroCardSource[] = [
       en: "Scan in batches, index in a single pass.",
     },
     description: {
-      fr: "Téléversez vos PDF scannés, y compris les gros lots, envoyés par tronçons. Le lot est traité, puis indexé : destination pré-remplie selon le type de document, champs de métadonnées adaptés, champs communs appliqués d'un coup, validation du document ou du lot.",
-      en: "Upload your scanned PDFs, including large batches, sent in chunks. The batch is processed, then indexed: destination pre-filled from the document type, metadata fields adapted to it, shared fields applied in one go, and validation of the document or the whole batch.",
+      fr: "Téléversez vos PDF scannés, y compris les gros lots, envoyés par tronçons. Les PDF du lot sont fusionnés en un seul document, sans OCR ni découpage, puis indexés manuellement : destination pré-remplie selon le type de document, champs de métadonnées adaptés, champs communs appliqués d'un coup, validation du document ou du lot.",
+      en: "Upload your scanned PDFs, including large batches, sent in chunks. The PDFs of a batch are merged into a single document, with no OCR or splitting, then indexed manually: destination pre-filled from the document type, metadata fields adapted to it, shared fields applied in one go, and validation of the document or the whole batch.",
     },
     cta: { fr: "Voir l'acquisition par lot", en: "See batch acquisition" },
-    href: "#roles-comptable",
+    href: "#roles-numerisation",
     image: "/images/hero/acquisition.jpg",
     imageAlt: {
       fr: "Illustration : plusieurs fichiers PDF réunis en un document à indexer",
@@ -96,7 +96,7 @@ const heroCardsSource: HeroCardSource[] = [
       en: "Full-text search across title, reference and OCR text, filters by type, folder, classification plan and dates, then export results to Excel, CSV, PDF or Word. Everyone sees only what their rights allow.",
     },
     cta: { fr: "Voir la recherche", en: "See search" },
-    href: "#roles-locataire",
+    href: "#roles-demandeur",
     image: "/images/hero/recherche.jpg",
     imageAlt: {
       fr: "Illustration : loupe sur une pile de documents avec un mot surligné",
@@ -116,7 +116,7 @@ const heroCardsSource: HeroCardSource[] = [
       en: "Administrative retention period (DUA), final fate and destruction mode are set per document type. Expired retention periods are flagged, purging is tracked and document lending is followed until return.",
     },
     cta: { fr: "Voir le poste d'archiviste", en: "See the archivist role" },
-    href: "#roles-gestionnaire",
+    href: "#roles-archiviste",
     image: "/images/hero/cycle-vie.jpg",
     imageAlt: {
       fr: "Illustration : frise du cycle de vie d'un document, de la conservation au sort final",
@@ -136,7 +136,7 @@ const heroCardsSource: HeroCardSource[] = [
       en: "A digital mail registry: automatic registration numbers, incoming and outgoing mail, correspondents, scans attached to each letter and assignment to departments (validation, follow-up, copy). AI extraction from the scan is optional.",
     },
     cta: { fr: "Voir le bureau d'ordre", en: "See the mail registry" },
-    href: "#roles-agent",
+    href: "#roles-bureau-ordre",
     image: "/images/hero/courrier.jpg",
     imageAlt: {
       fr: "Illustration : enveloppe avec tampon d'enregistrement et chemins vers trois services",
@@ -158,7 +158,7 @@ const heroCardsSource: HeroCardSource[] = [
       en: "Each officer finds the mail to handle, answer or approve in their signing tray. Reminders follow the D-7, D-3, D-1 and D0 stages, then overdue, through in-app notifications and email. The signed receipt is attached to the outgoing letter.",
     },
     cta: { fr: "Voir le parapheur", en: "See the signing tray" },
-    href: "#roles-proprietaire",
+    href: "#roles-agent",
     image: "/images/hero/parapheur.jpg",
     imageAlt: {
       fr: "Illustration : chemise de parapheur ouverte avec zone de signature et sablier",
@@ -227,16 +227,16 @@ export const partners: Record<Locale, Partner[]> = {
 };
 
 // Les identifiants de rôle sont figés (ils servent d'ancres : #roles-<id>, voir nav.ts) ; leur sens est celui de DocuPro :
-// directeur = direction, gestionnaire = archiviste, comptable = agent de numérisation, agent = bureau d'ordre,
-// proprietaire = agent traitant, locataire = demandeur de documents, coproprietaire = administrateur.
+// directeur = direction, archiviste, numerisation = agent de numérisation, bureau-ordre = bureau d'ordre,
+// agent = agent traitant, demandeur = demandeur de documents, administrateur = administrateur.
 export type RoleId =
   | "directeur"
-  | "gestionnaire"
-  | "comptable"
+  | "archiviste"
+  | "numerisation"
+  | "bureau-ordre"
   | "agent"
-  | "proprietaire"
-  | "locataire"
-  | "coproprietaire";
+  | "demandeur"
+  | "administrateur";
 
 export type Role = {
   id: RoleId;
@@ -261,7 +261,7 @@ export const roles: Record<Locale, Role[]> = {
       ],
     },
     {
-      id: "gestionnaire",
+      id: "archiviste",
       label: "Archiviste",
       headline: "Le cycle de vie des documents sous contrôle.",
       pitch:
@@ -273,19 +273,19 @@ export const roles: Record<Locale, Role[]> = {
       ],
     },
     {
-      id: "comptable",
+      id: "numerisation",
       label: "Agent de numérisation",
       headline: "De la liasse papier au document indexé.",
       pitch:
-        "L'agent imprime les intercalaires à QR, numérise, téléverse le lot, puis indexe : champs de métadonnées adaptés au type, champs communs appliqués d'un coup, validation du document ou du lot entier.",
+        "L'agent numérise, téléverse le lot (fusionné en un seul document, sans OCR ni découpage), puis indexe manuellement : champs de métadonnées adaptés au type, champs communs appliqués d'un coup, validation du document ou du lot entier.",
       features: [
-        { title: "Intercalaires A4 à QR", text: "Par type, plan de classement ou dossier, plus un séparateur vierge." },
+        { title: "Intercalaires A4 à QR", text: "Repères papier par type, plan de classement ou dossier, plus un séparateur vierge." },
         { title: "Acquisition par lot", text: "Gros lots envoyés par tronçons, suivi du traitement et relance en cas d'échec." },
         { title: "Indexation guidée", text: "Visionneuse PDF, champs dynamiques et garde « modifications non enregistrées »." },
       ],
     },
     {
-      id: "agent",
+      id: "bureau-ordre",
       label: "Bureau d'ordre",
       headline: "Chaque courrier reçu, enregistré et imputé.",
       pitch:
@@ -297,7 +297,7 @@ export const roles: Record<Locale, Role[]> = {
       ],
     },
     {
-      id: "proprietaire",
+      id: "agent",
       label: "Agent traitant",
       headline: "Votre parapheur, vos échéances.",
       pitch:
@@ -309,7 +309,7 @@ export const roles: Record<Locale, Role[]> = {
       ],
     },
     {
-      id: "locataire",
+      id: "demandeur",
       label: "Demandeur",
       headline: "Les documents dont il a besoin, quand il y a droit.",
       pitch:
@@ -321,7 +321,7 @@ export const roles: Record<Locale, Role[]> = {
       ],
     },
     {
-      id: "coproprietaire",
+      id: "administrateur",
       label: "Administrateur",
       headline: "Les droits et les référentiels, maîtrisés.",
       pitch:
@@ -347,7 +347,7 @@ export const roles: Record<Locale, Role[]> = {
       ],
     },
     {
-      id: "gestionnaire",
+      id: "archiviste",
       label: "Archivist",
       headline: "Document lifecycles under control.",
       pitch:
@@ -359,19 +359,19 @@ export const roles: Record<Locale, Role[]> = {
       ],
     },
     {
-      id: "comptable",
+      id: "numerisation",
       label: "Scanning clerk",
       headline: "From paper batch to indexed document.",
       pitch:
-        "The clerk prints the QR slip sheets, scans, uploads the batch, then indexes: metadata fields adapted to the type, shared fields applied in one go, validation of one document or the entire batch.",
+        "The clerk scans, uploads the batch (merged into a single document, with no OCR or splitting), then indexes manually: metadata fields adapted to the type, shared fields applied in one go, validation of one document or the entire batch.",
       features: [
-        { title: "A4 QR slip sheets", text: "By type, classification plan or folder, plus a blank separator." },
+        { title: "A4 QR slip sheets", text: "Paper markers by type, classification plan or folder, plus a blank separator." },
         { title: "Batch acquisition", text: "Large batches sent in chunks, processing follow-up and retry on failure." },
         { title: "Guided indexing", text: "PDF viewer, dynamic fields and an “unsaved changes” guard." },
       ],
     },
     {
-      id: "agent",
+      id: "bureau-ordre",
       label: "Mail registry",
       headline: "Every letter received, registered and assigned.",
       pitch:
@@ -383,7 +383,7 @@ export const roles: Record<Locale, Role[]> = {
       ],
     },
     {
-      id: "proprietaire",
+      id: "agent",
       label: "Case handler",
       headline: "Your signing tray, your deadlines.",
       pitch:
@@ -395,7 +395,7 @@ export const roles: Record<Locale, Role[]> = {
       ],
     },
     {
-      id: "locataire",
+      id: "demandeur",
       label: "Requester",
       headline: "The documents they need, when they are entitled to them.",
       pitch:
@@ -407,7 +407,7 @@ export const roles: Record<Locale, Role[]> = {
       ],
     },
     {
-      id: "coproprietaire",
+      id: "administrateur",
       label: "Administrator",
       headline: "Rights and reference data, under control.",
       pitch:
@@ -441,7 +441,7 @@ export type NavLink = {
 };
 
 // Adresses sans préfixe de langue : SmartLink les localise.
-// Le wiki et la FAQ n'existent qu'en français : absents du menu anglais.
+// La FAQ n'existe qu'en français : absente du menu anglais (le wiki est bilingue).
 export const navLinks: Record<Locale, NavLink[]> = {
   fr: [
     {
@@ -487,6 +487,7 @@ export const navLinks: Record<Locale, NavLink[]> = {
         { label: "Features", href: "#top", text: "Docu-Archives and Docu-Courriers at a glance" },
         { label: "Roles", href: "#roles", text: "An interface for every job in the organization" },
         { label: "Ecosystem", href: "#ecosysteme", text: "Scanning, archives and mail, connected" },
+        { label: "Feature wiki", href: "/wiki", text: "Everything DocuPro does, feature by feature" },
       ],
     },
     {
@@ -501,6 +502,7 @@ export const navLinks: Record<Locale, NavLink[]> = {
       href: "/outils",
       footerColumn: "resources",
       children: [
+        { label: "Feature wiki", href: "/wiki", text: "Everything DocuPro does, feature by feature" },
         { label: "Free tools", href: "/outils", text: "Practical tools for your archives and mail" },
         { label: "Blog", href: "/blog", text: "Tips and methods for archiving and mail management" },
         { label: "Version history", href: "/versions", text: "What's new in DocuPro, release by release" },

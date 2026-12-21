@@ -84,7 +84,7 @@ describe("accès et validation de la requête", () => {
   });
 
   it("refuse une mauvaise origine (403) et un corps invalide (400)", async () => {
-    assert.equal((await call(ok({ action: "list" }), { origin: "http://evil.example" })).status, 403);
+    assert.equal((await call(ok({ action: "list" }), { origin: "http://evil.test" })).status, 403);
     assert.equal((await call(null, { raw: "pas du json" })).status, 400);
     assert.equal((await call([1, 2])).status, 400);
     assert.equal((await call({ key, action: "list" })).status, 400);
@@ -156,7 +156,7 @@ describe("search", () => {
   });
 
   it("refuse une mauvaise origine", async () => {
-    assert.equal((await call(ok({ action: "search", query: "invite" }), { origin: "http://evil.example" })).status, 403);
+    assert.equal((await call(ok({ action: "search", query: "invite" }), { origin: "http://evil.test" })).status, 403);
   });
 
   it("limite dédiée : 600 recherches puis 429, sans bloquer les autres actions ni les autres IP", async () => {
@@ -244,7 +244,7 @@ describe("walkin", () => {
 
   it("champ piège : réponse factice, rien d'enregistré", async () => {
     const before = count();
-    const r = await call(ok(walk({ website: "http://spam.example", fullName: "  Robot   Spam " })));
+    const r = await call(ok(walk({ website: "http://spam.test", fullName: "  Robot   Spam " })));
     assert.equal(r.status, 200);
     assert.deepEqual(r.json, { ok: true, matched: false, guest: { id: "", fullName: "Robot Spam", company: "Société Cocody", checkedIn: true } });
     assert.equal(count(), before);

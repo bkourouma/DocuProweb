@@ -85,11 +85,11 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
     items: [
       {
         q: "Comment fonctionne la numérisation par lot avec intercalaires QR ?",
-        a: "DocuPro génère des feuilles A4 à QR code que l'on glisse entre les documents papier. Après le scan, le lot de PDF est téléversé : les QR sont lus, le lot est découpé, le texte est reconnu par OCR, puis chaque document est indexé et validé. Voir la [numérisation par QR](/numerisation-par-qr-intercalaires).",
+        a: "DocuPro génère des feuilles A4 à QR code que l'on glisse entre les documents papier comme repères. Après le scan, le lot de PDF est téléversé : l'écran d'acquisition travaille sans intercalaire, fusionne tous les PDF en un seul document, sans OCR ni découpage, puis le document est indexé manuellement et validé. Voir la [numérisation par lot et intercalaires QR](/numerisation-par-qr-intercalaires).",
       },
       {
         q: "Peut-on retrouver un document par son contenu ?",
-        a: "Oui : la recherche porte sur le libellé, la référence et le texte reconnu par OCR, avec des filtres (type de document, dossier, plan de classement, type de fichier, dates). Les résultats s'exportent en Excel, CSV, PDF ou Word. Voir [OCR et recherche plein texte](/ocr-recherche-plein-texte).",
+        a: "Oui : la recherche porte sur le libellé, la référence et le texte OCR lorsqu'il existe, avec des filtres (type de document, dossier, plan de classement, type de fichier, dates). Les résultats s'exportent en Excel, CSV, PDF ou Word. Voir [OCR et recherche plein texte](/ocr-recherche-plein-texte).",
       },
       {
         q: "DocuPro gère-t-il la durée d'utilité administrative ?",

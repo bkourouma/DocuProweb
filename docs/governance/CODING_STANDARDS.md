@@ -32,7 +32,7 @@ les modèles connaissent (voir le bloc en tête d'AGENTS.md).
 - Composants en PascalCase, exportés nommément (`export function DemoModal`),
   pas d'export par défaut hors fichiers de convention Next (`page.tsx`,
   `layout.tsx`, `robots.ts`, `sitemap.ts`).
-- Segments d'URL en français dans les deux langues (`/outils/quittance-de-loyer`,
+- Segments d'URL en français dans les deux langues (`/outils/intercalaires-qr`,
   `/en/tarifs`) : ils portent le référencement acquis.
 - Commentaires en français, qui expliquent le pourquoi
   (`src/app/api/chat/route.ts`).
@@ -88,14 +88,15 @@ les modèles connaissent (voir le bloc en tête d'AGENTS.md).
   Routage : `src/proxy.ts` ; utilitaires : `src/lib/i18n.ts`.
 - Tout texte visible s'écrit `t("Français", "English")` — `getI18n()` côté
   serveur (`src/lib/i18n-server.ts`), `useI18n()` côté client
-  (`src/components/locale-provider.tsx`). `t` accepte aussi du JSX
-  (`src/app/[lang]/outils/quittance-de-loyer/page.tsx`).
+  (`src/components/locale-provider.tsx`). `t` est générique et accepte aussi
+  du JSX (`src/lib/i18n.ts`).
 - Données bilingues structurées : `{ fr, en }` résolues par une fonction de
   langue (`src/lib/tools.ts`, `getTool(slug, locale)`).
 - Liens internes : `SmartLink` ou `href()` de `useI18n()` pour conserver
   `/en`. Pages françaises seulement : `src/lib/french-only.ts`.
-- Documents générés (quittance, bail) : en français, langue juridique en Côte
-  d'Ivoire, même depuis la version anglaise.
+- Documents générés par les outils (bordereaux, accusés de réception,
+  intercalaires) : le texte est fourni par l'utilisateur, dans la langue de son
+  choix. Aucune règle juridique n'est codée en dur dans le document produit.
 - Pas d'arabe ni de sens de lecture droite-gauche : les marges physiques
   (`ml-`, `pl-`) sont acceptées.
 

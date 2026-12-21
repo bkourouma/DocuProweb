@@ -239,20 +239,20 @@ const intercalaireQr: BlogPost = {
   updated: "2026-12-21",
   related: ["numeriser-nest-pas-archiver", "retrouver-un-document-recherche-plein-texte-ocr"],
   fr: {
-    metaTitle: "Intercalaires QR : comment un lot se découpe et s'indexe",
+    metaTitle: "Intercalaires QR : des repères papier pour préparer un lot",
     metaDescription:
-      "Comment un lot de papier se découpe et s'indexe avec des intercalaires QR : génération des feuilles, lecture, découpage, OCR et indexation, étape par étape.",
-    h1: "Intercalaires QR : comment un lot de papier se découpe et s'indexe",
+      "À quoi servent les intercalaires QR : génération des feuilles à imprimer, repères papier dans la pile, numérisation du lot et indexation, étape par étape.",
+    h1: "Intercalaires QR : des repères papier pour préparer un lot",
     category: "Numérisation",
-    summary: "Génération des feuilles, lecture des QR, découpage du lot, OCR et indexation : le fonctionnement des intercalaires QR.",
+    summary: "Génération des feuilles, repères papier, numérisation du lot et indexation : à quoi servent les intercalaires QR.",
     intro:
-      "Numériser une pile de documents d'un seul geste, puis retrouver chacun dans le bon dossier, c'est ce que permettent les intercalaires QR. Le principe est simple : une feuille à QR code, glissée entre deux documents, indique au logiciel où un document commence et à quoi il correspond. Voici, étape par étape, ce qui se passe dans DocuPro.",
+      "Numériser une pile de documents, puis retrouver chacun dans le bon dossier : les intercalaires QR sont des repères papier qui aident à préparer cette pile. Une feuille à QR code, glissée entre deux documents, marque où un document commence et à quoi il correspond. Voici, étape par étape, ce qui se passe dans DocuPro.",
     sections: [
       {
         id: "principe",
         title: "Le principe : une feuille qui parle au logiciel",
         blocks: [
-          { type: "p", text: "Un intercalaire est une feuille A4 portant un QR code. Placée devant un document, elle porte l'information de ce qu'il faut en faire : de quel type de document il s'agit, dans quel dossier ou quel plan de classement il va. Le lot est numérisé en un seul fichier, puis le logiciel lit les feuilles et découpe." },
+          { type: "p", text: "Un intercalaire est une feuille A4 portant un QR code. Placée devant un document, elle indique de quel type de document il s'agit et dans quel dossier ou quel plan de classement il va. C'est un repère papier. Aujourd'hui, l'écran d'acquisition travaille toujours sans intercalaire : les PDF d'un lot sont fusionnés en un seul document, sans OCR ni découpage, puis indexés manuellement." },
         ],
       },
       {
@@ -274,17 +274,17 @@ const intercalaireQr: BlogPost = {
       },
       {
         id: "lecture-decoupage",
-        title: "Étape 2 : lire les QR et découper le lot",
+        title: "Étape 2 : numériser et téléverser le lot",
         blocks: [
-          { type: "p", text: "Vous préparez la pile : un intercalaire, puis le document, puis l'intercalaire suivant, et ainsi de suite. Après numérisation, le lot est téléversé dans l'application (les gros fichiers sont envoyés par tronçons). En mode avec intercalaires, DocuPro lit les QR codes, découpe le lot en documents distincts et applique à chacun les informations portées par sa feuille." },
-          { type: "note", text: "Un lot peut aussi être traité sans intercalaire. Dans ce cas, vous indiquez vous-même la destination et le traitement : les intercalaires sont une option, pas une obligation." },
+          { type: "p", text: "Vous préparez la pile : un intercalaire, puis le document, puis l'intercalaire suivant, et ainsi de suite. Après numérisation, le lot est téléversé dans l'application (les gros fichiers sont envoyés par tronçons). L'écran d'acquisition ne lit pas les QR codes et ne propose plus de mode avec intercalaires : tous les PDF du lot sont fusionnés en un seul document, sans OCR ni découpage." },
+          { type: "note", text: "Les intercalaires sont une aide à la préparation du papier, pas une obligation : vous indiquez vous-même la destination du lot et vous l'indexez manuellement." },
         ],
       },
       {
         id: "ocr-indexation",
-        title: "Étape 3 : OCR et indexation",
+        title: "Étape 3 : indexation",
         blocks: [
-          { type: "p", text: "Une fois le lot découpé, l'OCR extrait le texte des pages, ce qui permet ensuite la recherche plein texte. L'assistant d'acquisition vous conduit alors à l'indexation : une visionneuse PDF affiche le document, et les champs de métadonnées sont générés selon son type de document." },
+          { type: "p", text: "Une fois le lot déposé, l'assistant d'acquisition vous conduit à l'indexation : une visionneuse PDF affiche le document, et les champs de métadonnées sont générés selon son type de document." },
           {
             type: "ul",
             items: [
@@ -293,21 +293,21 @@ const intercalaireQr: BlogPost = {
               { title: "Validation", text: "vous validez un document, ou tout le lot d'un coup." },
             ],
           },
-          { type: "p", text: "Si un traitement doit être refait, il est possible de relancer le traitement d'un lot. Pour comprendre comment ce texte devient cherchable, lisez l'article sur la [recherche plein texte et l'OCR](/blog/retrouver-un-document-recherche-plein-texte-ocr)." },
+          { type: "p", text: "Quand un texte OCR existe, la recherche l'exploite : pour comprendre comment il devient cherchable, lisez l'article sur la [recherche plein texte et l'OCR](/blog/retrouver-un-document-recherche-plein-texte-ocr)." },
         ],
       },
       {
         id: "preparer",
         title: "Préparer son lot avec soin",
         blocks: [
-          { type: "p", text: "La qualité du découpage dépend en partie de la préparation du papier. Quelques réflexes simples aident le traitement :" },
+          { type: "p", text: "La qualité du lot dépend en partie de la préparation du papier. Quelques réflexes simples aident :" },
           {
             type: "ul",
             items: [
-              { title: "Des feuilles bien imprimées", text: "un QR code pâle, froissé ou taché se lit moins bien." },
+              { title: "Des feuilles bien imprimées", text: "un QR code pâle, froissé ou taché est plus difficile à lire." },
               { title: "Un lot cohérent", text: "un lot par service ou par type de document facilite la vérification à l'indexation." },
               { title: "Un contrôle avant téléversement", text: "assurez-vous que les pages sont complètes et dans l'ordre." },
-              { title: "Un contrôle après traitement", text: "l'étape d'indexation sert à vérifier chaque document avant de le valider." },
+              { title: "Un contrôle à l'indexation", text: "l'étape d'indexation sert à vérifier chaque document avant de le valider." },
             ],
           },
         ],
@@ -321,32 +321,33 @@ const intercalaireQr: BlogPost = {
       },
     ],
     faq: [
-      { q: "Faut-il obligatoirement des intercalaires ?", a: "Non. L'acquisition par lot propose deux modes : sans intercalaire, ou avec intercalaires. Les intercalaires servent à découper le lot et à préremplir les informations." },
+      { q: "Faut-il obligatoirement des intercalaires ?", a: "Non. L'écran d'acquisition travaille toujours sans intercalaire : les PDF d'un lot sont fusionnés en un seul document, puis indexés manuellement. Les intercalaires restent des repères papier que vous pouvez générer avec l'outil gratuit." },
       { q: "Que contiennent les QR codes ?", a: "Chaque feuille est liée à un élément : un type de document, un élément du plan de classement, un dossier ou une géolocalisation. Un séparateur vierge est aussi disponible." },
-      { q: "La lecture des QR et l'OCR sont-elles parfaites ?", a: "Aucun traitement automatique n'est infaillible, et la qualité du scan compte. C'est pourquoi l'étape d'indexation permet de contrôler et de corriger chaque document avant validation." },
+      { q: "La qualité du scan compte-t-elle ?", a: "Oui. Aucun traitement automatique n'est infaillible, et un scan net se lit et se retrouve mieux. C'est pourquoi l'étape d'indexation permet de contrôler et de corriger chaque document avant validation." },
       { q: "Comment envoyer de gros fichiers numérisés ?", a: "Les PDF volumineux sont téléversés par tronçons, ce qui évite d'envoyer un fichier massif d'un seul bloc." },
     ],
     productLinks: [
       { label: "Numérisation par QR et intercalaires", href: "/numerisation-par-qr-intercalaires", text: "La démarche complète, de la feuille à l'indexation." },
+      { label: "Générer des intercalaires QR", href: "/outils/intercalaires-qr", text: "L'outil gratuit pour imprimer vos feuilles." },
       { label: "Tarifs", href: "/tarifs", text: "Consulter les offres DocuPro." },
     ],
-    cta: { title: "Essayez la numérisation par lot sur vos propres documents", text: "Contactez-nous : nous vous montrons la génération des feuilles, le découpage et l'indexation sur un cas qui ressemble au vôtre." },
+    cta: { title: "Essayez la numérisation par lot sur vos propres documents", text: "Contactez-nous : nous vous montrons la génération des feuilles et l'indexation sur un cas qui ressemble au vôtre." },
   },
   en: {
-    metaTitle: "QR separator sheets: how a batch splits and indexes",
+    metaTitle: "QR separator sheets: paper markers to prepare a batch",
     metaDescription:
-      "How a batch of paper splits and indexes itself with QR separator sheets: sheet generation, QR reading, splitting, OCR and indexing, step by step.",
-    h1: "QR separator sheets: how a batch of paper splits and indexes itself",
+      "What QR separator sheets are for: generating the sheets to print, paper markers in the pile, scanning the batch and indexing, step by step.",
+    h1: "QR separator sheets: paper markers to prepare a batch",
     category: "Scanning",
-    summary: "Sheet generation, QR reading, batch splitting, OCR and indexing: how QR separator sheets work.",
+    summary: "Sheet generation, paper markers, batch scanning and indexing: what QR separator sheets are for.",
     intro:
-      "Scanning a pile of documents in one go, then finding each one in the right folder: that is what QR separator sheets make possible. The principle is simple. A sheet carrying a QR code, slipped between two documents, tells the software where a document starts and what it corresponds to. Here is, step by step, what happens in DocuPro.",
+      "Scanning a pile of documents, then finding each one in the right folder: QR separator sheets are paper markers that help you prepare that pile. A sheet carrying a QR code, slipped between two documents, marks where a document starts and what it corresponds to. Here is, step by step, what happens in DocuPro.",
     sections: [
       {
         id: "principle",
         title: "The principle: a sheet that talks to the software",
         blocks: [
-          { type: "p", text: "A separator sheet is an A4 page carrying a QR code. Placed in front of a document, it says what to do with it: which document type it is, which folder or classification plan it goes to. The batch is scanned as a single file, then the software reads the sheets and splits it." },
+          { type: "p", text: "A separator sheet is an A4 page carrying a QR code. Placed in front of a document, it says which document type it is and which folder or classification plan it goes to. It is a paper marker. Today, the acquisition screen always works without separator sheets: the PDFs of a batch are merged into a single document, with no OCR or splitting, then indexed manually." },
         ],
       },
       {
@@ -368,17 +369,17 @@ const intercalaireQr: BlogPost = {
       },
       {
         id: "reading-splitting",
-        title: "Step 2: read the QR codes and split the batch",
+        title: "Step 2: scan and upload the batch",
         blocks: [
-          { type: "p", text: "You prepare the pile: a separator sheet, then the document, then the next separator sheet, and so on. After scanning, the batch is uploaded to the application (large files are sent in chunks). In the mode with separator sheets, DocuPro reads the QR codes, splits the batch into distinct documents and applies to each one the information carried by its sheet." },
-          { type: "note", text: "A batch can also be processed without separator sheets. In that case you specify the destination and the processing yourself: separator sheets are an option, not a requirement." },
+          { type: "p", text: "You prepare the pile: a separator sheet, then the document, then the next separator sheet, and so on. After scanning, the batch is uploaded to the application (large files are sent in chunks). The acquisition screen does not read the QR codes and no longer offers a mode with separator sheets: all the PDFs of the batch are merged into a single document, with no OCR or splitting." },
+          { type: "note", text: "Separator sheets help you prepare the paper but are not required: you specify the batch destination yourself and index it manually." },
         ],
       },
       {
         id: "ocr-indexing",
-        title: "Step 3: OCR and indexing",
+        title: "Step 3: indexing",
         blocks: [
-          { type: "p", text: "Once the batch is split, OCR extracts the text from the pages, which later makes full-text search possible. The acquisition wizard then takes you to indexing: a PDF viewer shows the document, and the metadata fields are generated according to its document type." },
+          { type: "p", text: "Once the batch is uploaded, the acquisition wizard takes you to indexing: a PDF viewer shows the document, and the metadata fields are generated according to its document type." },
           {
             type: "ul",
             items: [
@@ -387,21 +388,21 @@ const intercalaireQr: BlogPost = {
               { title: "Validation", text: "you validate one document, or the whole batch at once." },
             ],
           },
-          { type: "p", text: "If processing needs to be redone, a batch can be reprocessed. To see how this text becomes searchable, read our article on [OCR and full-text search](/blog/retrouver-un-document-recherche-plein-texte-ocr)." },
+          { type: "p", text: "When OCR text exists, search uses it: to see how it becomes searchable, read our article on [OCR and full-text search](/blog/retrouver-un-document-recherche-plein-texte-ocr)." },
         ],
       },
       {
         id: "preparing",
         title: "Preparing your batch with care",
         blocks: [
-          { type: "p", text: "The quality of the splitting depends partly on how the paper is prepared. A few simple habits help the processing:" },
+          { type: "p", text: "The quality of the batch depends partly on how the paper is prepared. A few simple habits help:" },
           {
             type: "ul",
             items: [
               { title: "Well-printed sheets", text: "a pale, creased or stained QR code is harder to read." },
               { title: "A consistent batch", text: "one batch per department or per document type makes checking easier at the indexing step." },
               { title: "A check before upload", text: "make sure the pages are complete and in order." },
-              { title: "A check after processing", text: "the indexing step is there to verify each document before you validate it." },
+              { title: "A check at indexing", text: "the indexing step is there to verify each document before you validate it." },
             ],
           },
         ],
@@ -415,16 +416,17 @@ const intercalaireQr: BlogPost = {
       },
     ],
     faq: [
-      { q: "Are separator sheets mandatory?", a: "No. Batch acquisition offers two modes: without separator sheets, or with them. The sheets are used to split the batch and prefill information." },
+      { q: "Are separator sheets mandatory?", a: "No. The acquisition screen always works without separator sheets: the PDFs of a batch are merged into a single document, then indexed manually. Separator sheets remain paper markers that you can generate with the free tool." },
       { q: "What do the QR codes contain?", a: "Each sheet is linked to an item: a document type, an element of the classification plan, a folder or a geolocation. A blank separator is also available." },
-      { q: "Are QR reading and OCR perfect?", a: "No automatic processing is infallible, and scan quality matters. That is why the indexing step lets you check and correct each document before validation." },
+      { q: "Does scan quality matter?", a: "Yes. No automatic processing is infallible, and a sharp scan reads and is found better. That is why the indexing step lets you check and correct each document before validation." },
       { q: "How are large scanned files sent?", a: "Large PDFs are uploaded in chunks, which avoids sending one massive file in a single block." },
     ],
     productLinks: [
+      { label: "QR separator sheet generator", href: "/outils/intercalaires-qr", text: "The free tool to print your sheets." },
       { label: "Contact", href: "/contact", text: "See batch acquisition on a case like yours." },
       { label: "Pricing", href: "/tarifs", text: "See the DocuPro plans." },
     ],
-    cta: { title: "Try batch scanning on your own documents", text: "Contact us: we will show you sheet generation, splitting and indexing on a case close to yours." },
+    cta: { title: "Try batch scanning on your own documents", text: "Contact us: we will show you sheet generation and indexing on a case close to yours." },
   },
 };
 
@@ -814,20 +816,20 @@ const retrouverDocument: BlogPost = {
   updated: "2026-12-21",
   related: ["intercalaire-qr-code-comment-ca-marche", "numeriser-nest-pas-archiver"],
   fr: {
-    metaTitle: "Retrouver un document en quelques secondes : OCR et filtres",
+    metaTitle: "Retrouver un document rapidement : recherche et filtres",
     metaDescription:
-      "OCR, recherche plein texte et filtres : comment retrouver rapidement un document numérisé, et pourquoi la qualité du scan et l'indexation comptent.",
-    h1: "Retrouver un document en quelques secondes : OCR, plein texte et filtres",
+      "Recherche plein texte et filtres : comment retrouver rapidement un document numérisé, et pourquoi la qualité du scan et l'indexation comptent.",
+    h1: "Retrouver un document rapidement : recherche plein texte et filtres",
     category: "Recherche",
-    summary: "Qualité du scan, OCR, indexation et filtres avancés : ce qui rend un document numérisé vraiment retrouvable.",
+    summary: "Qualité du scan, indexation, texte OCR quand il existe et filtres avancés : ce qui rend un document numérisé vraiment retrouvable.",
     intro:
-      "Un document qu'on ne retrouve pas ne sert à rien. Numériser est une première étape, mais c'est la recherche qui fait gagner du temps au quotidien. Cet article explique les trois éléments qui rendent un document retrouvable : un scan lisible, un texte extrait par OCR, et une indexation soignée, puis comment les filtres affinent la recherche dans DocuPro.",
+      "Un document qu'on ne retrouve pas ne sert à rien. Numériser est une première étape, mais c'est la recherche qui fait gagner du temps au quotidien. Cet article explique les éléments qui rendent un document retrouvable : un scan lisible, une indexation soignée et, quand il existe, un texte OCR que la recherche exploite, puis comment les filtres affinent la recherche dans DocuPro. L'acquisition par lot ne lance pas d'OCR à l'écran.",
     sections: [
       {
         id: "qualite-scan",
         title: "Un bon scan, point de départ de tout",
         blocks: [
-          { type: "p", text: "L'OCR lit l'image d'une page pour en extraire le texte. Plus la page est nette, mieux il lit. Quelques gestes simples font la différence :" },
+          { type: "p", text: "Quand un texte OCR existe, il est extrait de l'image de la page : plus la page est nette, mieux il est lu. Quelques gestes simples font la différence :" },
           {
             type: "ul",
             items: [
@@ -842,17 +844,17 @@ const retrouverDocument: BlogPost = {
       },
       {
         id: "ocr-indexation",
-        title: "L'OCR et l'indexation : deux sources de recherche",
+        title: "L'indexation et le texte OCR : deux sources de recherche",
         blocks: [
-          { type: "p", text: "Dans DocuPro, deux informations alimentent la recherche. L'OCR fournit le texte contenu dans les pages. L'indexation fournit la description : libellé, référence et métadonnées propres au type de document, que l'assistant d'acquisition vous aide à renseigner." },
-          { type: "p", text: "Les deux se complètent. Le texte OCR retrouve un mot précis perdu au milieu d'un contrat. Les métadonnées retrouvent un document par sa nature, indépendamment de ce qu'il contient. Pour préparer un lot de façon à faciliter l'indexation, lisez l'article sur les [intercalaires QR](/blog/intercalaire-qr-code-comment-ca-marche)." },
+          { type: "p", text: "Dans DocuPro, deux informations alimentent la recherche. L'indexation fournit la description : libellé, référence et métadonnées propres au type de document, que l'assistant d'acquisition vous aide à renseigner à la main. Le texte OCR, lorsqu'il existe, fournit le texte contenu dans les pages : la recherche l'exploite, mais l'acquisition par lot ne lance pas d'OCR à l'écran." },
+          { type: "p", text: "Les deux se complètent. Le texte OCR, lorsqu'il existe, retrouve un mot précis perdu au milieu d'un contrat. Les métadonnées retrouvent un document par sa nature, indépendamment de ce qu'il contient. Pour préparer un lot de façon à faciliter l'indexation, lisez l'article sur les [intercalaires QR](/blog/intercalaire-qr-code-comment-ca-marche)." },
         ],
       },
       {
         id: "plein-texte",
         title: "La recherche plein texte",
         blocks: [
-          { type: "p", text: "La recherche plein texte parcourt le libellé, la référence et le texte OCR des documents. Vous tapez quelques mots, vous obtenez une liste triée, paginée, dans laquelle vous ouvrez la fiche du document. Pour aller plus loin, consultez la page [OCR et recherche plein texte](/ocr-recherche-plein-texte)." },
+          { type: "p", text: "La recherche plein texte parcourt le libellé, la référence et le texte OCR des documents lorsqu'il existe. Vous tapez quelques mots, vous obtenez une liste triée, paginée, dans laquelle vous ouvrez la fiche du document. Pour aller plus loin, consultez la page [OCR et recherche plein texte](/ocr-recherche-plein-texte)." },
         ],
       },
       {
@@ -903,7 +905,7 @@ const retrouverDocument: BlogPost = {
       },
     ],
     faq: [
-      { q: "Que cherche la recherche plein texte ?", a: "Le libellé, la référence et le texte extrait par OCR des documents." },
+      { q: "Que cherche la recherche plein texte ?", a: "Le libellé, la référence et le texte OCR des documents lorsqu'il existe." },
       { q: "Quels filtres peut-on combiner ?", a: "Le type de document, le dossier, le plan de classement, le type de fichier et une plage de dates." },
       { q: "Pourquoi certains mots ne sont-ils pas trouvés ?", a: "Souvent à cause de la qualité du scan : une page floue, pâle ou de travers donne un texte incomplet. Un meilleur scan améliore la recherche." },
       { q: "Peut-on exporter les résultats ?", a: "Oui, en Excel, CSV, PDF ou Word." },
@@ -915,20 +917,20 @@ const retrouverDocument: BlogPost = {
     cta: { title: "Retrouvez enfin vos documents", text: "Contactez-nous : nous vous montrons la recherche plein texte et les filtres sur des documents proches des vôtres." },
   },
   en: {
-    metaTitle: "Find a document in seconds: OCR, full text and filters",
+    metaTitle: "Find a document quickly: search and filters",
     metaDescription:
-      "OCR, full-text search and filters: how to quickly find a scanned document, and why scan quality and indexing matter.",
-    h1: "Find a document in seconds: OCR, full-text search and filters",
+      "Full-text search and filters: how to quickly find a scanned document, and why scan quality and indexing matter.",
+    h1: "Find a document quickly: full-text search and filters",
     category: "Search",
-    summary: "Scan quality, OCR, indexing and advanced filters: what makes a scanned document truly findable.",
+    summary: "Scan quality, indexing, OCR text when it exists and advanced filters: what makes a scanned document truly findable.",
     intro:
-      "A document you cannot find is of no use. Scanning is a first step, but search is what saves time every day. This article explains the three things that make a document findable: a readable scan, text extracted by OCR and careful indexing, then how filters narrow the search in DocuPro.",
+      "A document you cannot find is of no use. Scanning is a first step, but search is what saves time every day. This article explains what makes a document findable: a readable scan, careful indexing and, when it exists, OCR text that the search uses, then how filters narrow the search in DocuPro. Batch scanning does not run OCR on screen.",
     sections: [
       {
         id: "scan-quality",
         title: "A good scan, the starting point of everything",
         blocks: [
-          { type: "p", text: "OCR reads the image of a page to extract its text. The sharper the page, the better it reads. A few simple habits make the difference:" },
+          { type: "p", text: "When OCR text exists, it is extracted from the image of the page: the sharper the page, the better it is read. A few simple habits make the difference:" },
           {
             type: "ul",
             items: [
@@ -943,17 +945,17 @@ const retrouverDocument: BlogPost = {
       },
       {
         id: "ocr-indexing",
-        title: "OCR and indexing: two sources for search",
+        title: "Indexing and OCR text: two sources for search",
         blocks: [
-          { type: "p", text: "In DocuPro, two kinds of information feed the search. OCR provides the text contained in the pages. Indexing provides the description: label, reference and metadata specific to the document type, which the acquisition wizard helps you fill in." },
-          { type: "p", text: "The two complement each other. OCR text finds a precise word lost in the middle of a contract. Metadata finds a document by its nature, regardless of what it contains. To prepare a batch so that indexing is easier, read our article on [QR separator sheets](/blog/intercalaire-qr-code-comment-ca-marche)." },
+          { type: "p", text: "In DocuPro, two kinds of information feed the search. Indexing provides the description: label, reference and metadata specific to the document type, which the acquisition wizard helps you fill in by hand. OCR text, when it exists, provides the text contained in the pages: the search uses it, but batch scanning does not run OCR on screen." },
+          { type: "p", text: "The two complement each other. OCR text, when it exists, finds a precise word lost in the middle of a contract. Metadata finds a document by its nature, regardless of what it contains. To prepare a batch so that indexing is easier, read our article on [QR separator sheets](/blog/intercalaire-qr-code-comment-ca-marche)." },
         ],
       },
       {
         id: "full-text",
         title: "Full-text search",
         blocks: [
-          { type: "p", text: "Full-text search scans the label, the reference and the OCR text of documents. You type a few words and get a sorted, paginated list, from which you open the document record." },
+          { type: "p", text: "Full-text search scans the label, the reference and the OCR text of documents when it exists. You type a few words and get a sorted, paginated list, from which you open the document record." },
         ],
       },
       {
@@ -1004,7 +1006,7 @@ const retrouverDocument: BlogPost = {
       },
     ],
     faq: [
-      { q: "What does full-text search look through?", a: "The label, the reference and the text extracted by OCR from the documents." },
+      { q: "What does full-text search look through?", a: "The label, the reference and the OCR text of the documents when it exists." },
       { q: "Which filters can be combined?", a: "Document type, folder, classification plan, file type and a date range." },
       { q: "Why are some words not found?", a: "Often because of scan quality: a blurred, pale or skewed page gives incomplete text. A better scan improves the search." },
       { q: "Can results be exported?", a: "Yes, to Excel, CSV, PDF or Word." },

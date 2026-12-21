@@ -28,8 +28,8 @@ export const faqGroups: FaqGroup[] = [
           en: "What is the difference between Docu-Archives and Docu-Courriers?",
         },
         a: {
-          fr: "Docu-Archives couvre la numérisation par lots avec intercalaires QR, l'indexation, la recherche plein texte, l'export, le cycle de vie des documents (durée d'utilité administrative, sort final, épuration) et le prêt. Docu-Courriers couvre l'enregistrement du courrier arrivée et départ, l'imputation, le parapheur, le suivi des échéances, la validation et les décharges.",
-          en: "Docu-Archives covers batch scanning with QR separator sheets, indexing, full-text search, export, the document life cycle (retention period, final disposition, purge) and lending. Docu-Courriers covers registering incoming and outgoing mail, assignment, the signing folder, deadline tracking, validation and discharge receipts.",
+          fr: "Docu-Archives couvre l'acquisition par lot de PDF numérisés, les intercalaires QR comme repères papier, l'indexation, la recherche plein texte, l'export, le cycle de vie des documents (durée d'utilité administrative, sort final, épuration) et le prêt. Docu-Courriers couvre l'enregistrement du courrier arrivée et départ, l'imputation, le parapheur, le suivi des échéances, la validation et les décharges.",
+          en: "Docu-Archives covers batch import of scanned PDFs, QR separator sheets as paper markers, indexing, full-text search, export, the document life cycle (retention period, final disposition, purge) and lending. Docu-Courriers covers registering incoming and outgoing mail, assignment, the signing folder, deadline tracking, validation and discharge receipts.",
         },
       },
       {
@@ -53,8 +53,8 @@ export const faqGroups: FaqGroup[] = [
           en: "How does scanning with QR separator sheets work?",
         },
         a: {
-          fr: "DocuPro génère des feuilles A4 portant un QR code, une par élément choisi : type de document, plan de classement, dossier ou localisation. Une feuille vierge sert de simple séparateur. Vous les glissez dans les liasses papier, vous numérisez, puis le système lit les QR, découpe le fichier en documents distincts et les rattache au bon classement.",
-          en: "DocuPro generates A4 sheets carrying a QR code, one per item you choose: document type, classification plan, folder or location. A blank sheet works as a plain separator. You slip them into the paper bundles and scan, then the system reads the QR codes, splits the file into separate documents and files each one in the right place.",
+          fr: "DocuPro génère des feuilles A4 portant un QR code, une par élément choisi : type de document, plan de classement, dossier ou localisation. Une feuille vierge sert de simple séparateur. Vous les glissez dans les liasses papier pour repérer les documents, puis vous numérisez. L'écran d'acquisition actuel ne lit pas les QR : les PDF d'un lot sont fusionnés en un seul document, sans OCR ni découpage, puis indexés manuellement.",
+          en: "DocuPro generates A4 sheets carrying a QR code, one per item you choose: document type, classification plan, folder or location. A blank sheet works as a plain separator. You slip them into the paper bundles to mark the documents, then scan. The current acquisition screen does not read the QR codes: the PDFs of a batch are merged into a single document, with no OCR or splitting, then indexed manually.",
         },
       },
       {
@@ -73,8 +73,8 @@ export const faqGroups: FaqGroup[] = [
           en: "Which languages does text recognition (OCR) support?",
         },
         a: {
-          fr: "Par défaut, la reconnaissance de texte est réglée pour le français et l'anglais. Quand un PDF contient déjà du texte, ce texte est lu en priorité ; la reconnaissance sur l'image n'intervient qu'en second. Les autres langues sont à confirmer lors de la démonstration.",
-          en: "By default, text recognition is set for French and English. When a PDF already contains text, that text is read first, and image recognition only comes second. Other languages are to be confirmed during the demo.",
+          fr: "Par défaut, la reconnaissance de texte est réglée pour le français et l'anglais. Quand un PDF contient déjà du texte, ce texte est lu en priorité ; la reconnaissance sur l'image n'intervient qu'en second. L'écran d'acquisition actuel ne lance pas d'OCR ; la recherche affiche « texte OCR » quand il existe. Les autres langues sont à confirmer lors de la démonstration.",
+          en: "By default, text recognition is set for French and English. When a PDF already contains text, that text is read first, and image recognition only comes second. The current acquisition screen does not run OCR; search shows “OCR text” when it exists. Other languages are to be confirmed during the demo.",
         },
       },
     ],
@@ -347,8 +347,8 @@ export const faqGroups: FaqGroup[] = [
           en: "How do we bring in a paper collection or existing scans?",
         },
         a: {
-          fr: "L'acquisition par lot sert à cela : intercalaires QR pour le papier, dépôt de PDF numérisés, reconnaissance de texte puis indexation avec des champs communs applicables à tout un lot. Le plan de classement, les dossiers et les types de document se paramètrent avant la reprise.",
-          en: "Batch import is made for this: QR separator sheets for paper, upload of scanned PDFs, text recognition and then indexing, with shared fields that can be applied to a whole batch. The classification plan, folders and document types are set up before the import.",
+          fr: "L'acquisition par lot sert à cela : dépôt de PDF numérisés (fusionnés en un seul document par lot, sans OCR ni découpage), puis indexation manuelle avec des champs communs applicables à tout un lot. Les intercalaires QR restent des repères papier pour préparer la pile. Le plan de classement, les dossiers et les types de document se paramètrent avant la reprise.",
+          en: "Batch import is made for this: upload of scanned PDFs (merged into a single document per batch, with no OCR or splitting), then manual indexing, with shared fields that can be applied to a whole batch. The classification plan, folders and document types are set up before the import. QR separator sheets remain paper markers to prepare the pile.",
         },
       },
       {

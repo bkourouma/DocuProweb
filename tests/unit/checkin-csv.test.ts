@@ -106,8 +106,8 @@ describe("export CSV des inscriptions (pointage jour J)", () => {
   });
 
   it("un nom commençant par « = » est neutralisé par une apostrophe (pas de formule exécutable)", () => {
-    const out = csv.registrationsCsv([reg({ fullName: '=HYPERLINK("https://evil.example","clic")' })], "Africa/Abidjan");
-    assert.ok(out.includes("\"'=HYPERLINK(\"\"https://evil.example\"\",\"\"clic\"\")\""));
+    const out = csv.registrationsCsv([reg({ fullName: '=HYPERLINK("https://evil.test","clic")' })], "Africa/Abidjan");
+    assert.ok(out.includes("\"'=HYPERLINK(\"\"https://evil.test\"\",\"\"clic\"\")\""));
     assert.ok(!out.includes("\r\n=HYPERLINK"));
     assert.ok(!out.includes(";=HYPERLINK"));
   });
