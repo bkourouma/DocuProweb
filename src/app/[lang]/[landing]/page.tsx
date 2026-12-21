@@ -4,7 +4,7 @@ import { LandingPage } from "@/components/landing-page";
 import { landingBySlug, landings } from "@/lib/landings";
 import { hasLocale } from "@/lib/i18n";
 
-// Pages thématiques en français, à leurs URL historiques (référencement de l'ancien site).
+// Pages thématiques en français (référencement).
 export const dynamicParams = false;
 
 export function generateStaticParams() {

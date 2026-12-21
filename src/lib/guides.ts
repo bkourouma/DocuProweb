@@ -1,11 +1,9 @@
 /**
- * Guides pratiques d'ImmoTopia (rubrique /guides), en français seulement : la rubrique entière est déclarée
+ * Guides pratiques de DocuPro (rubrique /guides), en français seulement : la rubrique entière est déclarée
  * dans src/lib/french-only.ts (préfixe « /guides »).
  *
  * Règle éditoriale (contenus.md) : on ne présente que ce qui est en production ; jamais de date de livraison,
- * jamais de chiffre, de client ou de prix inventé. Les prix ne s'écrivent pas ici : renvoyer vers /tarifs.
- * Les faits juridiques OHADA ne reprennent que ceux déjà sourcés dans src/app/[lang]/outils/bail-commercial/page.tsx
- * et dans src/lib/tools.ts (Acte uniforme du 15 décembre 2010, art. 101 à 134).
+ * jamais de chiffre, de client, de norme, de loi ou de prix inventé. Les prix ne s'écrivent pas ici : renvoyer vers /tarifs.
  *
  * Dans les textes, « [texte](/chemin) » devient un lien interne (voir src/components/inline-links.tsx).
  */
@@ -53,866 +51,954 @@ export type Guide = {
   cta: { title: string; text: string };
 };
 
-/* ------------------------------------------------------------------ Article 1 : choisir son CRM */
+/* ------------------------------------------------------------------ Article 1 : choisir une GED */
 
-const crmChoisir: Guide = {
-  slug: "crm-immobilier-bonnes-pratiques",
-  metaTitle: "Comment choisir son CRM immobilier : 10 critères (2026)",
+const choisirGed: Guide = {
+  slug: "choisir-une-ged-criteres",
+  metaTitle: "Choisir une GED : critères et questions à poser",
   metaDescription:
-    "Qu'est-ce qu'un CRM immobilier ? Définition, fonctions clés et 10 critères pour choisir le bon logiciel CRM, avec un tableau de critères pour vos essais.",
-  h1: "Comment choisir son CRM immobilier : 10 critères et tableau comparatif",
-  eyebrow: "Guide CRM immobilier",
-  summary: "Définition, dix critères de choix, bonnes pratiques de pipeline et de relance, et un tableau pour comparer vos essais.",
+    "Comment choisir une GED : classement, numérisation, recherche, droits d'accès et conservation. Les critères et les questions à poser avant de vous engager.",
+  h1: "Comment choisir une GED : critères et questions à poser",
+  eyebrow: "Guide GED et archivage",
+  summary:
+    "Les critères qui comptent vraiment pour choisir une GED, les questions à poser lors d'une démonstration et les erreurs à éviter pendant l'évaluation.",
   intro:
-    "Un logiciel CRM immobilier remplace le carnet de notes, le fichier Excel et les messages dispersés dans les téléphones par un historique partagé par toute l'équipe. Encore faut-il choisir un outil adapté à son métier. Ce guide vous aide à choisir : une définition, dix critères, des bonnes pratiques de pipeline et de relance, et un tableau à utiliser pendant vos essais. Pour découvrir le CRM d'ImmoTopia lui-même, voyez notre [CRM immobilier pour agences](/crm-immobilier-cote-divoire).",
-  published: "2026-10-13",
-  updated: "2026-10-13",
+    "Choisir une GED (gestion électronique de documents) engage votre organisation pour longtemps : on y range des années de documents, et toute l'équipe s'en sert chaque jour. Les listes de fonctions se ressemblent toutes, ce qui rend la comparaison trompeuse. Ce guide vous donne une méthode : partir de vos besoins, vérifier sept critères, poser les bonnes questions et tester l'outil sur vos propres documents. Pour une vue d'ensemble d'une solution complète, voyez notre page [logiciel GED et SAE](/logiciel-ged-sae).",
+  published: "2026-12-21",
+  updated: "2026-12-21",
   sections: [
     {
-      id: "reponse-en-3-lignes",
-      title: "La réponse en 3 lignes",
-      blocks: [
-        {
-          type: "note",
-          text: "Un CRM immobilier garde au même endroit chaque contact, chaque affaire et chaque relance, avec un historique partagé par l'équipe. Pour choisir, vérifiez dix critères : pipeline, contacts, relances, rapprochement, visites, suite de la vente, canaux, indicateurs, équipe, lien avec le reste. Testez l'outil sur vos propres contacts avec le tableau de critères de ce guide.",
-        },
-      ],
-    },
-    {
-      id: "definition-exemples",
-      title: "CRM immobilier : définition et exemples",
+      id: "partir-du-besoin",
+      title: "Partir du besoin, pas de la liste de fonctions",
       blocks: [
         {
           type: "p",
-          text: "CRM signifie « Customer Relationship Management », c'est-à-dire gestion de la relation client. Un CRM immobilier applique cette idée au métier : il conserve les contacts, les demandes d'achat ou de location, les appels, les visites et l'état de chaque dossier.",
+          text: "Avant de regarder un outil, écrivez ce que vous voulez changer. Une GED sert à retrouver vite un document, à savoir qui peut le voir et à le conserver aussi longtemps que nécessaire. Si votre problème principal est ailleurs, par exemple le suivi du courrier, le critère de choix change.",
         },
-        {
-          type: "ul",
-          items: [
-            { title: "Exemple pour une agence", text: "une demande de location arrive : on crée la fiche du contact, on ouvre une affaire, on note les critères (budget, zone, pièces), on programme la visite puis la relance." },
-            { title: "Exemple pour un courtier ou un agent indépendant", text: "on retrouve en quelques secondes l'historique d'un contact et on sait quel bien proposer à quel client." },
-          ],
-        },
-      ],
-    },
-    {
-      id: "a-quoi-sert-un-crm",
-      title: "À quoi sert un CRM immobilier ?",
-      blocks: [
-        {
-          type: "p",
-          text: "Un CRM immobilier (gestion de la relation client) est un logiciel qui garde au même endroit chaque contact, chaque projet d'achat ou de location, chaque appel et chaque visite. Il sert à suivre chaque dossier de la première demande jusqu'à l'affaire gagnée ou perdue, avec un historique partagé par toute l'équipe.",
-        },
-        {
-          type: "p",
-          text: "Il répond à trois questions qu'un tableur tient mal : qui faut-il rappeler aujourd'hui, où en est chaque dossier, et quel bien correspond à quelle demande.",
-        },
-        {
-          type: "p",
-          text: "Il ne remplace pas un logiciel de gestion locative ou de syndic, mais il doit s'y relier : un prospect devenu locataire ou propriétaire ne se ressaisit pas. C'est l'un des dix critères ci-dessous.",
-        },
-      ],
-    },
-    {
-      id: "fonctionnalites",
-      title: "Fonctionnalités d'un CRM immobilier",
-      blocks: [
-        { type: "p", text: "Un CRM immobilier réunit en général les fonctions suivantes ; chacune correspond à l'un des dix critères plus bas." },
-        {
-          type: "ul",
-          items: [
-            { title: "Fichier de contacts", text: "une fiche par personne, avec ses rôles (prospect, propriétaire, locataire, acquéreur) et son historique." },
-            { title: "Pipeline d'affaires", text: "des étapes de la nouvelle demande à l'affaire gagnée ou perdue, avec un motif de clôture." },
-            { title: "Activités et relances", text: "appels, e-mails, messages WhatsApp, visites et notes, chacun avec la date de la prochaine action." },
-            { title: "Rapprochement demandes et biens", text: "comparaison du budget, de la zone, du nombre de pièces et de la surface avec les biens disponibles." },
-            { title: "Calendrier et visites", text: "visites planifiées, collaborateur affecté, agenda partagé." },
-            { title: "Tableau de bord", text: "nouveaux prospects, affaires par étape, relances en retard." },
-          ],
-        },
-        { type: "p", text: "Les fonctions du CRM d'ImmoTopia sont décrites une à une dans le [wiki CRM et ventes](/wiki/crm-et-ventes)." },
-      ],
-    },
-    {
-      id: "agent-agence-courtier",
-      title: "CRM pour agent immobilier, agence et courtier",
-      blocks: [
-        {
-          type: "p",
-          text: "Un agent, une agence ou un courtier travaillent avec beaucoup de petits dossiers en parallèle : demandes de location, de vente, mandats. Le CRM leur sert à ne jamais laisser une demande sans réponse, à savoir quel bien proposer à quel client et à retrouver l'historique d'un contact en quelques secondes.",
-        },
-        {
-          type: "p",
-          text: "Pour la vente sous mandat, vérifiez que l'outil suit les mandats, les offres et les compromis. Pour une équipe, vérifiez aussi les rôles, le responsable de chaque affaire et le calendrier partagé. Voir le [CRM immobilier pour agences](/crm-immobilier-cote-divoire).",
-        },
-      ],
-    },
-    {
-      id: "agence-ou-promoteur",
-      title: "Vous êtes promoteur ?",
-      blocks: [
-        {
-          type: "p",
-          text: "Ce guide porte sur le choix d'un CRM pour une agence ou un agent. Le suivi d'un programme neuf est détaillé sur la page [CRM pour promoteur immobilier](/crm-promoteur-immobilier-cote-divoire).",
-        },
-      ],
-    },
-    {
-      id: "dix-criteres",
-      title: "Les 10 critères pour choisir un CRM immobilier",
-      blocks: [
         {
           type: "ol",
           items: [
-            { title: "Un pipeline adapté à l'immobilier", text: "des étapes claires, de la nouvelle demande à l'affaire gagnée ou perdue, avec un motif de clôture. Un pipeline générique se détourne, mais demande du paramétrage." },
-            { title: "Un fichier de contacts unique", text: "une seule fiche par personne, avec ses rôles multiples et tout son historique ; vérifiez le traitement des doublons et l'export de vos données." },
-            { title: "Des relances datées", text: "chaque échange se termine par la date de la prochaine action, visible dans un calendrier et signalée quand elle est en retard." },
-            { title: "Le rapprochement entre demandes et biens", text: "l'outil compare le budget, la zone, le nombre de pièces et la surface recherchés avec les biens disponibles, et explique son résultat." },
-            { title: "Les visites et l'agenda", text: "visites planifiées, collaborateur affecté, calendrier partagé par l'équipe." },
-            { title: "La suite de la vente", text: "pour une agence, les mandats, offres, compromis et commissions." },
-            { title: "Les canaux de contact", text: "appels, e-mails et WhatsApp consignés dans l'historique, notifications paramétrables, respect du consentement du contact." },
-            { title: "Les indicateurs", text: "nouveaux prospects, conversions, affaires par étape, relances en retard : la direction voit où agir sans réunion de point." },
-            { title: "Le travail en équipe", text: "rôles et droits, responsable de chaque affaire, avertissement quand deux personnes modifient le même dossier, journal des actions sensibles." },
-            { title: "Le lien avec le reste et le coût", text: "passage du prospect au bail ou au propriétaire sans ressaisie, reprise de vos données, mode de tarification (par utilisateur ou par capacité) et conditions de sortie." },
+            { title: "Décrivez vos documents.", text: "Quels types (contrats, dossiers du personnel, factures, courriers, comptes rendus) ? Papier, numérique ou les deux ? Quel volume à numériser au démarrage et quel flux ensuite ?" },
+            { title: "Nommez les utilisateurs.", text: "Qui dépose, qui consulte, qui valide, qui administre ? Un outil agréable pour l'administrateur peut être pénible pour les agents qui saisissent." },
+            { title: "Listez vos douleurs actuelles.", text: "Documents introuvables, versions multiples, droits d'accès flous, armoires pleines, absence de règle de destruction. Chaque douleur deviendra un critère à tester." },
+            { title: "Fixez ce qui est obligatoire.", text: "Séparez les exigences indispensables des souhaits. Cela évite de choisir sur un détail séduisant." },
           ],
-        },
-      ],
-    },
-    {
-      id: "tableau-de-criteres",
-      title: "Tableau de critères à utiliser pendant l'essai",
-      blocks: [
-        {
-          type: "table",
-          caption: "Les dix critères de choix d'un CRM immobilier",
-          head: ["Critère", "À vérifier pendant l'essai", "Pour une agence"],
-          rows: [
-            ["1. Pipeline", "Étapes lisibles, motif de clôture", "Location, vente et mandat de gestion"],
-            ["2. Contacts", "Fiche unique, rôles multiples, doublons", "Propriétaires, locataires, acquéreurs"],
-            ["3. Relances", "Prochaine action datée, retards signalés", "Beaucoup de petits dossiers à rappeler"],
-            ["4. Rapprochement", "Budget, zone, pièces, surface", "Demandes face au portefeuille"],
-            ["5. Visites", "Planification, collaborateur, calendrier", "Plusieurs visites par semaine"],
-            ["6. Suite de la vente", "Ce qui suit la visite", "Mandat, offre, compromis, commission"],
-            ["7. Canaux", "Appel, e-mail, WhatsApp, consentement", "Échanges quotidiens avec les clients"],
-            ["8. Indicateurs", "Conversions, retards, activité", "Activité par agent"],
-            ["9. Équipe", "Droits, responsable, alerte de conflit, journal", "Plusieurs agents sur les mêmes contacts"],
-            ["10. Lien avec le reste", "Reprise des données, prix, sortie", "Du prospect au bail ou au propriétaire"],
-          ],
-        },
-      ],
-    },
-    {
-      id: "bonnes-pratiques",
-      title: "Trois bonnes pratiques, quel que soit l'outil",
-      blocks: [
-        { type: "h3", text: "Un pipeline court et défini par écrit" },
-        {
-          type: "p",
-          text: "Limitez-vous à cinq ou six étapes que toute l'équipe comprend de la même façon, et écrivez ce qui fait passer une affaire d'une étape à l'autre (par exemple : budget et zone confirmés pour passer à « qualifiée »). Clôturez toujours avec un motif : les affaires perdues enseignent autant que les gagnées. Ne laissez jamais une affaire sans responsable.",
-        },
-        { type: "h3", text: "Une relance fixée à la fin de chaque échange" },
-        {
-          type: "p",
-          text: "Une affaire sans date de prochaine action finit oubliée. Alternez les canaux : un appel pour qualifier, un message WhatsApp pour confirmer une visite, un e-mail pour envoyer un récapitulatif. Le guide [Relances en CRM immobilier](/guides/crm-immobilier-relances) détaille la fréquence et les messages.",
-        },
-        { type: "h3", text: "Des critères de recherche renseignés dès la qualification" },
-        {
-          type: "p",
-          text: "Un rapprochement n'est aussi bon que les champs qui l'alimentent : budget minimum et maximum, zone, nombre de pièces, surface. Proposez deux ou trois biens à la fois, notez ce qui a été proposé, visité ou refusé, et relancez la recherche quand un nouveau bien entre au portefeuille.",
-        },
-      ],
-    },
-    {
-      id: "immotopia",
-      title: "Ce que couvre ImmoTopia sur ces critères",
-      blocks: [
-        {
-          type: "p",
-          text: "Le CRM d'ImmoTopia réunit un [fichier de contacts](/wiki/crm-et-ventes/contacts-prospects) partagé, des [affaires suivies dans un pipeline](/wiki/crm-et-ventes/affaires-et-activites) (nouvelle, qualifiée, visite, négociation, gagnée ou perdue), des activités (appel, e-mail, WhatsApp, visite, note, tâche) avec la date de la prochaine relance, un [calendrier et un tableau de bord](/wiki/crm-et-ventes/calendrier-et-tableau-de-bord-crm) et un [rapprochement de biens](/wiki/crm-et-ventes/rapprochement-de-biens) avec un score expliqué.",
-        },
-        {
-          type: "p",
-          text: "Pour une vente sous mandat, l'agence y ajoute les mandats de vente, les offres et les compromis. Le CRM partage les mêmes contacts et les mêmes biens que la gestion locative, le syndic et le module Promoteur. Pour une présentation complète, voyez notre [CRM immobilier pour agences](/crm-immobilier-cote-divoire) ; toutes les fonctions sont décrites dans le [wiki CRM et ventes](/wiki/crm-et-ventes).",
-        },
-      ],
-    },
-  ],
-  faq: [
-    {
-      q: "Quelle différence entre un CRM immobilier et un fichier Excel ?",
-      a: "Un tableur convient pour quelques contacts. Dès que plusieurs agents appellent et visitent en parallèle, il ne garde ni l'historique partagé, ni les relances en retard, ni la correspondance entre une demande et les biens. Le CRM centralise ces trois éléments.",
-    },
-    {
-      q: "Quel CRM pour un agent immobilier indépendant ?",
-      a: "Celui qui couvre l'essentiel sans vous obliger à tout paramétrer : un fichier de contacts, un pipeline court, des relances datées et le rapprochement entre vos demandes et vos biens. Testez-le sur vos propres contacts avec le tableau de critères ci-dessus, et voyez le [CRM immobilier pour agences](/crm-immobilier-cote-divoire).",
-    },
-    {
-      q: "Combien coûte un CRM immobilier ?",
-      a: "Cela dépend de l'outil et de son mode de tarification (par utilisateur ou par capacité). Les prix d'ImmoTopia sont publiés sur la page [tarifs](/tarifs), qui reste la seule référence.",
-    },
-    {
-      q: "CRM ou tableur Excel ?",
-      a: "Un tableur suffit pour quelques contacts ; au-delà, un CRM garde l'historique partagé, les relances et le rapprochement avec les biens. Le point par point est détaillé dans [ImmoTopia vs Excel](/immotopia-vs-excel).",
-    },
-    {
-      q: "Un CRM d'agence convient-il à un promoteur ?",
-      a: "Pour le suivi commercial (contacts, pipeline, visites, relances, rapprochement), oui. Pour le suivi d'un programme, voyez la page [CRM pour promoteur immobilier](/crm-promoteur-immobilier-cote-divoire).",
-    },
-    {
-      q: "Comment tester un CRM avant de choisir ?",
-      a: "Chargez une vingtaine de contacts réels, ouvrez quelques affaires, programmez des relances et faites travailler deux collègues sur les mêmes dossiers pendant une ou deux semaines. Utilisez le tableau de critères ci-dessus pour noter chaque outil.",
-    },
-    {
-      q: "Peut-on reprendre son fichier de contacts Excel ?",
-      a: "Posez la question avant de choisir. Avec ImmoTopia, vous pouvez saisir vos contacts vous-même, sans frais ; une mise en route accompagnée, facultative, comprend une reprise préparée de vos données dans un périmètre défini (voir les [tarifs](/tarifs)). Pour votre fichier précis, l'équipe l'étudie en démonstration.",
-    },
-    {
-      q: "Un CRM immobilier envoie-t-il des messages WhatsApp ?",
-      a: "Cela dépend de l'outil. Dans ImmoTopia, les échanges WhatsApp s'enregistrent comme des activités, et une partie des notifications automatiques du CRM peut partir par e-mail et par WhatsApp, à condition que le service WhatsApp soit configuré pour l'agence et que le contact ait donné son accord.",
-    },
-  ],
-  related: ["crm-immobilier-relances", "logiciel-etat-des-lieux-comparatif"],
-  productLinks: [
-    { label: "Logiciel CRM immobilier", href: "/crm-immobilier-cote-divoire", text: "Contacts, pipeline, visites, mandats, offres et relances pour les agences." },
-    { label: "CRM pour promoteur immobilier", href: "/crm-promoteur-immobilier-cote-divoire", text: "Le suivi commercial relié aux lots, au budget et à l'avancement du chantier." },
-    { label: "Wiki CRM et ventes", href: "/wiki/crm-et-ventes", text: "Chaque fonction du CRM, action par action." },
-  ],
-  cta: {
-    title: "Voyez le CRM d'ImmoTopia sur votre propre portefeuille",
-    text: "Une démonstration de 30 minutes, sans engagement, pour tester les dix critères sur vos contacts et vos dossiers.",
-  },
-};
-
-/* ------------------------------------------------------------------ Article 2 : logiciel d'état des lieux */
-
-const etatDesLieux: Guide = {
-  slug: "logiciel-etat-des-lieux-comparatif",
-  metaTitle: "Logiciel d'état des lieux : comparatif 2026 | ImmoTopia",
-  metaDescription:
-    "Mobile, photos, signature électronique, PDF, comparaison entrée et sortie : les sept critères pour choisir un logiciel d'état des lieux, en tableau.",
-  h1: "Logiciel d'état des lieux : comparatif des critères de choix",
-  eyebrow: "Guide état des lieux",
-  summary: "Mobile, photos, signature, PDF, comparaison entrée et sortie : sept critères pour choisir un logiciel d'état des lieux.",
-  intro:
-    "L'état des lieux est le document qui évite la plupart des litiges sur le dépôt de garantie : signé à l'entrée puis à la sortie, il dit ce que le bailleur a remis et ce que le locataire doit rendre. Sur papier, il se froisse, se perd et se discute. Un logiciel d'état des lieux le rend plus rapide à établir et plus facile à défendre, à condition de bien le choisir. Voici les critères à comparer, un tableau pour noter chaque outil, et ce que fait ImmoTopia sur chacun.",
-  published: "2026-10-13",
-  updated: "2026-11-04",
-  sections: [
-    {
-      id: "papier-ou-logiciel",
-      title: "Papier, modèle PDF ou logiciel : que choisir ?",
-      blocks: [
-        {
-          type: "p",
-          text: "Pour un logement de temps en temps, un modèle à imprimer suffit : notre [modèle d'état des lieux en PDF](/outils/etat-des-lieux) est gratuit et se remplit sur place. Dès qu'une agence gère de nombreux baux, le papier devient coûteux : documents à ressaisir, photos dans des téléphones, exemplaires introuvables au moment de la restitution du dépôt.",
-        },
-        {
-          type: "p",
-          text: "Un logiciel range l'état des lieux avec le bail, garde les photos rattachées à la pièce concernée et permet de comparer l'entrée et la sortie sans rouvrir deux dossiers. C'est là que les critères de choix prennent leur importance.",
-        },
-      ],
-    },
-    {
-      id: "quel-outil-choisir",
-      title: "Logiciel d'état des lieux : quel outil choisir ?",
-      blocks: [
-        {
-          type: "p",
-          text: "Trois familles d'outils existent : le document papier ou PDF modifiable, l'application dédiée à l'état des lieux, et le module d'un logiciel de gestion locative. Le tableau compare leur logique générale ; la dernière colonne dit ce que fait ImmoTopia, qui relève de la troisième famille. Pour juger d'une application dédiée, appliquez les critères détaillés plus bas.",
-        },
-        {
-          type: "table",
-          caption: "Papier ou PDF modifiable, application dédiée, module de gestion locative",
-          head: ["Point de comparaison", "Papier ou PDF modifiable", "Application dédiée", "Module du logiciel de gestion locative"],
-          rows: [
-            ["Rattachement au bail", "Classé à la main avec le dossier", "À vérifier : l'outil est séparé du reste de la gestion", "Rangé avec le bail, dans le même logiciel que le dépôt de garantie"],
-            ["Photos", "Dans le téléphone de l'agent, à rattacher soi-même", "À vérifier d'un outil à l'autre", "Rattachées à la pièce ou à l'élément"],
-            ["Signature", "Exemplaire papier à faire circuler", "À vérifier d'un outil à l'autre", "Signature électronique de l'agence et du locataire"],
-            ["Entrée et sortie", "Deux documents à comparer à l'œil", "À vérifier d'un outil à l'autre", "Comparaison élément par élément"],
-          ],
-        },
-        {
-          type: "p",
-          text: "Pour un logement occasionnel, un document à remplir sur place suffit : voir le [modèle gratuit à imprimer](/outils/etat-des-lieux). Pour une agence, la fiche [États des lieux du wiki](/wiki/gestion-locative/etats-des-lieux) détaille le fonctionnement dans ImmoTopia.",
-        },
-      ],
-    },
-    {
-      id: "signature-photos",
-      title: "État des lieux avec signature électronique et photos",
-      blocks: [
-        {
-          type: "p",
-          text: "Un état des lieux digital repose sur deux éléments : les photos, qui montrent l'état de chaque pièce, et la signature, qui fait du document une référence commune. Dans ImmoTopia, les photos se rattachent à la pièce ou à l'élément avec une légende, l'agence et le locataire signent par voie électronique, puis l'état des lieux est finalisé : il ne peut plus être modifié et l'on ne peut plus ajouter ni supprimer de photo.",
-        },
-        {
-          type: "p",
-          text: "L'envoi pour signature électronique demande l'extension payante « Signatures électroniques » : voir la page [Tarifs](/tarifs). Le document peut aussi être signé sur place.",
-        },
-      ],
-    },
-    {
-      id: "huissier",
-      title: "État des lieux et huissier : quand le recours est nécessaire",
-      blocks: [
-        {
-          type: "p",
-          text: "Le recours à un huissier pour un état des lieux dépend de votre contrat, de votre situation et de la règle applicable : ce guide ne l'affirme pas, et aucune règle générale n'y figure. Pour savoir si votre cas le demande, par exemple en cas de désaccord ou de locataire absent, demandez conseil à un professionnel du droit.",
-        },
-        {
-          type: "p",
-          text: "Ce qu'un logiciel apporte, dans tous les cas, c'est un état des lieux précis, avec photos, signé et verrouillé une fois finalisé : une base claire pour discuter les retenues sur le dépôt de garantie.",
         },
       ],
     },
     {
       id: "sept-criteres",
-      title: "Les sept critères à comparer",
+      title: "Les sept critères à vérifier",
       blocks: [
         {
-          type: "ol",
-          items: [
-            { title: "L'utilisation sur téléphone ou tablette", text: "l'état des lieux se fait dans le logement, pas au bureau. Vérifiez que l'outil fonctionne sur le téléphone de l'agent, et si une connexion Internet est nécessaire sur place." },
-            { title: "Les photos par pièce", text: "elles doivent être rattachées à la pièce ou à l'élément, avec une légende, et ne plus pouvoir être ajoutées ni retirées une fois le document finalisé." },
-            { title: "La signature électronique", text: "elle évite de faire circuler un exemplaire papier. Vérifiez qui signe (agence, locataire), à quel moment, et si le document est verrouillé ensuite." },
-            { title: "L'export et l'impression en PDF", text: "chaque partie doit pouvoir recevoir un exemplaire lisible, imprimable, avec les photos et les signatures." },
-            { title: "La comparaison entrée et sortie", text: "à la sortie, l'outil doit reprendre les pièces de l'entrée et montrer, élément par élément, ce qui s'est dégradé." },
-            { title: "Le lien avec le bail et le dépôt de garantie", text: "l'état des lieux doit rester attaché au bail, et les retenues constatées à la sortie doivent se retrouver au moment de restituer le dépôt." },
-            { title: "Un modèle gratuit pour essayer", text: "un modèle gratuit permet de juger la logique de l'outil (pièces, éléments, compteurs, clés) avant de s'engager." },
-          ],
+          type: "p",
+          text: "Le tableau suivant résume les points à contrôler et la question à poser au fournisseur. Demandez à voir la réponse à l'écran plutôt que de la lire dans une brochure.",
         },
-      ],
-    },
-    {
-      id: "tableau",
-      title: "Tableau de comparaison des critères",
-      blocks: [
         {
           type: "table",
-          caption: "Critères de choix d'un logiciel d'état des lieux et réponse d'ImmoTopia",
-          head: ["Critère", "Question à poser", "Pourquoi c'est important", "ImmoTopia"],
+          caption: "Critères de choix d'une GED et question à poser",
+          head: ["Critère", "Question à poser", "Ce que vous devez voir"],
           rows: [
-            ["Mobile", "Fonctionne-t-il sur un téléphone, avec ou sans connexion ?", "L'état des lieux se fait sur place", "Dans le navigateur d'un téléphone ou d'une tablette, sans application native ; connexion Internet nécessaire"],
-            ["Photos", "Par pièce, avec légende, verrouillées à la fin ?", "Elles servent de preuve en cas de désaccord", "Photos par pièce ou par élément, avec légende ; plus de modification une fois finalisé"],
-            ["Signature", "Qui signe, et le document est-il verrouillé ?", "Un état des lieux signé fait référence", "Signature électronique de l'agence et du locataire, puis finalisation"],
-            ["PDF", "Export et impression possibles ?", "Chaque partie garde un exemplaire", "Export et impression en PDF ; l'agence le transmet elle-même"],
-            ["Entrée et sortie", "L'outil compare-t-il les deux ?", "Seul l'écart au-delà de l'usure normale compte", "Pièces d'entrée reprises à la sortie, tableau comparatif élément par élément"],
-            ["Bail et dépôt", "Rattaché au bail, retenues tracées ?", "Les retenues se justifient avec le même document", "Rangé avec le bail ; retenues réglées sur la fiche du dépôt de garantie"],
-            ["Modèle gratuit", "Peut-on essayer sans s'inscrire ?", "Juger l'outil avant de s'engager", "[Modèle PDF gratuit](/outils/etat-des-lieux), sans inscription"],
+            ["Classement", "Peut-on organiser les documents en arbre, avec des types de document et des champs propres à chaque type ?", "Un plan de classement et des dossiers paramétrables sans développement"],
+            ["Numérisation", "Comment entre un lot de documents papier ? Faut-il tout saisir à la main ?", "Un téléversement, une reconnaissance de texte (OCR) et une étape d'indexation"],
+            ["Recherche", "Retrouve-t-on un document par son contenu et par ses métadonnées ?", "Une recherche plein texte et des filtres avancés"],
+            ["Droits d'accès", "Qui voit quoi, et peut-on aller jusqu'au document ?", "Des droits par type de document, par document et des niveaux de confidentialité"],
+            ["Traçabilité", "Sait-on qui a fait quoi, et peut-on vérifier qu'un document n'a pas été modifié ?", "Un historique des actions et une vérification d'intégrité"],
+            ["Conservation", "Peut-on définir une durée de conservation et un sort final par type de document ?", "Des règles de conservation et un écran des documents arrivés à échéance"],
+            ["Prise en main", "Une personne non technique peut-elle l'utiliser seule après une courte formation ?", "Une interface web claire, utilisable dans un navigateur"],
           ],
-          highlightLast: true,
+          highlightLast: false,
         },
       ],
     },
     {
-      id: "deposit",
-      title: "L'état des lieux au service du dépôt de garantie",
+      id: "numerisation-et-recherche",
+      title: "Numérisation et recherche : les deux usages quotidiens",
       blocks: [
         {
           type: "p",
-          text: "Le dépôt de garantie est restitué à la fin du bail, déduction faite des sommes dues et des réparations locatives constatées à la sortie. Deux états des lieux précis, détaillés et signés permettent de justifier chaque retenue, ou de la contester. Seule la différence au-delà de l'usure normale peut donner lieu à réparation : un outil qui montre cet écart élément par élément rend la discussion beaucoup plus factuelle.",
+          text: "Une GED est utile le jour où l'on retrouve ce que l'on cherche. Tout ce qui précède cette recherche, c'est-à-dire la numérisation et l'indexation, détermine la qualité de ce que vous retrouverez.",
         },
-        {
-          type: "p",
-          text: "Pour calculer le montant d'une caution, essayez le [calculateur de caution et d'avance](/outils/caution-et-avance).",
-        },
-      ],
-    },
-    {
-      id: "tester",
-      title: "Comment tester un logiciel en une heure",
-      blocks: [
-        {
-          type: "ol",
-          items: [
-            "Créez un bail fictif de trois pièces et ouvrez un état des lieux d'entrée depuis votre téléphone.",
-            "Ajoutez deux photos dans une pièce, avec une légende, et relevez un compteur.",
-            "Faites signer l'agence et le locataire, finalisez, puis tentez de modifier le document : il doit être verrouillé.",
-            "Exportez le PDF et ouvrez-le sur un autre appareil pour vérifier qu'il est lisible.",
-            "Ouvrez l'état des lieux de sortie, modifiez deux éléments et regardez la comparaison avec l'entrée.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "checklist",
-      title: "Réussir un état des lieux, quel que soit l'outil",
-      blocks: [
+        { type: "h3", text: "Questions sur l'entrée des documents" },
         {
           type: "ul",
           items: [
-            "Faites-le avec le locataire présent, et notez son nom comme celui de l'agent.",
-            "Procédez pièce par pièce : murs, plafond, sol, portes et serrures, fenêtres, prises et interrupteurs, puis équipements de la cuisine et de la salle de bain.",
-            "Relevez les compteurs d'eau et d'électricité et comptez les clés remises.",
-            "Photographiez les défauts avec leur emplacement, et ajoutez une légende.",
-            "Utilisez le même plan à la sortie, pour comparer chaque élément à ce qui avait été noté à l'entrée.",
-            "Remettez un exemplaire à chaque partie et conservez le vôtre avec le bail.",
+            "Peut-on numériser par lot, avec un séparateur entre les documents, plutôt que fichier par fichier ?",
+            "Le texte des documents numérisés est-il reconnu (OCR) pour être retrouvé par la recherche ?",
+            "Les champs de description sont-ils préremplis selon le type de document, avec une validation humaine avant l'enregistrement ?",
+            "Existe-t-il un moyen d'envoyer automatiquement les fichiers du poste de scan vers l'application ?",
           ],
         },
-        {
-          type: "p",
-          text: "Ces règles de bon sens ne remplacent pas votre contrat : pour la règle exacte applicable à votre bail, demandez conseil à un professionnel du droit.",
-        },
-      ],
-    },
-    {
-      id: "immotopia",
-      title: "Ce que fait ImmoTopia pour vos états des lieux",
-      blocks: [
-        {
-          type: "p",
-          text: "ImmoTopia permet à l'agence de réaliser l'état des lieux d'entrée et celui de sortie de chaque bail, pièce par pièce, depuis un ordinateur, une tablette ou un téléphone. L'agent décrit chaque élément, ajoute des photos, relève compteurs et clés, puis fait signer l'agence et le locataire par voie électronique. Le document se finalise, s'exporte ou s'imprime en PDF. Le détail est dans la fiche [États des lieux du wiki](/wiki/gestion-locative/etats-des-lieux).",
-        },
-        {
-          type: "p",
-          text: "Les retenues notées à la sortie se règlent ensuite sur la fiche du [dépôt de garantie](/wiki/gestion-locative/depot-de-garantie), où chaque retenue et chaque restitution est tracée. L'ensemble s'inscrit dans la [gestion locative](/gestion-locative-cote-divoire) d'ImmoTopia.",
-        },
-      ],
-    },
-  ],
-  faq: [
-    {
-      q: "Un état des lieux est-il obligatoire ?",
-      a: "C'est une pratique très recommandée : il fixe l'état du logement à l'entrée et sert de référence à la sortie, et votre contrat peut le prévoir. Pour la règle exacte applicable à votre bail, demandez conseil à un professionnel du droit.",
-    },
-    {
-      q: "Peut-on faire un état des lieux sur téléphone ?",
-      a: "Oui avec ImmoTopia : l'application s'utilise dans le navigateur d'un téléphone ou d'une tablette, sans application mobile native. Une connexion Internet est nécessaire.",
-    },
-    {
-      q: "Peut-on modifier un état des lieux après la signature ?",
-      a: "Dans ImmoTopia, une fois l'état des lieux finalisé, il ne peut plus être modifié, et l'on ne peut plus ajouter ni supprimer de photo. Tant qu'il est en brouillon, il reste modifiable.",
-    },
-    {
-      q: "Comment comparer l'entrée et la sortie ?",
-      a: "À l'ouverture de l'état des lieux de sortie, les pièces et les éléments de l'entrée sont repris à vide. Un tableau compare ensuite, élément par élément, l'état à l'entrée, l'état à la sortie et ce qui s'est dégradé.",
-    },
-    {
-      q: "Le locataire reçoit-il le PDF automatiquement ?",
-      a: "Non : l'agence exporte le PDF et le transmet elle-même au locataire et au propriétaire. Aucun envoi automatique n'est documenté.",
-    },
-    {
-      q: "Peut-on signer un état des lieux par voie électronique ?",
-      a: "Oui avec ImmoTopia : l'agence et le locataire signent par voie électronique, puis l'état des lieux est finalisé. L'envoi pour signature électronique demande l'extension payante « Signatures électroniques », décrite dans la page Tarifs.",
-    },
-    {
-      q: "Faut-il un huissier pour faire un état des lieux ?",
-      a: "Cela dépend de votre contrat et de la règle applicable, que ce guide ne détaille pas. Demandez conseil à un professionnel du droit.",
-    },
-  ],
-  related: ["crm-immobilier-bonnes-pratiques", "bail-commercial-ohada-cote-divoire"],
-  productLinks: [
-    { label: "Fiche États des lieux du wiki", href: "/wiki/gestion-locative/etats-des-lieux", text: "Chaque action : ouvrir, remplir, signer, finaliser, exporter, comparer." },
-    { label: "Modèle d'état des lieux gratuit", href: "/outils/etat-des-lieux", text: "Un PDF d'entrée ou de sortie à remplir sur place, sans inscription." },
-    { label: "Gestion locative en Côte d'Ivoire", href: "/gestion-locative-cote-divoire", text: "Baux, échéances, cautions, quittances et portails." },
-  ],
-  cta: {
-    title: "Voyez un état des lieux sur téléphone, de l'entrée à la sortie",
-    text: "Une démonstration de 30 minutes, sans engagement, pour réaliser, signer et comparer un état des lieux avec vos propres cas.",
-  },
-};
-
-/* ------------------------------------------------------------------ Article 3 : bail commercial OHADA */
-
-const OHADA_PAGE = "https://www.ohada.org/droit-commercial-general/";
-const OHADA_TEXT = "https://faolex.fao.org/docs/pdf/oha195620.pdf";
-const REGISTRATION_PROCEDURE = "https://cotedivoire.eregulations.org/procedure/99/5/step/29?l=fr";
-
-const bailCommercial: Guide = {
-  slug: "bail-commercial-ohada-cote-divoire",
-  metaTitle: "Bail commercial OHADA en Côte d'Ivoire : guide et modèle PDF",
-  metaDescription:
-    "Bail commercial OHADA en Côte d'Ivoire : clauses, délais clés (renouvellement, congé, mise en demeure), étapes de signature et modèle PDF gratuit.",
-  h1: "Bail commercial OHADA en Côte d'Ivoire : guide et modèle PDF",
-  eyebrow: "Guide bail commercial",
-  summary: "Les clauses à régler, les délais à retenir et les étapes de signature d'un bail commercial, avec ses références dans l'Acte uniforme OHADA.",
-  intro:
-    "Louer une boutique, des bureaux ou un atelier en Côte d'Ivoire passe par un bail commercial, que le droit OHADA appelle « bail à usage professionnel ». Ce guide explique comment s'y prendre : les points à régler avant de signer, les délais qui comptent, puis les étapes de la signature et de l'enregistrement. Il s'appuie sur l'Acte uniforme OHADA portant sur le droit commercial général. Pour obtenir le document lui-même, utilisez notre modèle de contrat de bail commercial OHADA en PDF, présenté plus bas.",
-  published: "2026-10-13",
-  updated: "2026-10-13",
-  sections: [
-    {
-      id: "bail-commercial-ou-usage-professionnel",
-      title: "Bail commercial ou bail à usage professionnel ?",
-      blocks: [
-        {
-          type: "p",
-          text: "Dans l'Acte uniforme OHADA, il n'existe qu'un seul régime : le « bail à usage professionnel ». Il s'applique aux baux de locaux ou d'immeubles à usage commercial, industriel, artisanal ou à tout autre usage professionnel (art. 101). Ce que l'on appelle couramment « bail commercial » est donc ce même contrat, que ce soit pour une boutique, un atelier, des bureaux ou un cabinet.",
-        },
-        {
-          type: "p",
-          text: "Il se distingue du bail d'habitation, qui relève du Code de la construction et de l'habitat. Les 17 États membres de l'OHADA, dont la Côte d'Ivoire, appliquent l'Acte uniforme, révisé à Lomé le 15 décembre 2010, dont les articles 101 à 134 sont consacrés à ces baux.",
-        },
-      ],
-    },
-    {
-      id: "points-a-regler",
-      title: "Les points à régler avant de signer",
-      blocks: [
-        { type: "p", text: "Chaque point ci-dessous se discute entre bailleur et preneur, puis s'écrit dans le contrat. Adaptez-les à votre situation." },
+        { type: "h3", text: "Questions sur la recherche" },
         {
           type: "ul",
           items: [
-            { title: "Durée", text: "les parties la fixent librement, déterminée ou indéterminée. Sans écrit ni terme fixé, le bail est réputé conclu pour une durée indéterminée (art. 103 et 104)." },
-            { title: "Loyer et révision", text: "le loyer est librement fixé (art. 116 et 117). Il est révisable dans les conditions prévues par les parties ou, à défaut, lors de chaque renouvellement : mieux vaut une clause de révision claire." },
-            { title: "Dépôt de garantie", text: "les articles de l'Acte uniforme sur le bail n'en fixent ni le montant ni le plafond. Le contrat doit préciser la somme versée et les conditions de sa restitution." },
-            { title: "Destination des locaux", text: "le preneur exploite les lieux selon l'activité prévue au bail. Il peut y ajouter des activités connexes ou complémentaires en prévenant le bailleur ; un changement d'activité exige l'accord préalable et exprès du bailleur." },
-            { title: "Sous-location", text: "elle est interdite sauf stipulation contraire du bail (art. 121). Si elle est autorisée, elle doit être portée à la connaissance du bailleur par écrit, sinon elle ne lui est pas opposable." },
-            { title: "Cession du bail", text: "elle doit être signifiée ou notifiée au bailleur (art. 118 à 120), avec l'identité complète du cessionnaire. Son accord est requis, sauf si le preneur cède le bail avec la totalité des éléments qui permettent l'activité." },
-            { title: "Réparations", text: "les grosses réparations incombent au bailleur et les réparations d'entretien au preneur ; le contrat peut détailler la répartition." },
+            "La recherche porte-t-elle sur le libellé, la référence et le texte du document ?",
+            "Peut-on filtrer par type, dossier, plan de classement, type de fichier et période ?",
+            "Peut-on exporter une liste de résultats vers un tableur ou un document ?",
           ],
+        },
+        {
+          type: "p",
+          text: "Notre guide sur la [numérisation par lot avec intercalaires QR](/guides/numeriser-par-lot-qr-bonnes-pratiques) détaille ces étapes, et la page [OCR et recherche plein texte](/ocr-recherche-plein-texte) explique ce que la recherche couvre.",
         },
       ],
     },
     {
-      id: "delais",
-      title: "Les délais à retenir",
+      id: "securite-et-conservation",
+      title: "Droits d'accès, traçabilité et conservation",
       blocks: [
         {
-          type: "table",
-          caption: "Délais clés d'un bail à usage professionnel dans l'Acte uniforme OHADA",
-          head: ["Situation", "Règle", "Articles"],
-          rows: [
-            ["Droit au renouvellement", "Acquis au preneur qui a exploité l'activité prévue pendant au moins deux ans", "123 et 124"],
-            ["Durée du bail renouvelé", "Trois ans au minimum", "123 et 124"],
-            ["Demander le renouvellement (bail à durée déterminée)", "Au plus tard trois mois avant l'expiration, par signification d'huissier ou notification permettant d'établir la réception ; passé ce délai, le droit est perdu", "123 et 124"],
-            ["Mettre fin à un bail à durée indéterminée", "Congé au moins six mois à l'avance, par signification d'huissier ou notification permettant d'établir la réception", "125"],
-            ["Refuser le renouvellement", "Le bailleur verse une indemnité d'éviction, sauf cas limités (motif grave et légitime, démolition et reconstruction)", "126 et 127"],
-            ["Demander la résiliation en justice", "Mise en demeure préalable, indiquant les clauses non respectées, avec un délai d'un mois à compter de sa réception", "133"],
+          type: "p",
+          text: "Ce sont les critères que l'on oublie en démonstration, car ils sont moins visibles. Ils comptent pourtant dès qu'un document est sensible ou doit être conservé durablement.",
+        },
+        {
+          type: "ul",
+          items: [
+            { title: "Droits fins.", text: "Vérifiez que l'on peut accorder des droits par type de document, par utilisateur ou par rôle, et restreindre un document précis. Un simple « tout le monde voit tout » ne suffit pas." },
+            { title: "Confidentialité.", text: "Des niveaux ordonnés, du plus ouvert au plus fermé, évitent de gérer chaque cas à la main." },
+            { title: "Journal.", text: "Demandez où l'on voit l'historique des actions sur un document, et qui peut le consulter." },
+            { title: "Intégrité.", text: "Une empreinte et un scellement permettent de vérifier qu'un fichier n'a pas changé. Demandez comment se fait la vérification." },
+            { title: "Cycle de vie.", text: "La durée d'utilité administrative (DUA), le sort final et le mode de destruction doivent se paramétrer par type de document. Voir notre guide sur les [règles de conservation](/guides/calendrier-conservation-dua-sort-final)." },
           ],
         },
         {
           type: "note",
-          text: "Plusieurs de ces règles sont d'ordre public, notamment celles sur le renouvellement (art. 123 à 127) et sur la résiliation (art. 133) : le contrat ne peut pas les écarter (art. 134).",
+          text: "Méfiez-vous des promesses de conformité automatique. Un outil vous aide à appliquer vos règles ; il ne remplace pas la décision de votre responsable des archives ni l'avis de votre service juridique.",
         },
       ],
     },
     {
-      id: "etapes",
-      title: "De la négociation à l'enregistrement : les étapes",
+      id: "evaluer-sur-vos-documents",
+      title: "Évaluer l'outil sur vos propres documents",
       blocks: [
+        {
+          type: "p",
+          text: "Une démonstration sur des données de démonstration ne prouve rien. Demandez à tester avec vos documents réels, y compris les plus difficiles : scans de mauvaise qualité, documents sensibles, dossiers volumineux.",
+        },
         {
           type: "ol",
           items: [
-            { title: "Identifier les parties et les locaux", text: "bailleur, preneur, adresse, usage prévu." },
-            { title: "Fixer les conditions", text: "durée, loyer et révision, dépôt de garantie, répartition des réparations, sous-location et cession." },
-            { title: "Rédiger un écrit", text: "la convention peut être « écrite ou non » (art. 103), mais l'écrit reste le meilleur moyen de prouver la durée, le loyer et la destination des locaux." },
-            { title: "Faire valider le contrat", text: "par un avocat ou un notaire, avant la signature." },
-            { title: "Signer et remettre un exemplaire à chaque partie", text: "puis constater l'état des lieux d'entrée (voir le [guide du logiciel d'état des lieux](/guides/logiciel-etat-des-lieux-comparatif))." },
-            { title: "Enregistrer le contrat", text: "les articles 101 à 134 ne traitent pas de l'enregistrement fiscal. En pratique, en Côte d'Ivoire, le bail est généralement enregistré auprès des services des impôts : renseignez-vous sur les droits et délais." },
-            { title: "Suivre les échéances", text: "notez les dates de renouvellement et de congé dès la signature." },
+            "Choisissez un échantillon représentatif de vos documents, avec au moins un cas compliqué par type.",
+            "Faites-le charger par un agent qui n'a pas participé au choix, sans aide du fournisseur.",
+            "Mesurez ce qui se passe : combien de temps prend l'indexation, combien de champs faut-il corriger, la recherche retrouve-t-elle les documents ?",
+            "Testez les droits : un utilisateur sans droit voit-il vraiment moins ?",
+            "Demandez comment se déroulerait la reprise de vos documents existants et qui s'en charge.",
           ],
         },
       ],
     },
     {
-      id: "modele-pdf",
-      title: "Le modèle de contrat de bail commercial OHADA en PDF",
+      id: "erreurs-courantes",
+      title: "Les erreurs courantes",
       blocks: [
         {
-          type: "p",
-          text: "Ce guide explique la règle ; le document se génère sur la page dédiée. Notre [modèle de contrat de bail commercial OHADA](/outils/bail-commercial) est gratuit, sans inscription : vous renseignez les parties, le local, le loyer et les clauses, vérifiez l'aperçu, puis téléchargez le PDF. Rien n'est enregistré, le document est produit dans votre navigateur.",
+          type: "ul",
+          items: [
+            { title: "Choisir sur l'interface seule.", text: "Une belle démonstration cache parfois un paramétrage lourd. Regardez qui configure le plan de classement et les champs." },
+            { title: "Oublier le courrier.", text: "Si l'essentiel de vos flux passe par le courrier arrivée et départ, vérifiez que l'outil le traite, ou qu'un module dédié existe. Voir notre guide sur le [circuit du courrier](/guides/organiser-le-bureau-d-ordre-courrier)." },
+            { title: "Négliger la conduite du changement.", text: "Le meilleur outil échoue si personne n'est formé ni responsable du classement." },
+            { title: "Comparer des prix sans comparer le périmètre.", text: "Vérifiez ce qui est inclus avant de comparer. Pour DocuPro, la page [Tarifs](/tarifs) donne les conditions." },
+            { title: "Reprendre un désordre tel quel.", text: "Numériser un classement confus ne le rend pas clair. Profitez de la migration pour remettre de l'ordre." },
+          ],
         },
         {
           type: "p",
-          text: "Les agences qui gèrent des locaux professionnels peuvent aussi produire leurs baux depuis leurs propres modèles Word : voir la [génération de baux et quittances](/wiki/communication-et-documents/generation-baux-quittances), où le bail commercial s'applique à un bureau, une boutique ou un entrepôt.",
+          text: "Si vous hésitez entre une GED et des dossiers partagés sur un serveur, la page [GED ou dossiers partagés et tableurs](/ged-vs-dossiers-partages-excel) pose les différences utiles.",
         },
       ],
     },
   ],
-  sources: {
-    title: "Sources consultées",
-    items: [
-      { label: "Page de l'Acte uniforme sur le droit commercial général, ohada.org", url: OHADA_PAGE },
-      { label: "Texte intégral de l'Acte uniforme du 15 décembre 2010 (FAOLEX)", url: OHADA_TEXT },
-      { label: "Portail eRegulations Côte d'Ivoire : procédure d'enregistrement", url: REGISTRATION_PROCEDURE },
-    ],
-  },
-  disclaimer:
-    "Ce guide est fourni à titre d'information et ne remplace pas un conseil juridique. Faites valider votre contrat par un avocat ou un notaire avant de le signer.",
   faq: [
     {
-      q: "Le bail commercial doit-il être écrit ?",
-      a: "L'Acte uniforme OHADA reconnaît un bail conclu par une convention « écrite ou non » (art. 103). Mais à défaut d'écrit ou de terme fixé, il est réputé conclu pour une durée indéterminée (art. 104). Un écrit signé reste donc fortement conseillé.",
+      q: "Quelle différence entre une GED et un SAE ?",
+      a: "Une GED gère les documents au quotidien : dépôt, classement, recherche, droits. Un système d'archivage électronique (SAE) ajoute la conservation dans la durée : règles de conservation, sort final, intégrité. DocuPro réunit les deux dans une seule interface.",
     },
     {
-      q: "Quelle est la durée d'un bail commercial OHADA ?",
-      a: "Les parties fixent librement la durée, déterminée ou indéterminée. Le preneur qui a exploité l'activité prévue pendant au moins deux ans a droit au renouvellement ; en cas de renouvellement, le bail est conclu pour trois ans au minimum.",
+      q: "Faut-il numériser tous les anciens documents avant de commencer ?",
+      a: "Non. On commence en général par un périmètre limité, un service ou quelques types de document, puis on étend. Cela permet de valider le classement avant de numériser en masse.",
     },
     {
-      q: "Le preneur peut-il sous-louer ou céder le bail ?",
-      a: "Sauf stipulation contraire du bail, toute sous-location est interdite (art. 121). La cession est possible : elle doit être signifiée ou notifiée au bailleur, et son accord est requis, sauf si le preneur cède le bail avec la totalité des éléments qui permettent l'activité (art. 118 à 120).",
+      q: "Combien de temps faut-il pour évaluer une GED sérieusement ?",
+      a: "Le temps d'un essai sur vos documents réels, avec les agents qui s'en serviront. Une évaluation sur de simples captures d'écran ne suffit pas. Prévoyez un échantillon varié et une grille de critères commune à tous les participants.",
     },
     {
-      q: "Faut-il enregistrer le bail commercial ?",
-      a: "Les articles 101 à 134 ne traitent pas de l'enregistrement fiscal. En pratique, en Côte d'Ivoire, le bail est généralement enregistré auprès des services des impôts. Vérifiez les droits et les délais auprès de l'administration fiscale ou de votre avocat ou notaire.",
+      q: "Une GED doit-elle être installée sur nos serveurs ?",
+      a: "Cela dépend de votre contexte. DocuPro s'utilise dans un navigateur web. Pour connaître les options de déploiement et les conditions, [contactez-nous](/contact).",
     },
     {
-      q: "Où trouver un modèle de bail commercial OHADA en PDF ?",
-      a: "Sur la page du [modèle de contrat de bail commercial OHADA](/outils/bail-commercial) : il est gratuit et se télécharge en PDF. Il est fourni à titre indicatif et doit être validé par un avocat ou un notaire.",
+      q: "Qui doit participer au choix ?",
+      a: "Au minimum un représentant des utilisateurs quotidiens, le responsable des archives ou du classement, la direction informatique et un décideur. Les agents qui numérisent et indexent doivent être associés dès l'essai.",
     },
   ],
-  related: ["logiciel-etat-des-lieux-comparatif", "crm-immobilier-bonnes-pratiques"],
+  related: ["plan-de-classement-et-metadonnees", "numeriser-par-lot-qr-bonnes-pratiques"],
   productLinks: [
-    { label: "Modèle de bail commercial OHADA (PDF)", href: "/outils/bail-commercial", text: "Générez et téléchargez le contrat, gratuitement et sans inscription." },
-    { label: "Modèle de bail d'habitation", href: "/outils/bail-habitation", text: "Pour louer un logement plutôt qu'un local professionnel." },
-    { label: "Gestion locative en Côte d'Ivoire", href: "/gestion-locative-cote-divoire", text: "Baux, échéances, cautions et quittances dans une seule application." },
+    { label: "Logiciel GED et SAE", href: "/logiciel-ged-sae", text: "Une vue d'ensemble de DocuPro : Docu-Archives et Docu-Courriers dans une seule interface." },
+    { label: "GED ou dossiers partagés", href: "/ged-vs-dossiers-partages-excel", text: "Les limites des dossiers partagés et des tableurs, et ce que change une GED." },
+    { label: "Tarifs", href: "/tarifs", text: "Les conditions et le périmètre inclus, pour comparer sur des bases claires." },
   ],
   cta: {
-    title: "Suivez vos baux et vos échéances au même endroit",
-    text: "Une démonstration de 30 minutes, sans engagement, pour voir comment ImmoTopia range vos baux, vos loyers et vos documents.",
+    title: "Testez DocuPro sur vos propres documents",
+    text: "Parlez-nous de votre besoin : nous vous montrons comment DocuPro répond à vos critères. [Contactez-nous](/contact).",
   },
 };
 
-/* ------------------------------------------------------------------ Article 4 : relances */
+/* ------------------------------------------------------------------ Article 2 : plan de classement et métadonnées */
 
-const relances: Guide = {
-  slug: "crm-immobilier-relances",
-  metaTitle: "Relances en CRM immobilier : fréquence, messages, WhatsApp",
+const planClassement: Guide = {
+  slug: "plan-de-classement-et-metadonnees",
+  metaTitle: "Plan de classement et métadonnées : méthode pas à pas",
   metaDescription:
-    "Quand et comment relancer un prospect immobilier : repères de fréquence, trois modèles de message, bon usage de WhatsApp et de l'e-mail dans un CRM.",
-  h1: "Relances en CRM immobilier : fréquence, messages, WhatsApp",
-  eyebrow: "Guide CRM immobilier",
-  summary: "Quand relancer, quoi écrire, quel canal choisir : des repères simples pour ne perdre aucun prospect.",
+    "Construisez un plan de classement clair : arbre, dossiers, types de document, métadonnées par type et listes de valeurs. Méthode, exemples et erreurs à éviter.",
+  h1: "Construire un plan de classement et des métadonnées",
+  eyebrow: "Guide classement",
+  summary:
+    "Arbre de classement, dossiers, types de document, métadonnées par type et listes de valeurs : une méthode simple pour que chaque document se retrouve.",
   intro:
-    "Un prospect qui n'est pas relancé est un prospect perdu, et la plupart des relances oubliées ne sont pas des refus : ce sont des rappels qui n'avaient pas de date. Voici des repères pour fixer le rythme, écrire des messages courts, bien utiliser WhatsApp et l'e-mail, et garder la trace de chaque échange dans votre CRM. Ces repères sont à adapter à votre marché : ce ne sont pas des statistiques.",
-  published: "2026-10-13",
-  updated: "2026-10-13",
+    "Un plan de classement bien pensé rend la GED évidente pour tous ; un plan mal pensé la rend pénible, quel que soit l'outil. Le travail se fait en trois temps : organiser l'arbre, définir les types de document, puis décrire chaque type par quelques métadonnées. Ce guide vous donne la méthode, des exemples et les erreurs à éviter. Il s'applique à toute organisation, et il se prolonge dans DocuPro, où le paramétrage de [Docu-Archives](/logiciel-ged-sae) reprend ces notions.",
+  published: "2026-12-21",
+  updated: "2026-12-21",
   sections: [
     {
-      id: "frequence",
-      title: "À quelle fréquence relancer ?",
+      id: "distinguer-les-notions",
+      title: "Distinguer plan de classement, dossiers, types et métadonnées",
       blocks: [
-        { type: "p", text: "Le bon rythme dépend de la maturité du projet. Une règle simple : relancez d'autant plus vite que le prospect est proche de décider." },
+        {
+          type: "p",
+          text: "Quatre notions se confondent souvent. Les séparer est la première étape, car chacune répond à une question différente.",
+        },
         {
           type: "table",
-          caption: "Repères de fréquence de relance selon l'étape de l'affaire",
-          head: ["Situation", "Repère de relance", "Canal conseillé"],
+          caption: "Les quatre notions du classement",
+          head: ["Notion", "Question à laquelle elle répond", "Exemple"],
           rows: [
-            ["Après une visite", "Dans les jours qui suivent, tant que le souvenir est frais", "Appel ou message WhatsApp"],
-            ["Négociation en cours", "Plusieurs fois par semaine si le dossier avance", "Appel, puis récapitulatif par e-mail"],
-            ["Projet encore flou", "Une fois par semaine ou toutes les deux semaines", "Message court, une proposition de bien"],
-            ["Prospect silencieux", "Une dernière relance, puis clôture avec un motif", "Message WhatsApp ou e-mail"],
+            ["Plan de classement", "À quelle fonction ou activité se rattache le document ?", "Ressources humaines, Finances, Marchés"],
+            ["Dossier", "À quelle affaire, personne ou période appartient-il ?", "Dossier d'un agent, marché d'une année"],
+            ["Type de document", "De quelle nature est-il ?", "Contrat, facture, procès-verbal, note"],
+            ["Métadonnées", "Quelles informations le décrivent et permettent de le retrouver ?", "Date, numéro, fournisseur, objet"],
           ],
-        },
-      ],
-    },
-    {
-      id: "messages",
-      title: "Trois messages courts à adapter",
-      blocks: [
-        {
-          type: "ul",
-          items: [
-            { title: "Après une visite", text: "« Bonjour, merci pour votre visite de ce matin. Avez-vous des questions sur le bien ? Je peux vous envoyer le détail des conditions. »" },
-            { title: "Proposition d'un bien", text: "« Bonjour, un bien correspond à votre recherche (zone, budget, nombre de pièces). Souhaitez-vous le visiter cette semaine ? »" },
-            { title: "Dernière relance", text: "« Bonjour, je n'ai pas eu de retour : votre projet est-il toujours d'actualité ? Dites-moi simplement oui ou non, je clôture sinon votre dossier. »" },
-          ],
-        },
-        { type: "p", text: "Un bon message tient en deux ou trois phrases, rappelle le contexte et pose une seule question." },
-      ],
-    },
-    {
-      id: "whatsapp-ou-email",
-      title: "WhatsApp ou e-mail ?",
-      blocks: [
-        {
-          type: "ul",
-          items: [
-            { title: "WhatsApp", text: "rapide et lu vite, idéal pour confirmer une visite ou envoyer une photo. N'écrivez qu'aux contacts qui ont donné leur accord, et évitez les heures tardives." },
-            { title: "E-mail", text: "mieux adapté à un récapitulatif, un document ou une offre détaillée." },
-            { title: "Appel", text: "pour qualifier un projet ou débloquer une négociation." },
-          ],
-        },
-      ],
-    },
-    {
-      id: "dans-le-crm",
-      title: "Garder la trace dans le CRM",
-      blocks: [
-        {
-          type: "p",
-          text: "Dans ImmoTopia, chaque échange s'enregistre comme une [activité](/wiki/crm-et-ventes/affaires-et-activites) (appel, e-mail, WhatsApp, visite, réunion, note ou tâche) avec la date de la prochaine relance. Cette date apparaît dans le [calendrier CRM](/wiki/crm-et-ventes/calendrier-et-tableau-de-bord-crm), peut être reprogrammée ou marquée comme faite, et les relances en retard remontent dans le tableau de bord.",
         },
         {
           type: "p",
-          text: "Une partie des notifications automatiques du CRM peut aussi partir par e-mail et par WhatsApp, à condition que le service WhatsApp soit configuré pour votre agence et que le contact ait donné son accord : voir les [notifications e-mail et WhatsApp](/wiki/communication-et-documents/notifications-email-whatsapp). Pour choisir l'outil, lisez le guide [Comment choisir son CRM immobilier](/guides/crm-immobilier-bonnes-pratiques).",
+          text: "Dans DocuPro, le plan de classement et les dossiers sont deux arbres distincts, et les types de document portent les métadonnées. Un même document peut donc être situé par fonction (plan), par affaire (dossier) et décrit par son type.",
         },
       ],
     },
-  ],
-  faq: [
     {
-      q: "Combien de relances avant d'abandonner un prospect ?",
-      a: "Il n'y a pas de chiffre universel. Fixez une règle d'équipe (par exemple une série de relances espacées, puis une dernière relance claire) et clôturez l'affaire avec un motif plutôt que de la laisser ouverte.",
-    },
-    {
-      q: "Peut-on relancer par WhatsApp tous les contacts ?",
-      a: "Non : n'écrivez par WhatsApp qu'aux contacts qui ont donné leur accord. Dans ImmoTopia, les messages WhatsApp ne partent qu'aux contacts qui ont donné leur accord.",
-    },
-    {
-      q: "Comment ne plus oublier une relance ?",
-      a: "En fixant la date de la prochaine action à la fin de chaque échange. Dans ImmoTopia, elle apparaît dans le calendrier CRM, et les relances en retard sont signalées dans le tableau de bord.",
-    },
-  ],
-  related: ["crm-immobilier-bonnes-pratiques"],
-  productLinks: [
-    { label: "Logiciel CRM immobilier", href: "/crm-immobilier-cote-divoire", text: "Contacts, pipeline, visites, mandats, offres et relances." },
-    { label: "Wiki CRM et ventes", href: "/wiki/crm-et-ventes", text: "Chaque fonction du CRM, action par action." },
-  ],
-  cta: {
-    title: "Voyez les relances d'ImmoTopia sur vos propres dossiers",
-    text: "Une démonstration de 30 minutes, sans engagement, pour programmer, suivre et rattraper vos relances.",
-  },
-};
-
-/* ------------------------------------------------------------------ Article 5 : fonds de roulement */
-
-const fondsDeRoulement: Guide = {
-  slug: "fonds-de-roulement-copropriete",
-  metaTitle: "Fonds de roulement en copropriété : définition, montant",
-  metaDescription:
-    "Fonds de roulement en copropriété : définition, différence avec le fonds de travaux, repères de calcul, comptabilisation et suivi dans un logiciel de syndic.",
-  h1: "Fonds de roulement en copropriété : définition et montant",
-  eyebrow: "Guide syndic de copropriété",
-  summary: "Définition, différence avec le fonds de réserve ou de travaux, repères de calcul, comptabilisation et suivi dans ImmoTopia.",
-  intro:
-    "Le fonds de roulement est l'avance de trésorerie qui permet à une copropriété de payer ses dépenses courantes en attendant l'encaissement des appels de charges. Ce guide explique ce qu'il est, en quoi il diffère d'un fonds de réserve ou de travaux, comment réfléchir à son montant, comment l'inscrire dans la comptabilité de la copropriété et comment le suivre dans un logiciel. Il ne cite aucune règle légale : les conditions de constitution et d'usage dépendent du règlement de copropriété et de la réglementation applicable, à vérifier avec votre conseil juridique.",
-  published: "2026-11-04",
-  updated: "2026-11-04",
-  sections: [
-    {
-      id: "reponse-en-3-lignes",
-      title: "La réponse en 3 lignes",
+      id: "construire-larbre",
+      title: "Construire l'arbre de classement",
       blocks: [
+        {
+          type: "p",
+          text: "Un bon arbre reflète les activités de l'organisation, pas son organigramme. Les services changent de nom ; les activités durent.",
+        },
+        {
+          type: "ol",
+          items: [
+            { title: "Listez les activités.", text: "Partez des missions de l'organisation : gérer le personnel, acheter, budgéter, communiquer, produire. Ce sont vos branches principales." },
+            { title: "Limitez la profondeur.", text: "Trois niveaux suffisent souvent. Au-delà, on se perd et on hésite entre deux branches voisines." },
+            { title: "Évitez les rubriques « Divers ».", text: "Un document sans place claire révèle une branche manquante ; ne le cachez pas dans un fourre-tout." },
+            { title: "Nommez de façon stable.", text: "Des libellés courts, au singulier ou au pluriel de façon cohérente, sans abréviation que seuls les anciens comprennent." },
+            { title: "Faites relire.", text: "Soumettez l'arbre à des agents de plusieurs services : s'ils hésitent sur où ranger un document, corrigez." },
+          ],
+        },
         {
           type: "note",
-          text: "Le fonds de roulement est une avance de trésorerie constituée par les copropriétaires pour payer les dépenses courantes avant l'encaissement des charges. Il se distingue d'un fonds de réserve ou de travaux, mis de côté pour des dépenses futures. Il se suit comme un fonds propre à la copropriété, avec son solde, ses opérations et ses écritures.",
+          text: "Règle pratique : si deux personnes rangent le même document à deux endroits différents, l'arbre est ambigu. Précisez le libellé ou fusionnez les branches.",
         },
       ],
     },
     {
-      id: "definition",
-      title: "Définition du fonds de roulement de copropriété",
+      id: "dossiers-et-types",
+      title: "Dossiers et types de document",
       blocks: [
         {
           type: "p",
-          text: "Le fonds de roulement est une avance de trésorerie constituée par les copropriétaires. Il sert à régler les dépenses courantes de la copropriété pendant que les appels de charges ne sont pas encore payés. Sans lui, un retard de paiement de quelques copropriétaires peut retarder le règlement des fournisseurs.",
+          text: "Les dossiers regroupent les documents d'une même affaire, d'une même personne ou d'une même période. Ils forment eux aussi un arbre, qui peut suivre vos usages : par service, puis par année, puis par affaire.",
         },
+        { type: "h3", text: "Définir les types de document" },
         {
           type: "p",
-          text: "Ses conditions de constitution, d'usage et de restitution dépendent du règlement de copropriété et de la réglementation applicable : vérifiez-les avec votre syndic ou votre conseil juridique. Pour le détail fonction par fonction, voyez la page du wiki [Fonds de roulement et fonds travaux de copropriété](/wiki/syndic-copropriete/fonds-de-copropriete).",
-        },
-      ],
-    },
-    {
-      id: "difference",
-      title: "Différence avec le fonds de réserve ou de travaux",
-      blocks: [
-        { type: "p", text: "Les deux fonds se confondent souvent, alors que leur rôle n'est pas le même." },
-        {
-          type: "table",
-          caption: "Fonds de roulement et fonds de réserve ou de travaux",
-          head: ["", "Fonds de roulement", "Fonds de réserve ou de travaux"],
-          rows: [
-            ["Rôle", "Avance de trésorerie pour les dépenses courantes", "Réserve mise de côté pour financer des travaux futurs"],
-            ["Usage", "Payer les fournisseurs en attendant l'encaissement des charges", "Financer des travaux, une fois décidés"],
-            ["Suivi dans ImmoTopia", "Un fonds distinct, avec son solde et son journal", "Un autre fonds distinct, avec son solde et son journal"],
-          ],
-        },
-      ],
-    },
-    {
-      id: "calcul",
-      title: "Comment déterminer le montant",
-      blocks: [
-        {
-          type: "p",
-          text: "Il n'existe pas de montant universel : nous n'en donnons donc pas. Le montant et sa répartition dépendent du règlement de copropriété et des décisions de l'assemblée générale. Pour préparer cette décision, quelques points de départ :",
-        },
-        {
-          type: "ol",
-          items: [
-            { title: "Partez du budget prévisionnel.", text: "Les dépenses courantes prévues sur l'exercice indiquent l'ordre de grandeur des sommes à avancer. Voir [Budget prévisionnel de copropriété](/wiki/syndic-copropriete/budget-previsionnel)." },
-            { title: "Regardez le rythme des appels.", text: "Plus l'écart est long entre une dépense et l'encaissement des charges, plus l'avance nécessaire est importante." },
-            { title: "Tenez compte des retards.", text: "Les impayés habituels de la copropriété pèsent sur la trésorerie : la synthèse financière les fait apparaître." },
-            { title: "Répartissez selon la clé de la copropriété.", text: "La part de chaque lot suit la répartition prévue par le règlement de copropriété, à confirmer avec votre syndic ou votre conseil juridique." },
-          ],
-        },
-      ],
-    },
-    {
-      id: "comptabilisation",
-      title: "Comptabilisation dans le plan comptable de la copropriété",
-      blocks: [
-        {
-          type: "p",
-          text: "Chaque copropriété tient sa propre comptabilité en partie double : plan comptable, journaux, écritures équilibrées (total des débits égal au total des crédits), balance et grand livre. Le fonds de roulement s'y inscrit comme toute opération : une écriture dans un journal, sur des comptes du plan comptable de la copropriété.",
-        },
-        {
-          type: "p",
-          text: "Le choix des comptes et leur numérotation dépendent du plan comptable retenu pour la copropriété : ce guide n'impose pas de numéros de compte. Dans ImmoTopia, vous créez le compte voulu avec son numéro, son intitulé, sa classe et son type, éventuellement rattaché à un compte parent, puis vous saisissez l'écriture et la verrouillez une fois validée. Voir [Comptabilité de copropriété : plan comptable, journaux et grand livre](/wiki/syndic-copropriete/comptabilite-copropriete).",
-        },
-      ],
-    },
-    {
-      id: "immotopia",
-      title: "Gérer le fonds de roulement dans ImmoTopia",
-      blocks: [
-        {
-          type: "p",
-          text: "Dans le module syndic, vous ouvrez le fonds de roulement comme n'importe quel fonds de la copropriété, avec son solde de départ et sa devise (FCFA par défaut). Ensuite :",
+          text: "Un type de document est une catégorie homogène : mêmes informations à saisir, mêmes droits, mêmes règles de conservation. Si deux documents n'ont pas les mêmes besoins, ce sont deux types.",
         },
         {
           type: "ul",
           items: [
-            "vous le créditez ou le débitez avec un motif obligatoire, et vous saisissez les dépenses qu'il règle ;",
-            "chaque opération est inscrite à son journal et tracée dans le journal d'audit ;",
-            "son solde figure dans la synthèse financière, à côté du total appelé, du total payé, du restant dû et des retards ;",
-            "un poste du budget prévisionnel peut l'alimenter : le fonds reçoit alors sa part de chaque paiement de charges.",
+            "Un type par nature de document (facture, contrat, procès-verbal), pas par service.",
+            "Un nombre raisonnable : commencez par les types les plus fréquents et ajoutez les autres plus tard.",
+            "Un nom que les agents reconnaissent dans le langage de leur métier.",
+            "Un rattachement par défaut au plan de classement et au dossier, pour éviter la saisie répétitive.",
           ],
         },
         {
           type: "p",
-          text: "Découvrez le [logiciel de syndic de copropriété](/logiciel-syndic-copropriete-cote-divoire) d'ImmoTopia.",
+          text: "Dans DocuPro, le paramétrage du type préremplit le type de document, le dossier, le plan de classement et la confidentialité lors d'une acquisition ; l'agent peut les modifier si besoin. Choisir ces valeurs par défaut est donc un vrai gain de temps pour tout le monde.",
+        },
+      ],
+    },
+    {
+      id: "metadonnees-par-type",
+      title: "Choisir les métadonnées de chaque type",
+      blocks: [
+        {
+          type: "p",
+          text: "Les métadonnées sont les champs qui décrivent un document. Trop peu, et on ne retrouve rien ; trop, et personne ne les remplit. Demandez-vous pour chaque champ : sert-il à retrouver, à filtrer ou à prouver quelque chose ?",
+        },
+        {
+          type: "table",
+          caption: "Les formats de métadonnées disponibles dans DocuPro",
+          head: ["Format", "Usage typique", "Exemple"],
+          rows: [
+            ["Texte", "Information courte et libre", "Nom du fournisseur"],
+            ["Nombre entier", "Quantité ou numéro", "Nombre de pièces"],
+            ["Date", "Date d'un acte ou d'un événement", "Date de signature"],
+            ["Texte long", "Description détaillée", "Objet du marché"],
+            ["Oui / non", "Information binaire", "Original conservé"],
+            ["Liste de valeurs", "Choix parmi des valeurs fixes", "Statut du dossier"],
+          ],
+        },
+        {
+          type: "h3",
+          text: "Un exemple pour un type « Contrat »",
+        },
+        {
+          type: "ul",
+          items: [
+            { title: "Référence du contrat", text: "texte, pour retrouver le document par son numéro." },
+            { title: "Cocontractant", text: "texte, pour filtrer par partenaire." },
+            { title: "Date de signature", text: "date, pour trier et délimiter une période." },
+            { title: "Objet", text: "texte long, pour décrire le contenu." },
+            { title: "Statut", text: "liste de valeurs (en cours, terminé, résilié), pour éviter les variantes d'orthographe." },
+          ],
+        },
+        {
+          type: "p",
+          text: "Dans DocuPro, les champs d'indexation sont générés selon le type de document choisi : l'agent ne voit que ceux qui concernent le document en cours. Les métadonnées nourrissent aussi les filtres de la [recherche plein texte](/ocr-recherche-plein-texte).",
+        },
+      ],
+    },
+    {
+      id: "listes-de-valeurs",
+      title: "Utiliser les listes de valeurs",
+      blocks: [
+        {
+          type: "p",
+          text: "Dès qu'un champ ne peut prendre qu'un petit nombre de valeurs, préférez une liste à un texte libre. La saisie est plus rapide et les résultats de recherche plus fiables.",
+        },
+        {
+          type: "ul",
+          items: [
+            "Un texte libre produit « En cours », « en cours », « encours » : trois valeurs pour un même état. Une liste n'en offre qu'une.",
+            "Rédigez des valeurs mutuellement exclusives : une personne doit pouvoir choisir sans hésiter.",
+            "Prévoyez une valeur pour le cas « non applicable » plutôt que de laisser le champ vide.",
+            "Gardez la liste courte. Si elle dépasse la vingtaine de lignes, c'est peut-être un type de document ou un dossier qu'il fallait créer.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "erreurs-et-evolution",
+      title: "Erreurs courantes et évolution du plan",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            { title: "Copier l'organigramme.", text: "Après une réorganisation, le plan devient faux. Suivez les activités." },
+            { title: "Multiplier les champs obligatoires.", text: "Chaque champ obligatoire ralentit l'indexation. Gardez le strict nécessaire." },
+            { title: "Créer des types trop proches.", text: "Deux types qui ne diffèrent que par le nom compliquent la recherche sans rien apporter." },
+            { title: "Ne pas documenter.", text: "Rédigez une page qui explique l'arbre, les types et les champs. Les nouveaux arrivants vous remercieront." },
+            { title: "Ne pas prévoir de responsable.", text: "Désignez une personne qui valide toute création de branche, de type ou de champ." },
+          ],
+        },
+        {
+          type: "p",
+          text: "Un plan vit. Revoyez-le périodiquement avec les utilisateurs, ajoutez ce qui manque et retirez ce qui ne sert pas. Associez dès le départ les règles de conservation à chaque type, comme l'explique notre guide sur les [règles de conservation](/guides/calendrier-conservation-dua-sort-final). Pour la numérisation de vos documents existants, voyez le guide sur la [numérisation par lot](/guides/numeriser-par-lot-qr-bonnes-pratiques).",
         },
       ],
     },
   ],
   faq: [
     {
-      q: "Qu'est-ce que le fonds de roulement d'une copropriété ?",
-      a: "C'est une avance de trésorerie constituée par les copropriétaires, qui permet de payer les dépenses courantes en attendant que les appels de charges soient encaissés.",
+      q: "Par où commencer pour un plan de classement ?",
+      a: "Par les activités de l'organisation et les documents les plus utilisés. Dressez la liste des types de document fréquents, rattachez-les à des branches, puis faites valider par quelques utilisateurs avant de paramétrer.",
     },
     {
-      q: "Quelle différence entre fonds de roulement et fonds de travaux ?",
-      a: "Le fonds de roulement est une avance de trésorerie pour les dépenses courantes. Le fonds de travaux est une réserve mise de côté pour financer des travaux futurs. Dans ImmoTopia, chacun est un fonds distinct, avec son propre solde et son propre journal.",
+      q: "Peut-on modifier le plan après avoir commencé à classer ?",
+      a: "Oui, un plan évolue. Mieux vaut cependant stabiliser les branches principales avant la numérisation en masse, car déplacer un grand nombre de documents demande du temps.",
     },
     {
-      q: "Quel montant fixer pour le fonds de roulement ?",
-      a: "Il n'y a pas de montant universel : il dépend du règlement de copropriété et des décisions de l'assemblée générale. Le budget prévisionnel et le rythme des appels de charges aident à préparer cette décision.",
+      q: "Combien de métadonnées faut-il par type ?",
+      a: "Le moins possible : celles qui servent à retrouver ou à filtrer les documents. Quelques champs bien choisis valent mieux qu'une longue liste que personne ne remplit.",
     },
     {
-      q: "Comment comptabiliser le fonds de roulement ?",
-      a: "Par une écriture équilibrée dans un journal de la copropriété, sur des comptes de son plan comptable. Les comptes à utiliser dépendent du plan retenu : à définir avec votre expert-comptable ou votre syndic.",
+      q: "Quelle différence entre un dossier et un type de document ?",
+      a: "Le dossier regroupe des documents autour d'une affaire, d'une personne ou d'une période. Le type décrit la nature du document (contrat, facture) et fixe ses champs, ses droits et sa règle de conservation.",
+    },
+    {
+      q: "Les types de document sont-ils liés aux droits d'accès ?",
+      a: "Oui. Dans DocuPro, les droits peuvent être donnés par type de document, par utilisateur ou par rôle. Bien définir les types facilite donc aussi la gestion des accès.",
+    },
+  ],
+  related: ["choisir-une-ged-criteres", "numeriser-par-lot-qr-bonnes-pratiques"],
+  productLinks: [
+    { label: "Logiciel GED et SAE", href: "/logiciel-ged-sae", text: "Le paramétrage du plan de classement, des dossiers et des types dans Docu-Archives." },
+    { label: "OCR et recherche plein texte", href: "/ocr-recherche-plein-texte", text: "Comment les métadonnées et le texte des documents servent à retrouver l'information." },
+    { label: "Questions fréquentes", href: "/faq", text: "Les réponses aux questions les plus posées sur DocuPro." },
+  ],
+  cta: {
+    title: "Mettez votre plan de classement en pratique",
+    text: "Présentez-nous votre organisation : nous vous montrons comment la paramétrer dans DocuPro. Consultez aussi les [Tarifs](/tarifs) ou [contactez-nous](/contact).",
+  },
+};
+
+/* ------------------------------------------------------------------ Article 3 : numérisation par lot avec QR */
+
+const numerisationQr: Guide = {
+  slug: "numeriser-par-lot-qr-bonnes-pratiques",
+  metaTitle: "Numériser par lot avec intercalaires QR : bonnes pratiques",
+  metaDescription:
+    "Préparer, numériser, passer en OCR, indexer et valider un lot avec des intercalaires QR : étapes, contrôles et erreurs courantes à éviter.",
+  h1: "Numériser par lot avec intercalaires QR : de la préparation à la validation",
+  eyebrow: "Guide numérisation",
+  summary:
+    "Les bonnes pratiques pour numériser un lot avec des intercalaires QR : préparation du papier, scan, OCR, indexation et validation.",
+  intro:
+    "Numériser des documents un par un est lent et source d'erreurs. Le traitement par lot avec des feuilles intercalaires à QR code permet de scanner une pile entière d'un seul geste, puis de laisser l'application découper et reconnaître le contenu. La qualité du résultat dépend surtout de la préparation en amont. Ce guide suit le déroulement complet : préparer, numériser, laisser passer l'OCR, indexer et valider. Pour la présentation de la fonction, voyez la page [numérisation par intercalaires QR](/numerisation-par-qr-intercalaires).",
+  published: "2026-12-21",
+  updated: "2026-12-21",
+  sections: [
+    {
+      id: "comprendre-le-principe",
+      title: "Comprendre le principe",
+      blocks: [
+        {
+          type: "p",
+          text: "Dans Docu-Archives, vous générez des feuilles A4 portant un QR code. Chaque feuille correspond à un élément : un type de document, une entrée du plan de classement, un dossier ou une géolocalisation. Un séparateur vierge est aussi possible. Les feuilles sont produites sous forme de PDF, à imprimer.",
+        },
+        {
+          type: "p",
+          text: "Vous glissez ces intercalaires dans la pile de documents papier, puis vous numérisez le tout en un seul fichier. À l'envoi, l'application lit les QR codes, découpe le lot en documents distincts et lance la reconnaissance de texte (OCR). Le type, le dossier et le plan de classement portés par l'intercalaire servent de point de départ à l'indexation.",
+        },
+        {
+          type: "note",
+          text: "L'acquisition par lot propose deux modes : sans intercalaire, ou avec intercalaires. Le second est celui qui découpe automatiquement le lot à partir des QR codes.",
+        },
+      ],
+    },
+    {
+      id: "preparer-le-papier",
+      title: "Préparer les documents avant le scan",
+      blocks: [
+        {
+          type: "p",
+          text: "Une bonne préparation évite de nombreuses corrections après coup. C'est l'étape la plus négligée, et la plus rentable.",
+        },
+        {
+          type: "ol",
+          items: [
+            { title: "Triez par type et par dossier.", text: "Regroupez les documents de même nature : l'intercalaire d'un type s'applique alors à toute une série." },
+            { title: "Retirez les agrafes et les trombones.", text: "Ils bloquent le chargeur et abîment les feuilles." },
+            { title: "Dépliez, lissez, réparez.", text: "Les pages froissées ou déchirées passent mal et se lisent mal à l'OCR." },
+            { title: "Repérez les formats particuliers.", text: "Pages petites, papiers fins, recto verso, annexes : traitez-les à part ou signalez-les." },
+            { title: "Imprimez les intercalaires.", text: "Générez les feuilles utiles, imprimez-les sur du papier ordinaire et gardez-en un stock par type fréquent." },
+            { title: "Placez chaque intercalaire en tête de série.", text: "Vérifiez qu'il est bien orienté et que le QR code est propre et non plié." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "numeriser",
+      title: "Numériser avec un réglage constant",
+      blocks: [
+        {
+          type: "p",
+          text: "Choisissez un réglage et gardez-le pour tout un chantier. Une résolution suffisante pour que le texte reste lisible, un format PDF, et le mode couleur ou niveaux de gris selon l'usage. Évitez de changer de paramètres entre deux lots : les résultats de l'OCR deviennent imprévisibles.",
+        },
+        { type: "h3", text: "Deux manières d'envoyer les fichiers" },
+        {
+          type: "ul",
+          items: [
+            { title: "Téléversement.", text: "Vous déposez les PDF numérisés dans l'assistant d'acquisition. Les gros fichiers sont envoyés par tronçons." },
+            { title: "Agent de numérisation.", text: "Un service optionnel, installé sur le poste de scan, surveille un dossier et envoie les fichiers à l'application. Il convient aux numérisations répétées." },
+          ],
+        },
+        {
+          type: "p",
+          text: "Faites un petit lot d'essai avant de lancer la pile entière : trois ou quatre documents suffisent pour vérifier la lisibilité et la lecture des QR codes.",
+        },
+      ],
+    },
+    {
+      id: "assistant-et-ocr",
+      title: "Suivre l'assistant en quatre étapes",
+      blocks: [
+        {
+          type: "p",
+          text: "L'acquisition par lot se déroule en quatre étapes : destination, fichiers, traitement et indexation. À chacune correspond un contrôle simple.",
+        },
+        {
+          type: "table",
+          caption: "Les quatre étapes de l'acquisition par lot",
+          head: ["Étape", "Ce que vous faites", "Ce que vous contrôlez"],
+          rows: [
+            ["Destination", "Vous choisissez le mode (avec ou sans intercalaire) et la destination", "Que le mode correspond bien à la préparation du papier"],
+            ["Fichiers", "Vous téléversez les PDF numérisés", "Que tous les fichiers du lot sont présents et complets"],
+            ["Traitement", "L'application lit les QR codes, découpe le lot et lance l'OCR", "Que le nombre de documents obtenus correspond à ce que vous attendiez"],
+            ["Indexation", "Vous complétez et validez les champs de chaque document", "Que les champs sont exacts avant validation"],
+          ],
+        },
+        {
+          type: "p",
+          text: "Si le traitement d'un lot ne donne pas le résultat attendu, par exemple après un problème de scan corrigé, vous pouvez relancer le traitement. La reconnaissance du texte permet ensuite la [recherche plein texte](/ocr-recherche-plein-texte) dans le contenu des documents.",
+        },
+      ],
+    },
+    {
+      id: "indexer-et-valider",
+      title: "Indexer et valider",
+      blocks: [
+        {
+          type: "p",
+          text: "À l'étape d'indexation, l'écran affiche la visionneuse PDF et les champs de métadonnées générés selon le type de document. Le type, le dossier, le plan de classement et la confidentialité sont préremplis à partir du paramétrage du type ; vous pouvez les modifier.",
+        },
+        {
+          type: "ul",
+          items: [
+            { title: "Champs communs.", text: "Utilisez l'option « appliquer les champs communs à tous les documents » quand plusieurs documents partagent une même valeur, par exemple un service ou un dossier." },
+            { title: "Contrôle visuel.", text: "Comparez chaque champ avec le document affiché. L'OCR aide, il ne dispense pas de vérifier." },
+            { title: "Validation.", text: "Vous validez un document à la fois, ou tout le lot quand vous êtes sûr de vous." },
+          ],
+        },
+        {
+          type: "note",
+          text: "Validez par petits blocs au début. Une erreur de type ou de dossier se corrige plus facilement avant la validation de tout le lot.",
+        },
+      ],
+    },
+    {
+      id: "erreurs-courantes",
+      title: "Les erreurs courantes",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            { title: "Intercalaire plié ou mal imprimé.", text: "Le QR code n'est plus lu et deux documents se retrouvent fusionnés. Imprimez nets, remplacez les feuilles abîmées." },
+            { title: "Lot mélangé.", text: "Des types différents sans intercalaire entre eux sont rattachés au mauvais type. Un intercalaire par changement de type évite cette erreur." },
+            { title: "Scan de mauvaise qualité.", text: "Un texte flou ou une page de travers dégrade la reconnaissance et la recherche. Contrôlez les premières pages." },
+            { title: "Pas de lot d'essai.", text: "Découvrir un problème au dixième carton coûte cher. Testez petit." },
+            { title: "Valider sans lire.", text: "Une erreur validée se retrouve ensuite dans la recherche. Prenez le temps de relire les champs importants." },
+          ],
+        },
+        {
+          type: "p",
+          text: "Pensez à structurer le plan de classement avant de lancer la numérisation : notre guide sur le [plan de classement et les métadonnées](/guides/plan-de-classement-et-metadonnees) explique comment faire. Vous pouvez aussi [contactez-nous](/contact) pour cadrer un premier chantier de numérisation.",
+        },
+      ],
+    },
+  ],
+  faq: [
+    {
+      q: "Faut-il obligatoirement des intercalaires pour numériser par lot ?",
+      a: "Non. L'acquisition par lot offre deux modes : sans intercalaire ou avec intercalaires. Les intercalaires servent à découper automatiquement un lot et à préremplir l'indexation.",
+    },
+    {
+      q: "Que représente un intercalaire QR ?",
+      a: "Une feuille A4 générée par l'application, qui correspond à un élément : un type de document, un élément du plan de classement, un dossier ou une géolocalisation. Un séparateur vierge est aussi disponible.",
+    },
+    {
+      q: "Les gros fichiers posent-ils problème ?",
+      a: "Les PDF volumineux sont envoyés par tronçons, ce qui limite les échecs sur une connexion moyenne. Pour des numérisations régulières, l'agent de numérisation envoie les fichiers depuis le poste de scan.",
+    },
+    {
+      q: "L'OCR est-il fiable à cent pour cent ?",
+      a: "Non, aucune reconnaissance de texte ne l'est. La qualité du scan joue beaucoup. C'est pourquoi l'indexation comporte une étape de contrôle visuel avant validation.",
+    },
+    {
+      q: "Que faire si le traitement d'un lot échoue ou paraît incorrect ?",
+      a: "Vérifiez d'abord la qualité du scan et la présence des intercalaires. Vous pouvez ensuite relancer le traitement du lot depuis l'application.",
+    },
+  ],
+  related: ["plan-de-classement-et-metadonnees", "calendrier-conservation-dua-sort-final"],
+  productLinks: [
+    { label: "Numérisation par intercalaires QR", href: "/numerisation-par-qr-intercalaires", text: "La fonction en détail : feuilles QR, assistant en quatre étapes, agent de numérisation." },
+    { label: "OCR et recherche plein texte", href: "/ocr-recherche-plein-texte", text: "Retrouver un document par son contenu après la reconnaissance du texte." },
+    { label: "Tarifs", href: "/tarifs", text: "Les conditions pour équiper votre organisation." },
+  ],
+  cta: {
+    title: "Cadrez votre premier lot de numérisation",
+    text: "Décrivez-nous vos documents et votre poste de scan : nous vous montrons le déroulement dans DocuPro. [Contactez-nous](/contact).",
+  },
+};
+
+/* ------------------------------------------------------------------ Article 4 : règles de conservation */
+
+const conservation: Guide = {
+  slug: "calendrier-conservation-dua-sort-final",
+  metaTitle: "Règles de conservation : DUA, sort final et épuration",
+  metaDescription:
+    "Définir ses règles de conservation : durée d'utilité administrative (DUA), sort final, mode de destruction et épuration. Méthode et points de vigilance.",
+  h1: "Définir ses règles de conservation : DUA, sort final, destruction et épuration",
+  eyebrow: "Guide conservation",
+  summary:
+    "DUA, sort final, mode de destruction, épuration : comment définir des règles de conservation par type de document et les appliquer dans la durée.",
+  intro:
+    "Conserver tout, toujours, coûte de la place et expose des informations devenues inutiles ; détruire trop tôt peut priver l'organisation de pièces dont elle a encore besoin. Les règles de conservation fixent, pour chaque type de document, combien de temps on le garde et ce qu'il devient ensuite. Ce guide explique les notions, la démarche pour les définir et la façon de les appliquer. Les durées elles-mêmes relèvent de votre organisation, et non d'un outil.",
+  published: "2026-12-21",
+  updated: "2026-12-21",
+  sections: [
+    {
+      id: "notions",
+      title: "Les notions à connaître",
+      blocks: [
+        {
+          type: "p",
+          text: "Quatre termes reviennent dans toute règle de conservation. Les employer au même sens dans toute l'organisation évite bien des malentendus.",
+        },
+        {
+          type: "table",
+          caption: "Vocabulaire de la conservation",
+          head: ["Terme", "Définition", "Exemple de question"],
+          rows: [
+            ["Durée d'utilité administrative (DUA)", "Période pendant laquelle l'organisation a besoin du document pour son activité", "Combien de temps ce document sert-il encore au service ?"],
+            ["Sort final", "Ce qui arrive au document à la fin de la DUA", "Faut-il le détruire, le conserver ou l'archiver durablement ?"],
+            ["Mode de destruction", "La façon dont on détruit les documents voués à l'élimination", "Déchiquetage, effacement, autre procédé ?"],
+            ["Épuration", "L'opération qui change l'état documentaire d'un document arrivé en fin de DUA", "Quels documents sont à épurer maintenant ?"],
+          ],
+        },
+        {
+          type: "note",
+          text: "Dans DocuPro, l'épuration change l'état documentaire d'un document. Ce n'est pas la destruction physique du papier ou du fichier d'origine : cette étape reste une décision et une opération à organiser séparément.",
+        },
+      ],
+    },
+    {
+      id: "demarche",
+      title: "Une démarche en cinq étapes",
+      blocks: [
+        {
+          type: "p",
+          text: "Les règles se définissent type de document par type de document, avec les personnes qui connaissent les documents et leurs obligations.",
+        },
+        {
+          type: "ol",
+          items: [
+            { title: "Inventoriez les types de document.", text: "Partez de votre plan de classement : un guide dédié explique comment le construire, voir [plan de classement et métadonnées](/guides/plan-de-classement-et-metadonnees)." },
+            { title: "Identifiez les obligations.", text: "Pour chaque type, demandez à votre service juridique et à votre responsable des archives quelles obligations s'appliquent à votre contexte." },
+            { title: "Fixez la DUA.", text: "Retenez la période pendant laquelle le service a réellement besoin du document. Elle peut être plus courte que l'obligation de conserver." },
+            { title: "Choisissez le sort final.", text: "Destruction, conservation définitive ou tri : décidez, pour chaque type, ce qui se passe à la fin de la DUA." },
+            { title: "Précisez le mode de destruction.", text: "Indiquez comment les documents voués à la destruction seront détruits, y compris pour les supports numériques." },
+          ],
+        },
+        {
+          type: "p",
+          text: "Faites valider le résultat par la direction avant de l'appliquer. Une règle non validée sera contestée le jour où quelqu'un voudra détruire un document.",
+        },
+      ],
+    },
+    {
+      id: "parametrer",
+      title: "Paramétrer les règles dans l'outil",
+      blocks: [
+        {
+          type: "p",
+          text: "Dans Docu-Archives, la règle de conservation se définit par type de document : conformité, durée d'utilité administrative, sort final et mode de destruction. Les sorts finaux et les modes de destruction sont eux-mêmes des listes que vous paramétrez, pour employer votre propre vocabulaire.",
+        },
+        {
+          type: "ul",
+          items: [
+            { title: "Une règle par type.", text: "Tous les documents d'un même type suivent la même règle. C'est une raison de plus de bien définir les types." },
+            { title: "Des listes à vous.", text: "Créez les sorts finaux et les modes de destruction que votre organisation utilise vraiment." },
+            { title: "La règle visible sur la fiche.", text: "La fiche d'un document présente son cycle de vie, ce qui permet de savoir à tout moment où il en est." },
+          ],
+        },
+        {
+          type: "p",
+          text: "La page [DUA, sort final, épuration](/duree-utilite-administrative-sort-final) présente ces écrans.",
+        },
+      ],
+    },
+    {
+      id: "appliquer",
+      title: "Appliquer les règles : l'écran des DUA expirés",
+      blocks: [
+        {
+          type: "p",
+          text: "Une règle ne vaut que si on l'applique régulièrement. L'écran « DUA expirés » liste les documents dont la durée d'utilité administrative est atteinte. Vous pouvez en sélectionner plusieurs et les déclarer « épurés ». Ils apparaissent ensuite dans l'écran « Documents épurés ».",
+        },
+        {
+          type: "h3",
+          text: "Avant de déclarer des documents épurés",
+        },
+        {
+          type: "ol",
+          items: [
+            "Relisez la liste avec le responsable des documents concernés.",
+            "Vérifiez qu'aucun document n'est visé par une demande en cours, un contrôle ou un litige.",
+            "Contrôlez le sort final de chaque type : tous les documents en fin de DUA ne sont pas voués à la destruction.",
+            "Gardez une trace de la décision : qui a validé, quand, pour quel lot.",
+            "Organisez ensuite la destruction physique ou numérique selon le mode prévu.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Les documents déjà sortis, épurés ou gelés ne sont pas proposés au [prêt et à la communication](/pret-communication-documents-archives), ce qui évite de communiquer un document qui n'a plus sa place dans le fonds actif.",
+        },
+      ],
+    },
+    {
+      id: "erreurs-courantes",
+      title: "Erreurs courantes et bonnes habitudes",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            { title: "Confondre épuration et destruction.", text: "Déclarer un document épuré change son état ; cela ne détruit pas à lui seul le papier d'origine." },
+            { title: "Attendre pour tout traiter.", text: "Laisser s'accumuler les DUA expirés rend l'opération lourde. Prévoyez un passage régulier." },
+            { title: "Une durée unique pour tout.", text: "Appliquer la même durée à tous les types néglige les besoins réels du service." },
+            { title: "Oublier les droits d'accès.", text: "Un document en fin de DUA reste soumis à ses droits tant qu'il existe. Gardez-les à jour." },
+            { title: "Décider seul.", text: "Associez toujours le responsable des archives, le service concerné et le service juridique." },
+          ],
+        },
+        {
+          type: "p",
+          text: "Pour comparer vos besoins avec une solution, relisez le guide pour [choisir une GED](/guides/choisir-une-ged-criteres). Les conditions d'accès à DocuPro figurent sur la page [Tarifs](/tarifs).",
+        },
+      ],
     },
   ],
   disclaimer:
-    "Ce guide est informatif et ne constitue pas un conseil juridique ou comptable. Vérifiez les règles applicables à votre copropriété avec votre conseil.",
-  related: [],
+    "Ce guide est informatif. Les durées de conservation, les sorts finaux et les modes de destruction dépendent de votre contexte et de vos obligations : faites-les valider par votre responsable des archives et par votre service juridique avant de les appliquer.",
+  faq: [
+    {
+      q: "Quelle est la différence entre la DUA et le délai légal de conservation ?",
+      a: "La DUA correspond au besoin de l'organisation pour son activité. Une obligation de conserver peut être plus longue. Votre service juridique vous indique ce qui s'applique à vos documents ; ce guide ne fixe aucun délai.",
+    },
+    {
+      q: "Que se passe-t-il quand une DUA arrive à échéance ?",
+      a: "Le document apparaît dans l'écran « DUA expirés ». Une personne habilitée peut alors le déclarer « épuré » après vérification. Le sort final prévu pour son type indique ensuite la suite à donner.",
+    },
+    {
+      q: "Épurer un document, est-ce le détruire ?",
+      a: "Non. Dans DocuPro, l'épuration change l'état documentaire. La destruction physique ou numérique se décide et s'organise séparément, selon le mode de destruction prévu.",
+    },
+    {
+      q: "Peut-on définir une règle différente pour chaque type de document ?",
+      a: "Oui. La règle de conservation se paramètre par type de document : conformité, DUA, sort final et mode de destruction.",
+    },
+    {
+      q: "Qui doit valider les règles de conservation ?",
+      a: "Le responsable des archives, la direction et le service juridique. L'outil applique vos règles, mais il ne les décide pas.",
+    },
+  ],
+  related: ["plan-de-classement-et-metadonnees", "organiser-le-bureau-d-ordre-courrier"],
   productLinks: [
-    { label: "Logiciel de syndic de copropriété", href: "/logiciel-syndic-copropriete-cote-divoire", text: "Lots et tantièmes, appels de charges, assemblées générales, comptabilité de copropriété." },
-    { label: "Wiki : fonds de copropriété", href: "/wiki/syndic-copropriete/fonds-de-copropriete", text: "Fonds de roulement, fonds travaux et synthèse financière, action par action." },
-    { label: "Wiki : comptabilité de copropriété", href: "/wiki/syndic-copropriete/comptabilite-copropriete", text: "Plan comptable, journaux, écritures, balance et grand livre." },
+    { label: "DUA, sort final, épuration", href: "/duree-utilite-administrative-sort-final", text: "Les règles de conservation par type et les écrans « DUA expirés » et « Documents épurés »." },
+    { label: "Prêt et communication", href: "/pret-communication-documents-archives", text: "Ce qui se passe quand un document sort du fonds, et ce qui n'est pas proposé." },
+    { label: "Tarifs", href: "/tarifs", text: "Les conditions pour équiper votre organisation." },
   ],
   cta: {
-    title: "Voyez le suivi des fonds d'ImmoTopia sur votre copropriété",
-    text: "Une démonstration de 30 minutes, sans engagement, pour suivre vos fonds et votre comptabilité de copropriété.",
+    title: "Appliquez vos règles de conservation dans DocuPro",
+    text: "Présentez-nous votre situation : nous vous montrons le paramétrage et le suivi des DUA. [Contactez-nous](/contact).",
+  },
+};
+
+/* ------------------------------------------------------------------ Article 5 : bureau d'ordre */
+
+const bureauDOrdre: Guide = {
+  slug: "organiser-le-bureau-d-ordre-courrier",
+  metaTitle: "Organiser le bureau d'ordre : circuit du courrier",
+  metaDescription:
+    "Organiser le circuit du courrier arrivée et départ : enregistrement, imputation, parapheur, échéances et décharge. Étapes, rôles et erreurs à éviter.",
+  h1: "Organiser le circuit du courrier arrivée et départ",
+  eyebrow: "Guide bureau d'ordre",
+  summary:
+    "Enregistrement, imputation, parapheur, échéances et décharge : les étapes d'un circuit du courrier clair, avec des rôles définis et un suivi des retards.",
+  intro:
+    "Le courrier est le point d'entrée de l'activité d'une administration : une lettre égarée ou traitée trop tard a des conséquences concrètes. Un bon bureau d'ordre repose sur un circuit simple, que chacun connaît, avec un responsable à chaque étape. Ce guide décrit ce circuit pour le courrier arrivée et départ, de l'enregistrement à la décharge, et indique comment le suivre dans [Docu-Courriers](/gestion-courrier-bureau-ordre).",
+  published: "2026-12-21",
+  updated: "2026-12-21",
+  sections: [
+    {
+      id: "vue-densemble",
+      title: "Le circuit en un coup d'œil",
+      blocks: [
+        {
+          type: "p",
+          text: "Que le courrier soit arrivée ou départ, il passe par les mêmes grandes étapes. Les nommer permet de répartir les rôles.",
+        },
+        {
+          type: "ol",
+          items: [
+            { title: "Enregistrer.", text: "Chaque courrier reçoit un numéro et ses informations essentielles." },
+            { title: "Imputer.", text: "On confie le courrier à la personne ou au service qui doit le traiter." },
+            { title: "Traiter.", text: "L'agent rédige la réponse, donne son avis ou classe le dossier." },
+            { title: "Faire valider.", text: "Selon le circuit défini par votre organisation, le courrier est validé avant de poursuivre (validation, parapheur)." },
+            { title: "Décharger.", text: "On conserve la preuve de remise : la décharge signée." },
+            { title: "Archiver.", text: "Le courrier traité rejoint le fonds, où il reste retrouvable." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "enregistrer",
+      title: "Enregistrer le courrier",
+      blocks: [
+        {
+          type: "p",
+          text: "L'enregistrement est l'acte qui fait exister le courrier dans le circuit. Une saisie soignée à ce moment évite des corrections à chaque étape suivante.",
+        },
+        {
+          type: "ul",
+          items: [
+            { title: "Numéro d'enregistrement.", text: "Dans Docu-Courriers, il est pré-calculé ; pour le courrier de départ, la numérotation se fait par type." },
+            { title: "Correspondant.", text: "Indiquez l'entité externe ou la personne qui écrit ou à qui l'on écrit." },
+            { title: "Destinataires.", text: "Un destinataire principal et, si besoin, des destinataires en copie." },
+            { title: "Pièce jointe.", text: "Le courrier numérisé est joint à l'enregistrement." },
+            { title: "Description.", text: "Un objet clair en une phrase, que l'on comprend sans ouvrir la pièce jointe." },
+          ],
+        },
+        {
+          type: "p",
+          text: "Les documents numérisés arrivent dans une file, alimentée par l'agent de numérisation ou par un dépôt manuel (PDF, JPG, PNG, TIFF). Il suffit ensuite de choisir « Enregistrer ». Une extraction par intelligence artificielle, optionnelle, peut préremplir certains champs à partir du scan : les champs préremplis sont signalés, jamais inventés, et restent à vérifier par l'agent.",
+        },
+      ],
+    },
+    {
+      id: "imputer",
+      title: "Imputer et traiter",
+      blocks: [
+        {
+          type: "p",
+          text: "Imputer, c'est décider qui fait quoi. Une imputation précise un rôle, un acteur et un type d'imputation. Les types sont paramétrables ; certains sont des types système : validation, pour suivi, en copie.",
+        },
+        {
+          type: "table",
+          caption: "Les files de travail du courrier arrivée",
+          head: ["File", "Qui la consulte", "À quoi elle sert"],
+          rows: [
+            ["Courriers arrivés", "Le destinataire principal", "Contrôler le courrier reçu avant de l'imputer"],
+            ["Courriers imputés / parapheur", "Chaque agent, dans sa boîte de travail", "Traiter les courriers confiés pour traitement, réponse ou avis"],
+            ["Suivi des courriers", "Les responsables", "Suivre les échéances et éditer la fiche d'imputation (export PDF)"],
+          ],
+        },
+        {
+          type: "p",
+          text: "Chaque action est consignée dans un historique daté du courrier. Les statuts suivent l'avancement : rédaction, rédigé, déchargé, traité. Une fois le travail fait, la validation permet de marquer les courriers comme traités.",
+        },
+        {
+          type: "note",
+          text: "Règle pratique : une imputation sans acteur nommé n'est pas une imputation. Toujours désigner une personne, jamais seulement « le service ».",
+        },
+      ],
+    },
+    {
+      id: "echeances",
+      title: "Suivre les échéances",
+      blocks: [
+        {
+          type: "p",
+          text: "Un courrier non traité à temps est le premier motif de réclamation. Fixez une échéance dès l'imputation, puis suivez-la.",
+        },
+        {
+          type: "ul",
+          items: [
+            { title: "Correspondants et objets types.", text: "Renseignez les correspondants externes et les objets courants, pour ne pas les ressaisir à chaque courrier." },
+            { title: "Rappels automatiques.", text: "Des paliers d'alerte préviennent à l'approche de l'échéance, par notification dans l'application (la cloche) et par e-mail si le canal e-mail est configuré." },
+            { title: "Tableau de bord.", text: "Il montre les retards, les délais, la charge par agent et par service, ainsi que la qualité de saisie." },
+          ],
+        },
+        {
+          type: "p",
+          text: "Les pages [imputation et échéances](/imputation-echeances-courrier) et [tableaux de bord du courrier](/tableau-de-bord-courrier-suivi) détaillent ces écrans.",
+        },
+      ],
+    },
+    {
+      id: "parapheur-et-decharge",
+      title: "Parapheur et décharge",
+      blocks: [
+        {
+          type: "p",
+          text: "Le parapheur est la boîte de travail personnelle où l'on retrouve les courriers confiés pour traitement, réponse ou avis. Il ne s'agit pas d'une signature électronique. Voir [parapheur et circuit de validation](/parapheur-electronique-circuit-validation).",
+        },
+        { type: "h3", text: "La décharge" },
+        {
+          type: "p",
+          text: "La décharge est la preuve que le destinataire a reçu le courrier. On numérise la décharge signée et on l'intègre : elle est rattachée au courrier de départ, qui passe alors à l'état « déchargé », puis est archivé.",
+        },
+        {
+          type: "ol",
+          items: [
+            "Faire signer la décharge à la remise du courrier de départ.",
+            "La numériser dès le retour.",
+            "L'intégrer au courrier de départ concerné.",
+            "Vérifier que le courrier est bien passé à l'état déchargé.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Le fonds de courriers traités et archivés reste interrogeable en plein texte, dans le sens arrivée, départ ou interne.",
+        },
+      ],
+    },
+    {
+      id: "erreurs-courantes",
+      title: "Erreurs courantes et bonnes habitudes",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            { title: "Enregistrer tard.", text: "Un courrier non enregistré n'existe pas dans le circuit. Enregistrez le jour même." },
+            { title: "Imputer au service sans personne.", text: "Sans acteur désigné, personne ne se sent responsable." },
+            { title: "Saisie bâclée.", text: "Un correspondant mal écrit ou un objet vague rend la recherche inutile. Prévoyez des règles de saisie." },
+            { title: "Oublier la décharge.", text: "Sans elle, rien ne prouve la remise. Faites-en une étape obligatoire." },
+            { title: "Ne pas relire les champs préremplis.", text: "L'extraction aide, elle ne remplace pas la vérification." },
+          ],
+        },
+        {
+          type: "p",
+          text: "Pour le classement du courrier traité, voyez le guide sur le [plan de classement](/guides/plan-de-classement-et-metadonnees), et pour la numérisation des courriers papier le guide sur la [numérisation par lot](/guides/numeriser-par-lot-qr-bonnes-pratiques). Les conditions d'accès figurent sur la page [Tarifs](/tarifs).",
+        },
+      ],
+    },
+  ],
+  faq: [
+    {
+      q: "Quelle différence entre enregistrer et imputer un courrier ?",
+      a: "Enregistrer, c'est créer le courrier dans le circuit avec son numéro et ses informations. Imputer, c'est le confier à une personne ou à un service pour traitement, réponse ou avis.",
+    },
+    {
+      q: "Comment sont numérotés les courriers de départ ?",
+      a: "Le numéro d'enregistrement est pré-calculé, et la numérotation des courriers de départ se fait par type.",
+    },
+    {
+      q: "Le parapheur remplace-t-il une signature électronique ?",
+      a: "Non. Le parapheur organise le circuit de validation et de traitement des courriers ; DocuPro ne propose pas de signature électronique.",
+    },
+    {
+      q: "Comment être prévenu d'une échéance proche ?",
+      a: "Des rappels automatiques sont envoyés par paliers d'alerte, dans l'application par la cloche de notifications, et par e-mail si le canal e-mail est configuré.",
+    },
+    {
+      q: "À quoi sert l'intégration de la décharge ?",
+      a: "Elle rattache le scan de la décharge signée au courrier de départ. Le courrier passe à l'état « déchargé », puis il est archivé.",
+    },
+  ],
+  related: ["numeriser-par-lot-qr-bonnes-pratiques", "calendrier-conservation-dua-sort-final"],
+  productLinks: [
+    { label: "Gestion du courrier et bureau d'ordre", href: "/gestion-courrier-bureau-ordre", text: "Docu-Courriers : enregistrement, files de travail, décharge et recherche." },
+    { label: "Imputation et échéances", href: "/imputation-echeances-courrier", text: "Les rôles, les types d'imputation, les rappels et la fiche d'imputation." },
+    { label: "Parapheur et validation", href: "/parapheur-electronique-circuit-validation", text: "Le circuit de validation des courriers, sans signature électronique." },
+  ],
+  cta: {
+    title: "Mettez de l'ordre dans votre courrier",
+    text: "Décrivez-nous votre circuit actuel : nous vous montrons Docu-Courriers à l'œuvre. [Contactez-nous](/contact) ou consultez les [Tarifs](/tarifs).",
   },
 };
 
 /* ------------------------------------------------------------------ Accès */
 
-export const guides: Guide[] = [crmChoisir, relances, etatDesLieux, bailCommercial, fondsDeRoulement];
+export const guides: Guide[] = [choisirGed, planClassement, numerisationQr, conservation, bureauDOrdre];
 
 export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug);
 export const guideHref = (slug?: string) => (slug ? `/guides/${slug}` : "/guides");

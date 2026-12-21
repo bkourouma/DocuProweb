@@ -1,6 +1,6 @@
 // Vérifie les pages thématiques de src/lib/landings.ts : slugs et titres uniques, longueur des balises,
 // pages déclarées en français seulement, pages liées existantes, liens internes valides (landings, wiki, guides),
-// et absence de date ou de promesse datée dans les deux pages de gestion de patrimoine et de promotion.
+// et règles éditoriales communes (mots hérités, année, prix, promesse datée, FAQ, liens /tarifs et /contact).
 // Aucun appel réseau. À lancer : node scripts/check-landings.mjs
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,7 +12,7 @@ const lib = (f) => fileURLToPath(new URL(`../src/lib/${f}`, import.meta.url));
 
 // Transpile les modules TypeScript nécessaires vers un dossier temporaire (imports relatifs réécrits en .mjs)
 const out = mkdtempSync(join(tmpdir(), "landings-"));
-for (const f of ["landings", "french-only", "format", "pricing"]) {
+for (const f of ["landings", "landings-archives", "landings-courriers", "french-only"]) {
   const js = ts.transpileModule(readFileSync(lib(`${f}.ts`), "utf8"), {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
   }).outputText.replace(/from "\.\/([\w-]+)"/g, 'from "./$1.mjs"');
@@ -30,7 +30,7 @@ const fail = (msg) => {
 const slugs = landings.map((l) => l.slug);
 const guideSlugs = [...readFileSync(lib("guides.ts"), "utf8").matchAll(/^\s+slug: "([\w-]+)"/gm)].map((m) => m[1]);
 const toolSlugs = [...readFileSync(lib("tools.ts"), "utf8").matchAll(/^\s+slug: "([\w-]+)"/gm)].map((m) => m[1]);
-const staticRoutes = ["/", "/tarifs", "/contact", "/faq", "/comparatif", "/outils", "/versions", "/wiki", "/guides"];
+const staticRoutes = ["/", "/tarifs", "/contact", "/faq", "/comparatif", "/outils", "/versions", "/wiki", "/guides", "/blog"];
 
 const textsOf = (l) => [
   l.intro,
@@ -78,32 +78,20 @@ for (const l of landings) {
   }
 }
 
-// Pages ajoutées pour « gestion de patrimoine » et « promoteur » : règle éditoriale
-const added = {
-  "logiciel-gestion-patrimoine-immobilier-cote-divoire": "gestion de patrimoine immobilier",
-  "logiciel-promoteur-immobilier-cote-divoire": "promoteur immobilier",
-};
-for (const [slug, kw] of Object.entries(added)) {
-  const l = landings.find((x) => x.slug === slug);
-  if (!l) {
-    fail(`/${slug} : page absente`);
-    continue;
-  }
-  if (!l.slug.includes(kw.replace(/ de /g, " ").replace(/ /g, "-"))) fail(`/${slug} : mot-clé absent du slug`);
-  if (!l.h1.toLowerCase().includes(kw)) fail(`/${slug} : mot-clé absent du h1`);
-  if (!l.metaTitle.toLowerCase().includes(kw)) fail(`/${slug} : mot-clé absent du titre`);
-  if (l.faq.length < 5 || l.faq.length > 8) fail(`/${slug} : FAQ de ${l.faq.length} questions (5 à 8 attendues)`);
-  const all = [l.metaTitle, l.metaDescription, l.h1, ...textsOf(l)].filter(Boolean).join("\n");
-  if (/\b20[2-3]\d\b/.test(all)) fail(`/${slug} : une année figure dans le texte (pas de date de livraison)`);
-  if (/prochainement|d'ici|bientôt disponible/i.test(all)) fail(`/${slug} : formule de livraison datée ou floue`);
-  if (slug.includes("promoteur") && /portail acquéreur|réservation de lots|échéancier de l'acquéreur/i.test(all)) {
-    // Ces trois fonctions n'existent pas pour un promoteur : seule leur négation est admise.
-    for (const m of all.matchAll(/[^.]*?(portail acquéreur|réservation de lots|échéancier de l'acquéreur)[^.]*\./gi)) {
-      if (!/ne propose ni|n'existe|existe seulement|ni /i.test(m[0])) fail(`/${slug} : fonction inexistante présentée : ${m[0].trim()}`);
-    }
-  }
-  if (!/\/tarifs\)/.test(all)) fail(`/${slug} : pas de lien vers /tarifs`);
-  if (!/\/contact\)/.test(all)) fail(`/${slug} : pas de lien vers /contact`);
+// Règles éditoriales communes à toutes les pages : pas de mot hérité de l'ancienne vitrine, pas de date ni de prix,
+// pas de promesse floue, FAQ de 5 à 8 questions, liens vers /tarifs et /contact.
+const forbidden = /immotopia|immobili|agence|syndic|\bbail|locataire/i;
+for (const l of landings) {
+  const at = `/${l.slug}`;
+  const all = [l.metaTitle, l.metaDescription, l.eyebrow, l.h1, ...textsOf(l), ...l.faq.map((f) => f.q)].filter(Boolean).join("\n");
+  const bad = all.match(forbidden);
+  if (bad) fail(`${at} : mot hérité de l'ancienne vitrine « ${bad[0]} »`);
+  if (l.faq.length < 5 || l.faq.length > 8) fail(`${at} : FAQ de ${l.faq.length} questions (5 à 8 attendues)`);
+  if (/\b20[2-3]\d\b/.test(all)) fail(`${at} : une année figure dans le texte`);
+  if (/\bFCFA\b|\bXOF\b|€|\$/.test(all)) fail(`${at} : un prix figure dans le texte`);
+  if (/prochainement|d'ici|bientôt disponible/i.test(all)) fail(`${at} : formule de livraison datée ou floue`);
+  if (!/\/tarifs\)/.test(all)) fail(`${at} : pas de lien vers /tarifs`);
+  if (!/\/contact\)/.test(all)) fail(`${at} : pas de lien vers /contact`);
 }
 
 rmSync(out, { recursive: true, force: true });

@@ -1,5 +1,5 @@
 /**
- * Blog d'ImmoTopia (rubrique /blog, menu « Ressources »), en français et en anglais : chaque article existe dans les
+ * Blog de DocuPro (rubrique /blog, menu « Ressources »), en français et en anglais : chaque article existe dans les
  * deux langues (/blog/slug et /en/blog/slug), reliés par hreflang.
  *
  * Contrairement aux guides (référence durable), le blog accueille des articles datés : conseils, méthodes, repères.
@@ -44,630 +44,981 @@ export type BlogPost = {
   en: BlogContent;
 };
 
-/* ------------------------------------------------------------------ Article 1 : rendement locatif */
+/* ------------------------------------------------------------------ Article 1 : numériser n'est pas archiver */
 
-const rendementLocatif: BlogPost = {
-  slug: "rendement-locatif-brut-net-calcul",
-  published: "2026-11-04",
-  updated: "2026-11-04",
-  related: ["loyers-impayes-methode-relance"],
+const numeriserPasArchiver: BlogPost = {
+  slug: "numeriser-nest-pas-archiver",
+  published: "2026-12-21",
+  updated: "2026-12-21",
+  related: ["intercalaire-qr-code-comment-ca-marche", "duree-utilite-administrative-expliquee"],
   fr: {
-    metaTitle: "Rendement locatif brut et net : formules et exemple",
+    metaTitle: "Numériser n'est pas archiver : ce qui manque aux PDF",
     metaDescription:
-      "Rendement locatif brut ou net ? Les formules, ce qu'il faut inclure dans le calcul, un exemple chiffré et les erreurs à éviter avant d'acheter un bien.",
-    h1: "Rendement locatif brut et net : comment le calculer",
-    category: "Investissement",
-    summary: "Les formules du rendement brut et net, les frais à ne pas oublier, un exemple chiffré et les erreurs fréquentes.",
+      "Un dossier de PDF n'est pas une archive : classement, métadonnées, conservation et droits d'accès manquent. Les repères pour passer du scan à l'archivage.",
+    h1: "Numériser n'est pas archiver : ce qui manque à un dossier de PDF",
+    category: "Archivage",
+    summary: "Classement, métadonnées, conservation, droits : ce qu'il faut ajouter à un lot de PDF numérisés pour en faire une archive.",
     intro:
-      "Avant d'acheter un bien pour le louer, une question revient toujours : combien va-t-il rapporter ? Le rendement locatif répond à cette question, à condition de savoir de quel rendement on parle. Cet article explique la différence entre rendement brut et rendement net, donne les formules, un exemple chiffré à reproduire et les erreurs qui faussent le plus souvent la comparaison entre deux biens.",
+      "Beaucoup d'organisations ont numérisé leurs papiers et se disent prêtes. Elles disposent de milliers de fichiers PDF dans des dossiers partagés, nommés au gré de chacun. Numériser, c'est changer le support. Archiver, c'est organiser, décrire, conserver et protéger. Cet article passe en revue ce qui manque le plus souvent à un dossier de PDF pour devenir un fonds exploitable.",
     sections: [
       {
-        id: "rendement-brut",
-        title: "Le rendement brut : un premier repère rapide",
+        id: "support-ou-systeme",
+        title: "Un scan change le support, pas l'organisation",
         blocks: [
-          { type: "p", text: "Le rendement brut rapporte les loyers annuels au prix d'achat du bien. Il se calcule en quelques secondes et sert à écarter les offres manifestement trop chères avant d'aller plus loin." },
-          { type: "note", text: "Rendement brut (%) = loyers annuels ÷ prix d'achat × 100, avec loyers annuels = loyer mensuel × 12." },
-          { type: "p", text: "Son défaut : il ignore tout ce qui coûte de l'argent entre l'achat et le loyer encaissé. Deux biens au même rendement brut peuvent rapporter très différemment une fois les frais déduits." },
+          { type: "p", text: "Un PDF issu d'un scanner reste une image d'une page. Il ne dit ni de quel type de document il s'agit, ni à quel dossier il appartient, ni combien de temps il doit être gardé, ni qui a le droit de le lire. Ces informations vivaient auparavant dans la tête des personnes et dans la disposition des armoires. Une fois les armoires vidées, elles disparaissent si on ne les recrée pas." },
+          { type: "p", text: "C'est la différence entre un dossier de fichiers et un système d'archivage électronique. Pour situer les deux approches, consultez la page [archivage électronique et SAE](/archivage-electronique-sae) et celle qui compare [GED et dossiers partagés](/ged-vs-dossiers-partages-excel)." },
         ],
       },
       {
-        id: "rendement-net",
-        title: "Le rendement net : ce que le bien rapporte vraiment",
+        id: "quatre-manques",
+        title: "Les quatre manques d'un dossier de PDF",
         blocks: [
-          { type: "p", text: "Le rendement net compare le revenu réellement conservé à l'investissement total, frais d'acquisition et travaux compris. C'est le chiffre à utiliser pour comparer deux biens ou un bien et un autre placement." },
-          { type: "note", text: "Rendement net (%) = (loyers encaissés − charges non récupérables − impôt foncier − frais de gestion) ÷ investissement total × 100." },
-          { type: "h3", text: "Ce qu'il faut inclure" },
+          {
+            type: "ol",
+            items: [
+              { title: "Le classement", text: "sans plan de classement, chacun range à sa façon. Le même document existe en plusieurs endroits, ou n'existe nulle part là où on le cherche." },
+              { title: "Les métadonnées", text: "le nom du fichier ne suffit pas. Référence, date, correspondant, type de document : ces champs rendent un document retrouvable et comparable aux autres." },
+              { title: "La conservation", text: "rien n'indique quand un document peut quitter le fonds, ni ce qu'il devient ensuite. Sans règle, on garde tout, ou on supprime au hasard." },
+              { title: "Les droits", text: "un dossier partagé ouvre souvent tout à tout le monde, ou rien à personne. Un document confidentiel ne se distingue pas d'un document ordinaire." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "ce-que-fait-docupro",
+        title: "Ce que DocuPro ajoute à vos scans",
+        blocks: [
+          { type: "p", text: "Dans Docu-Archives, un document n'est pas seulement un fichier : c'est un fichier rattaché à une description et à des règles." },
           {
             type: "ul",
             items: [
-              { title: "À l'entrée", text: "le prix d'achat, les frais d'acquisition et les éventuels travaux de remise en état." },
-              { title: "Les mois sans locataire", text: "un bien n'est jamais loué douze mois sur douze : retirez la vacance prévisible des loyers annuels." },
-              { title: "Les charges non récupérables", text: "entretien, assurance et charges que le locataire ne rembourse pas." },
-              { title: "L'impôt foncier et les frais de gestion", text: "qu'ils soient payés à une agence ou valorisés au temps que vous y passez." },
+              { title: "Un plan de classement et des dossiers", text: "organisés en arbres, que vous paramétrez selon votre administration." },
+              { title: "Des types de document", text: "chacun avec ses métadonnées (texte, nombre entier, date, texte long, oui/non, liste de valeurs) et ses préréglages." },
+              { title: "Une règle de conservation par type", text: "conformité, durée d'utilité administrative, sort final et mode de destruction." },
+              { title: "Des droits fins", text: "par type de document, par document, avec des niveaux de confidentialité ordonnés du plus ouvert au plus fermé." },
+              { title: "Une traçabilité", text: "empreinte d'intégrité, scellement cryptographique avec vérification, et historique des actions sur chaque document." },
             ],
           },
+          { type: "p", text: "Le numérique devient alors un fonds : on y cherche, on y contrôle les accès et on y applique des règles de cycle de vie. La page [logiciel GED et SAE](/logiciel-ged-sae) présente l'ensemble." },
+        ],
+      },
+      {
+        id: "au-quotidien",
+        title: "Ce que cela change au quotidien",
+        blocks: [
+          { type: "p", text: "Pour un agent, la différence se voit dès la première recherche. Avec des fichiers nommés au hasard, on ouvre dix documents pour trouver le bon. Avec un fonds décrit, on filtre par type de document, par dossier ou par plage de dates, et l'on arrive directement à la fiche du document." },
+          { type: "p", text: "Pour un responsable, la différence se voit dans la maîtrise : on sait qui a accès à quoi, ce qui est confidentiel et ce qui arrive en fin de conservation. Rien de tout cela n'exige de changer vos habitudes de numérisation du jour au lendemain. Le gain vient de la description et des règles que l'on ajoute au scan, pas du scanner lui-même." },
+        ],
+      },
+      {
+        id: "par-ou-commencer",
+        title: "Par où commencer",
+        blocks: [
+          { type: "p", text: "Inutile de tout reprendre d'un coup. Une démarche progressive donne de meilleurs résultats qu'une migration précipitée." },
+          {
+            type: "ol",
+            items: [
+              "Choisissez un périmètre limité : un service, un type de document, une série de dossiers.",
+              "Définissez le plan de classement et les types de document concernés, avec leurs métadonnées utiles.",
+              "Associez à chaque type une règle de conservation et un niveau de confidentialité.",
+              "Versez le lot par acquisition, indexez, puis vérifiez avant d'étendre au reste.",
+            ],
+          },
+          { type: "p", text: "Le guide pour [numériser par lot avec des intercalaires QR](/guides/numeriser-par-lot-qr-bonnes-pratiques) montre comment préparer le papier pour que cette étape reste fluide." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Un PDF numérisé est-il déjà une archive ?", a: "Non. C'est un fichier. Il devient un document archivé lorsqu'il est classé, décrit par des métadonnées, soumis à une règle de conservation et protégé par des droits d'accès." },
+      { q: "Peut-on garder nos PDF dans des dossiers partagés ?", a: "Pour un petit volume, cela peut suffire un temps. Dès que les documents se comptent en grand nombre, l'absence de métadonnées, de règles de conservation et de droits par document devient un frein." },
+      { q: "Faut-il tout reclasser avant de commencer ?", a: "Non. Commencez par un périmètre restreint, avec un plan de classement clair, puis étendez progressivement." },
+      { q: "Que devient le papier après la numérisation ?", a: "Cela dépend de vos règles internes et de ce que vous devez conserver. DocuPro gère le cycle de vie du document numérique ; la décision sur le papier relève de votre organisation." },
+    ],
+    productLinks: [
+      { label: "Archivage électronique et SAE", href: "/archivage-electronique-sae", text: "Ce qui distingue un système d'archivage d'un simple dossier de fichiers." },
+      { label: "Tarifs", href: "/tarifs", text: "Consulter les offres DocuPro." },
+    ],
+    cta: { title: "Transformez vos scans en fonds exploitable", text: "Parlez-nous de votre organisation : nous vous montrons comment DocuPro classe, décrit, protège et fait vivre vos documents." },
+  },
+  en: {
+    metaTitle: "Scanning is not archiving: what a PDF folder lacks",
+    metaDescription:
+      "A folder of PDFs is not an archive: filing structure, metadata, retention and access rights are missing. A guide to going from scanning to real archiving.",
+    h1: "Scanning is not archiving: what a folder of PDFs is missing",
+    category: "Archiving",
+    summary: "Filing structure, metadata, retention, access rights: what to add to a batch of scanned PDFs to turn it into an archive.",
+    intro:
+      "Many organisations have scanned their paper records and consider the job done. They now hold thousands of PDF files in shared folders, named as each person saw fit. Scanning changes the medium. Archiving means organising, describing, keeping and protecting. This article reviews what a folder of PDFs most often lacks before it can become a usable record collection.",
+    sections: [
+      {
+        id: "medium-or-system",
+        title: "A scan changes the medium, not the organisation",
+        blocks: [
+          { type: "p", text: "A PDF produced by a scanner is still an image of a page. It does not say what type of document it is, which file it belongs to, how long it must be kept or who may read it. That information used to live in people's heads and in the layout of the filing cabinets. Once the cabinets are emptied, it disappears unless it is rebuilt." },
+          { type: "p", text: "That is the difference between a folder of files and an electronic archiving system. The two approaches differ in what each one lets you control, from filing to access rights and retention." },
+        ],
+      },
+      {
+        id: "four-gaps",
+        title: "The four gaps in a folder of PDFs",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              { title: "Filing structure", text: "without a classification plan, everyone files in their own way. The same document exists in several places, or nowhere near where you look for it." },
+              { title: "Metadata", text: "a file name is not enough. Reference, date, correspondent, document type: these fields make a document findable and comparable with others." },
+              { title: "Retention", text: "nothing says when a document may leave the collection, or what happens to it next. Without a rule, you either keep everything or delete at random." },
+              { title: "Access rights", text: "a shared folder often opens everything to everyone, or nothing to anyone. A confidential document looks like any other." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "what-docupro-adds",
+        title: "What DocuPro adds to your scans",
+        blocks: [
+          { type: "p", text: "In Docu-Archives, a document is not just a file: it is a file attached to a description and to rules." },
+          {
+            type: "ul",
+            items: [
+              { title: "A classification plan and folders", text: "organised as trees, which you set up to match your administration." },
+              { title: "Document types", text: "each with its own metadata (text, integer, date, long text, yes/no, value list) and presets." },
+              { title: "A retention rule per type", text: "compliance, administrative retention period, final disposition and destruction method." },
+              { title: "Fine-grained rights", text: "by document type and by document, with confidentiality levels ordered from most open to most restricted." },
+              { title: "Traceability", text: "an integrity fingerprint, cryptographic sealing with verification, and a history of actions on each document." },
+            ],
+          },
+          { type: "p", text: "The digital files then become a record collection: you can search it, control who gets in and apply lifecycle rules. To see how this fits your organisation, look at the [pricing](/tarifs) or [contact us](/contact)." },
+        ],
+      },
+      {
+        id: "day-to-day",
+        title: "What this changes day to day",
+        blocks: [
+          { type: "p", text: "For an officer, the difference shows from the very first search. With randomly named files, you open ten documents to find the right one. With a described collection, you filter by document type, by folder or by date range, and go straight to the document record." },
+          { type: "p", text: "For a manager, the difference shows in control: you know who has access to what, what is confidential and what is reaching the end of its retention. None of this requires changing your scanning habits overnight. The gain comes from the description and the rules added to the scan, not from the scanner itself." },
+        ],
+      },
+      {
+        id: "where-to-start",
+        title: "Where to start",
+        blocks: [
+          { type: "p", text: "There is no need to redo everything at once. A gradual approach gives better results than a rushed migration." },
+          {
+            type: "ol",
+            items: [
+              "Choose a limited scope: one department, one document type, one series of files.",
+              "Define the classification plan and the document types involved, with the metadata that matter.",
+              "Attach a retention rule and a confidentiality level to each type.",
+              "Load the batch through acquisition, index it, then check the result before extending to the rest.",
+            ],
+          },
+          { type: "p", text: "Our article on [how QR separator sheets work](/blog/intercalaire-qr-code-comment-ca-marche) shows how to prepare the paper so this step stays smooth." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Is a scanned PDF already an archive?", a: "No. It is a file. It becomes an archived document once it is filed, described with metadata, subject to a retention rule and protected by access rights." },
+      { q: "Can we keep our PDFs in shared folders?", a: "For a small volume, that may do for a while. Once documents are numerous, the lack of metadata, retention rules and per-document rights becomes a brake." },
+      { q: "Do we have to reorganise everything before starting?", a: "No. Start with a narrow scope and a clear classification plan, then extend gradually." },
+      { q: "What happens to the paper after scanning?", a: "That depends on your internal rules and on what you must keep. DocuPro manages the lifecycle of the digital document; the decision about the paper rests with your organisation." },
+    ],
+    productLinks: [
+      { label: "Pricing", href: "/tarifs", text: "See the DocuPro plans." },
+      { label: "Contact", href: "/contact", text: "Talk to us about your archives." },
+    ],
+    cta: { title: "Turn your scans into a usable collection", text: "Tell us about your organisation: we will show you how DocuPro files, describes, protects and manages the life of your documents." },
+  },
+};
+
+/* ------------------------------------------------------------------ Article 2 : intercalaires QR */
+
+const intercalaireQr: BlogPost = {
+  slug: "intercalaire-qr-code-comment-ca-marche",
+  published: "2026-12-21",
+  updated: "2026-12-21",
+  related: ["numeriser-nest-pas-archiver", "retrouver-un-document-recherche-plein-texte-ocr"],
+  fr: {
+    metaTitle: "Intercalaires QR : comment un lot se découpe et s'indexe",
+    metaDescription:
+      "Comment un lot de papier se découpe et s'indexe avec des intercalaires QR : génération des feuilles, lecture, découpage, OCR et indexation, étape par étape.",
+    h1: "Intercalaires QR : comment un lot de papier se découpe et s'indexe",
+    category: "Numérisation",
+    summary: "Génération des feuilles, lecture des QR, découpage du lot, OCR et indexation : le fonctionnement des intercalaires QR.",
+    intro:
+      "Numériser une pile de documents d'un seul geste, puis retrouver chacun dans le bon dossier, c'est ce que permettent les intercalaires QR. Le principe est simple : une feuille à QR code, glissée entre deux documents, indique au logiciel où un document commence et à quoi il correspond. Voici, étape par étape, ce qui se passe dans DocuPro.",
+    sections: [
+      {
+        id: "principe",
+        title: "Le principe : une feuille qui parle au logiciel",
+        blocks: [
+          { type: "p", text: "Un intercalaire est une feuille A4 portant un QR code. Placée devant un document, elle porte l'information de ce qu'il faut en faire : de quel type de document il s'agit, dans quel dossier ou quel plan de classement il va. Le lot est numérisé en un seul fichier, puis le logiciel lit les feuilles et découpe." },
+        ],
+      },
+      {
+        id: "generation",
+        title: "Étape 1 : générer les feuilles",
+        blocks: [
+          { type: "p", text: "Dans Docu-Archives, vous générez les feuilles depuis l'application. Une feuille est produite par élément :" },
+          {
+            type: "ul",
+            items: [
+              "un type de document ;",
+              "un élément du plan de classement ;",
+              "un dossier ;",
+              "une géolocalisation.",
+            ],
+          },
+          { type: "p", text: "Un séparateur vierge est aussi disponible, pour marquer la coupure entre deux documents sans leur associer d'information. Le résultat est un PDF que vous imprimez." },
+        ],
+      },
+      {
+        id: "lecture-decoupage",
+        title: "Étape 2 : lire les QR et découper le lot",
+        blocks: [
+          { type: "p", text: "Vous préparez la pile : un intercalaire, puis le document, puis l'intercalaire suivant, et ainsi de suite. Après numérisation, le lot est téléversé dans l'application (les gros fichiers sont envoyés par tronçons). En mode avec intercalaires, DocuPro lit les QR codes, découpe le lot en documents distincts et applique à chacun les informations portées par sa feuille." },
+          { type: "note", text: "Un lot peut aussi être traité sans intercalaire. Dans ce cas, vous indiquez vous-même la destination et le traitement : les intercalaires sont une option, pas une obligation." },
+        ],
+      },
+      {
+        id: "ocr-indexation",
+        title: "Étape 3 : OCR et indexation",
+        blocks: [
+          { type: "p", text: "Une fois le lot découpé, l'OCR extrait le texte des pages, ce qui permet ensuite la recherche plein texte. L'assistant d'acquisition vous conduit alors à l'indexation : une visionneuse PDF affiche le document, et les champs de métadonnées sont générés selon son type de document." },
+          {
+            type: "ul",
+            items: [
+              { title: "Valeurs préremplies", text: "le type de document, le dossier, le plan de classement et la confidentialité viennent du paramétrage du type. Vous pouvez les modifier." },
+              { title: "Champs communs", text: "l'action « appliquer les champs communs à tous les documents » évite de ressaisir la même valeur sur chaque pièce." },
+              { title: "Validation", text: "vous validez un document, ou tout le lot d'un coup." },
+            ],
+          },
+          { type: "p", text: "Si un traitement doit être refait, il est possible de relancer le traitement d'un lot. Pour comprendre comment ce texte devient cherchable, lisez l'article sur la [recherche plein texte et l'OCR](/blog/retrouver-un-document-recherche-plein-texte-ocr)." },
+        ],
+      },
+      {
+        id: "preparer",
+        title: "Préparer son lot avec soin",
+        blocks: [
+          { type: "p", text: "La qualité du découpage dépend en partie de la préparation du papier. Quelques réflexes simples aident le traitement :" },
+          {
+            type: "ul",
+            items: [
+              { title: "Des feuilles bien imprimées", text: "un QR code pâle, froissé ou taché se lit moins bien." },
+              { title: "Un lot cohérent", text: "un lot par service ou par type de document facilite la vérification à l'indexation." },
+              { title: "Un contrôle avant téléversement", text: "assurez-vous que les pages sont complètes et dans l'ordre." },
+              { title: "Un contrôle après traitement", text: "l'étape d'indexation sert à vérifier chaque document avant de le valider." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "agent",
+        title: "Un agent de numérisation, en option",
+        blocks: [
+          { type: "p", text: "Pour éviter le téléversement manuel, un agent de numérisation peut être installé sur le poste de scan. Ce service optionnel surveille un dossier et envoie les fichiers à l'application. Le scanner dépose, DocuPro reçoit." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Faut-il obligatoirement des intercalaires ?", a: "Non. L'acquisition par lot propose deux modes : sans intercalaire, ou avec intercalaires. Les intercalaires servent à découper le lot et à préremplir les informations." },
+      { q: "Que contiennent les QR codes ?", a: "Chaque feuille est liée à un élément : un type de document, un élément du plan de classement, un dossier ou une géolocalisation. Un séparateur vierge est aussi disponible." },
+      { q: "La lecture des QR et l'OCR sont-elles parfaites ?", a: "Aucun traitement automatique n'est infaillible, et la qualité du scan compte. C'est pourquoi l'étape d'indexation permet de contrôler et de corriger chaque document avant validation." },
+      { q: "Comment envoyer de gros fichiers numérisés ?", a: "Les PDF volumineux sont téléversés par tronçons, ce qui évite d'envoyer un fichier massif d'un seul bloc." },
+    ],
+    productLinks: [
+      { label: "Numérisation par QR et intercalaires", href: "/numerisation-par-qr-intercalaires", text: "La démarche complète, de la feuille à l'indexation." },
+      { label: "Tarifs", href: "/tarifs", text: "Consulter les offres DocuPro." },
+    ],
+    cta: { title: "Essayez la numérisation par lot sur vos propres documents", text: "Contactez-nous : nous vous montrons la génération des feuilles, le découpage et l'indexation sur un cas qui ressemble au vôtre." },
+  },
+  en: {
+    metaTitle: "QR separator sheets: how a batch splits and indexes",
+    metaDescription:
+      "How a batch of paper splits and indexes itself with QR separator sheets: sheet generation, QR reading, splitting, OCR and indexing, step by step.",
+    h1: "QR separator sheets: how a batch of paper splits and indexes itself",
+    category: "Scanning",
+    summary: "Sheet generation, QR reading, batch splitting, OCR and indexing: how QR separator sheets work.",
+    intro:
+      "Scanning a pile of documents in one go, then finding each one in the right folder: that is what QR separator sheets make possible. The principle is simple. A sheet carrying a QR code, slipped between two documents, tells the software where a document starts and what it corresponds to. Here is, step by step, what happens in DocuPro.",
+    sections: [
+      {
+        id: "principle",
+        title: "The principle: a sheet that talks to the software",
+        blocks: [
+          { type: "p", text: "A separator sheet is an A4 page carrying a QR code. Placed in front of a document, it says what to do with it: which document type it is, which folder or classification plan it goes to. The batch is scanned as a single file, then the software reads the sheets and splits it." },
+        ],
+      },
+      {
+        id: "generation",
+        title: "Step 1: generate the sheets",
+        blocks: [
+          { type: "p", text: "In Docu-Archives, you generate the sheets from the application. One sheet is produced per item:" },
+          {
+            type: "ul",
+            items: [
+              "a document type;",
+              "an element of the classification plan;",
+              "a folder;",
+              "a geolocation.",
+            ],
+          },
+          { type: "p", text: "A blank separator is also available, to mark the break between two documents without attaching any information. The result is a PDF that you print." },
+        ],
+      },
+      {
+        id: "reading-splitting",
+        title: "Step 2: read the QR codes and split the batch",
+        blocks: [
+          { type: "p", text: "You prepare the pile: a separator sheet, then the document, then the next separator sheet, and so on. After scanning, the batch is uploaded to the application (large files are sent in chunks). In the mode with separator sheets, DocuPro reads the QR codes, splits the batch into distinct documents and applies to each one the information carried by its sheet." },
+          { type: "note", text: "A batch can also be processed without separator sheets. In that case you specify the destination and the processing yourself: separator sheets are an option, not a requirement." },
+        ],
+      },
+      {
+        id: "ocr-indexing",
+        title: "Step 3: OCR and indexing",
+        blocks: [
+          { type: "p", text: "Once the batch is split, OCR extracts the text from the pages, which later makes full-text search possible. The acquisition wizard then takes you to indexing: a PDF viewer shows the document, and the metadata fields are generated according to its document type." },
+          {
+            type: "ul",
+            items: [
+              { title: "Prefilled values", text: "the document type, folder, classification plan and confidentiality come from the type's settings. You can change them." },
+              { title: "Common fields", text: "the action to apply common fields to all documents saves you from re-entering the same value on every item." },
+              { title: "Validation", text: "you validate one document, or the whole batch at once." },
+            ],
+          },
+          { type: "p", text: "If processing needs to be redone, a batch can be reprocessed. To see how this text becomes searchable, read our article on [OCR and full-text search](/blog/retrouver-un-document-recherche-plein-texte-ocr)." },
+        ],
+      },
+      {
+        id: "preparing",
+        title: "Preparing your batch with care",
+        blocks: [
+          { type: "p", text: "The quality of the splitting depends partly on how the paper is prepared. A few simple habits help the processing:" },
+          {
+            type: "ul",
+            items: [
+              { title: "Well-printed sheets", text: "a pale, creased or stained QR code is harder to read." },
+              { title: "A consistent batch", text: "one batch per department or per document type makes checking easier at the indexing step." },
+              { title: "A check before upload", text: "make sure the pages are complete and in order." },
+              { title: "A check after processing", text: "the indexing step is there to verify each document before you validate it." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "agent",
+        title: "A scanning agent, as an option",
+        blocks: [
+          { type: "p", text: "To avoid manual uploads, a scanning agent can be installed on the scanning workstation. This optional service watches a folder and sends the files to the application. The scanner drops, DocuPro receives." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Are separator sheets mandatory?", a: "No. Batch acquisition offers two modes: without separator sheets, or with them. The sheets are used to split the batch and prefill information." },
+      { q: "What do the QR codes contain?", a: "Each sheet is linked to an item: a document type, an element of the classification plan, a folder or a geolocation. A blank separator is also available." },
+      { q: "Are QR reading and OCR perfect?", a: "No automatic processing is infallible, and scan quality matters. That is why the indexing step lets you check and correct each document before validation." },
+      { q: "How are large scanned files sent?", a: "Large PDFs are uploaded in chunks, which avoids sending one massive file in a single block." },
+    ],
+    productLinks: [
+      { label: "Contact", href: "/contact", text: "See batch acquisition on a case like yours." },
+      { label: "Pricing", href: "/tarifs", text: "See the DocuPro plans." },
+    ],
+    cta: { title: "Try batch scanning on your own documents", text: "Contact us: we will show you sheet generation, splitting and indexing on a case close to yours." },
+  },
+};
+
+/* ------------------------------------------------------------------ Article 3 : du courrier arrivé à la décharge */
+
+const courrierDecharge: BlogPost = {
+  slug: "parcours-d-un-courrier-arrive-a-la-decharge",
+  published: "2026-12-21",
+  updated: "2026-12-21",
+  related: ["retrouver-un-document-recherche-plein-texte-ocr", "duree-utilite-administrative-expliquee"],
+  fr: {
+    metaTitle: "Du courrier arrivé à la décharge : le parcours d'un courrier",
+    metaDescription:
+      "Le parcours d'un courrier dans un bureau d'ordre : enregistrement, imputation, traitement, suivi des échéances, décharge puis archivage, étape par étape.",
+    h1: "Du courrier arrivé à la décharge : le parcours d'un courrier dans un bureau d'ordre",
+    category: "Courriers",
+    summary: "Enregistrement, imputation, traitement, échéances, décharge et archivage : le cycle de vie d'un courrier dans Docu-Courriers.",
+    intro:
+      "Un courrier qui arrive au bureau d'ordre n'est jamais qu'une feuille de papier au départ. Pourtant, il va traverser plusieurs mains, appeler une réponse, parfois un avis, et finir archivé. Cet article suit son parcours de bout en bout, tel qu'il se déroule dans Docu-Courriers, pour montrer où se jouent la traçabilité et le respect des délais.",
+    sections: [
+      {
+        id: "enregistrement",
+        title: "1. L'enregistrement",
+        blocks: [
+          { type: "p", text: "Tout commence par l'enregistrement du courrier, à l'arrivée comme au départ. L'application pré-calcule le numéro d'enregistrement (une numérotation par type existe pour le départ). Vous renseignez le correspondant ou l'entité externe, le destinataire principal, les destinataires en copie, la description, et vous joignez la pièce numérisée." },
+          { type: "p", text: "Les documents scannés arrivent dans une file, alimentée par l'agent de numérisation ou par dépôt manuel (PDF, JPG, PNG, TIFF). Il suffit ensuite de cliquer sur « Enregistrer ». Une extraction par IA, optionnelle, peut préremplir les champs depuis le scan : ils sont signalés comme préremplis, jamais inventés, et restent à vérifier." },
+        ],
+      },
+      {
+        id: "imputation",
+        title: "2. L'imputation",
+        blocks: [
+          { type: "p", text: "Le courrier arrivé est d'abord contrôlé par le destinataire principal. Il est ensuite imputé : on confie le courrier à un acteur, avec un rôle et un type d'imputation, pour traitement, réponse ou avis. Les types d'imputation sont paramétrables, et certains types système existent (validation, pour suivi, en copie)." },
+          { type: "p", text: "Chaque personne retrouve ses courriers confiés dans sa boîte de travail personnelle, le parapheur. La page [imputation et suivi des échéances](/imputation-echeances-courrier) détaille cette étape, et celle sur le [circuit de validation](/parapheur-electronique-circuit-validation) précise ce que couvre le parapheur." },
+        ],
+      },
+      {
+        id: "traitement",
+        title: "3. Le traitement et le suivi",
+        blocks: [
+          { type: "p", text: "Pendant le traitement, le courrier passe par des statuts : rédaction, rédigé, déchargé, traité. L'historique daté de toutes les actions est conservé sur le courrier. Le suivi des courriers affiche les échéances et permet d'éditer la fiche d'imputation en PDF." },
+          {
+            type: "ul",
+            items: [
+              { title: "Rappels automatiques", text: "des paliers d'alerte préviennent avant l'échéance." },
+              { title: "Notifications", text: "dans l'application (la cloche) et par e-mail si le canal e-mail est configuré." },
+              { title: "Validation", text: "les courriers traités sont marqués comme tels dans la file de validation." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "decharge",
+        title: "4. La décharge",
+        blocks: [
+          { type: "p", text: "Pour un courrier de départ, la décharge est la preuve que le destinataire l'a reçu : le document signé, une fois numérisé, est rattaché au courrier de départ. Le courrier passe alors à l'état « déchargé », puis il est archivé." },
+          { type: "note", text: "L'intégration de la décharge se fait depuis une file dédiée : on y rattache le scan de la décharge signée au courrier concerné." },
+        ],
+      },
+      {
+        id: "tracabilite",
+        title: "Pourquoi cette chaîne compte",
+        blocks: [
+          { type: "p", text: "Un bureau d'ordre se juge à sa capacité à répondre à trois questions : où est ce courrier, qui l'a en main, et pour quand. Dans un classeur ou un tableur, chaque réponse demande une recherche et un coup de téléphone. Dans un circuit tracé, elle se lit à l'écran." },
+          {
+            type: "ul",
+            items: [
+              { title: "Pour l'agent", text: "sa boîte de travail rassemble ce qu'on lui a confié, avec les échéances." },
+              { title: "Pour le responsable de service", text: "les retards et la charge par agent sont visibles avant de devenir des urgences." },
+              { title: "Pour l'organisation", text: "l'historique daté de chaque action permet de reconstituer ce qui s'est passé sur un courrier." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "retrouver",
+        title: "5. Retrouver et piloter",
+        blocks: [
+          { type: "p", text: "Le fonds de courriers traités et archivés se recherche en plein texte, dans le sens arrivée, départ ou interne. Un tableau de bord personnalisable regroupe alertes, files de travail, flux entrées et sorties, retards, délais et charge par agent et par service. Consultez la page [tableaux de bord du courrier](/tableau-de-bord-courrier-suivi) pour le détail." },
+          { type: "p", text: "Pour organiser le service autour de ce circuit, le guide [organiser le bureau d'ordre](/guides/organiser-le-bureau-d-ordre-courrier) propose une méthode, et la page [gestion du courrier et bureau d'ordre](/gestion-courrier-bureau-ordre) présente la solution." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Quelle différence entre courrier arrivé et courrier départ ?", a: "Le courrier arrivé est reçu par le service puis contrôlé et imputé. Le courrier départ est émis, avec une numérotation par type, et sa décharge est rattachée une fois signée." },
+      { q: "Que signifie imputer un courrier ?", a: "Le confier à un acteur précis, avec un rôle et un type d'imputation, pour traitement, réponse ou avis." },
+      { q: "L'extraction par IA remplit-elle seule les champs ?", a: "Elle est optionnelle. Elle préremplit des champs depuis le scan, les signale comme tels et ne les invente pas : vous les vérifiez avant d'enregistrer." },
+      { q: "Les rappels d'échéance partent-ils par e-mail ?", a: "Les notifications s'affichent toujours dans l'application. L'e-mail s'ajoute si le canal e-mail est configuré." },
+    ],
+    productLinks: [
+      { label: "Gestion du courrier et bureau d'ordre", href: "/gestion-courrier-bureau-ordre", text: "Le parcours complet, de l'enregistrement à l'archivage." },
+      { label: "Tarifs", href: "/tarifs", text: "Consulter les offres DocuPro." },
+    ],
+    cta: { title: "Suivez chaque courrier jusqu'à sa décharge", text: "Contactez-nous : nous vous montrons le circuit complet de Docu-Courriers sur un exemple proche de votre bureau d'ordre." },
+  },
+  en: {
+    metaTitle: "From incoming mail to discharge: a letter's journey",
+    metaDescription:
+      "A letter's journey through a registry office: registration, assignment, processing, deadline tracking, discharge and archiving, step by step.",
+    h1: "From incoming mail to discharge: the journey of a letter through a registry office",
+    category: "Mail",
+    summary: "Registration, assignment, processing, deadlines, discharge and archiving: the lifecycle of a letter in Docu-Courriers.",
+    intro:
+      "A letter reaching the registry office starts out as a sheet of paper. Yet it will pass through several hands, call for a reply or an opinion, and end up archived. This article follows its journey from start to finish, as it unfolds in Docu-Courriers, to show where traceability and deadlines are won or lost.",
+    sections: [
+      {
+        id: "registration",
+        title: "1. Registration",
+        blocks: [
+          { type: "p", text: "It all begins with registering the letter, incoming or outgoing. The application pre-calculates the registration number (numbering by type exists for outgoing mail). You enter the correspondent or external entity, the main recipient, the recipients in copy, the description, and you attach the scanned document." },
+          { type: "p", text: "Scanned documents arrive in a queue, fed by the scanning agent or by manual upload (PDF, JPG, PNG, TIFF). You then just click “Register”. An optional AI extraction can prefill the fields from the scan: they are flagged as prefilled, never invented, and remain to be checked." },
+        ],
+      },
+      {
+        id: "assignment",
+        title: "2. Assignment",
+        blocks: [
+          { type: "p", text: "The incoming letter is first checked by the main recipient. It is then assigned: the letter is entrusted to a person, with a role and an assignment type, for processing, reply or opinion. Assignment types are configurable, and some system types exist (validation, for follow-up, in copy)." },
+          { type: "p", text: "Each person finds the letters entrusted to them in a personal work inbox (the “parapheur”). If you would like to see it on your own mail flow, [contact us](/contact)." },
+        ],
+      },
+      {
+        id: "processing",
+        title: "3. Processing and follow-up",
+        blocks: [
+          { type: "p", text: "During processing, the letter moves through statuses: drafting, drafted, discharged, processed. The dated history of every action is kept on the letter. Letter tracking displays deadlines and lets you export the assignment sheet as a PDF. Each person therefore knows what is waiting for them, and each manager can see what is late." },
+          {
+            type: "ul",
+            items: [
+              { title: "Automatic reminders", text: "alert thresholds warn you ahead of the deadline." },
+              { title: "Notifications", text: "in the application (the bell) and by email if the email channel is configured." },
+              { title: "Validation", text: "processed letters are marked as such in the validation queue." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "discharge",
+        title: "4. Discharge",
+        blocks: [
+          { type: "p", text: "For an outgoing letter, the discharge is the proof that the recipient received it: the signed document, once scanned, is attached to the outgoing letter. The letter then moves to the “discharged” state, and is archived." },
+          { type: "note", text: "Discharge integration is done from a dedicated queue: you attach the scan of the signed discharge to the letter concerned." },
+        ],
+      },
+      {
+        id: "why-it-matters",
+        title: "Why this chain matters",
+        blocks: [
+          { type: "p", text: "A registry office is judged on its ability to answer three questions: where is this letter, who has it in hand, and by when. In a binder or a spreadsheet, each answer takes a search and a phone call. In a traced circuit, it can be read on screen." },
+          {
+            type: "ul",
+            items: [
+              { title: "For the officer", text: "the personal work inbox gathers what has been entrusted to them, with the deadlines." },
+              { title: "For the department head", text: "delays and workload per officer are visible before they become emergencies." },
+              { title: "For the organisation", text: "the dated history of each action makes it possible to reconstruct what happened to a letter." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "find-and-steer",
+        title: "5. Finding and steering",
+        blocks: [
+          { type: "p", text: "The collection of processed and archived letters can be searched in full text, in the incoming, outgoing or internal direction. A customisable dashboard brings together alerts, work queues, inflows and outflows, delays, turnaround times and workload by officer and by department." },
+          { type: "p", text: "The same logic of capture, indexing and search applies to scanned documents in general: see our article on [OCR and full-text search](/blog/retrouver-un-document-recherche-plein-texte-ocr)." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is the difference between incoming and outgoing mail?", a: "Incoming mail is received by the department, then checked and assigned. Outgoing mail is issued, with numbering by type, and its discharge is attached once signed." },
+      { q: "What does assigning a letter mean?", a: "Entrusting it to a specific person, with a role and an assignment type, for processing, reply or opinion." },
+      { q: "Does AI extraction fill in the fields on its own?", a: "It is optional. It prefills fields from the scan, flags them as such and does not invent anything: you check them before registering." },
+      { q: "Are deadline reminders sent by email?", a: "Notifications always appear in the application. Email is added if the email channel is configured." },
+    ],
+    productLinks: [
+      { label: "Contact", href: "/contact", text: "See the full mail circuit on a case like yours." },
+      { label: "Pricing", href: "/tarifs", text: "See the DocuPro plans." },
+    ],
+    cta: { title: "Follow every letter through to its discharge", text: "Contact us: we will show you the complete Docu-Courriers circuit on an example close to your registry office." },
+  },
+};
+
+/* ------------------------------------------------------------------ Article 4 : durée d'utilité administrative */
+
+const duaExpliquee: BlogPost = {
+  slug: "duree-utilite-administrative-expliquee",
+  published: "2026-12-21",
+  updated: "2026-12-21",
+  related: ["numeriser-nest-pas-archiver", "parcours-d-un-courrier-arrive-a-la-decharge"],
+  fr: {
+    metaTitle: "La durée d'utilité administrative (DUA) expliquée",
+    metaDescription:
+      "DUA, sort final, épuration, destruction physique : les notions expliquées simplement, avec leur traduction dans un logiciel d'archivage électronique.",
+    h1: "La durée d'utilité administrative expliquée simplement",
+    category: "Cycle de vie",
+    summary: "DUA, sort final, épuration et destruction physique : ce que chaque notion veut dire et comment les articuler.",
+    intro:
+      "Combien de temps garder un document, et que faire ensuite ? C'est la question à laquelle répond la durée d'utilité administrative, souvent abrégée DUA. Le sujet semble technique, il est pourtant simple une fois les mots posés. Cet article explique la DUA, le sort final, l'épuration et la destruction physique, et montre ce que DocuPro en fait.",
+    sections: [
+      {
+        id: "dua",
+        title: "La DUA : la durée pendant laquelle le document sert",
+        blocks: [
+          { type: "p", text: "La durée d'utilité administrative est la période pendant laquelle un document reste utile à l'organisation qui l'a produit ou reçu, pour son fonctionnement ou pour justifier ses actes. Elle ne se confond pas avec une durée imposée par un texte : c'est une notion de gestion, que chaque organisation fixe en fonction de ses besoins et de ses obligations propres." },
+          { type: "note", text: "Cet article ne donne volontairement aucune durée. Les durées applicables dépendent de votre cadre réglementaire et de vos règles internes : elles se définissent avec vos responsables et, si besoin, un professionnel du droit." },
+        ],
+      },
+      {
+        id: "sort-final",
+        title: "Le sort final : ce qui arrive après la DUA",
+        blocks: [
+          { type: "p", text: "Quand la DUA est atteinte, il faut décider ce que devient le document. C'est le sort final. Selon votre organisation, un document peut être conservé durablement parce qu'il présente un intérêt à long terme, ou être éliminé parce qu'il n'est plus utile. Le sort final se décide par type de document, et non pièce par pièce, pour que la règle reste lisible." },
+        ],
+      },
+      {
+        id: "epuration",
+        title: "Épuration et destruction physique : deux choses distinctes",
+        blocks: [
+          { type: "p", text: "C'est la confusion la plus fréquente. Dans DocuPro, l'épuration change l'état documentaire d'un document : on déclare qu'il est « épuré ». Ce n'est pas la destruction physique. Les deux étapes peuvent se suivre, mais elles ne se confondent pas." },
+          {
+            type: "table",
+            caption: "Épuration et destruction physique",
+            head: ["Notion", "Ce que c'est", "Dans DocuPro"],
+            rows: [
+              ["Épuration", "Changement de l'état documentaire du document", "Déclaration « épuré », écran « Documents épurés »"],
+              ["Destruction physique", "Élimination matérielle du support", "Mode de destruction paramétré par type de document"],
+            ],
+          },
+          { type: "p", text: "Séparer ces deux notions permet de tracer la décision d'épurer avant toute élimination matérielle, et de ne pas détruire sans l'avoir décidé." },
+        ],
+      },
+      {
+        id: "dans-docupro",
+        title: "Ce que fait DocuPro",
+        blocks: [
+          { type: "p", text: "Dans Docu-Archives, la règle de conservation se définit par type de document : conformité, durée d'utilité administrative, sort final et mode de destruction. Les sorts finaux et les modes de destruction sont des listes que vous paramétrez." },
+          {
+            type: "ol",
+            items: [
+              "Vous paramétrez la règle de conservation du type de document.",
+              "Les documents dont la DUA est atteinte apparaissent à l'écran « DUA expirés ».",
+              "Vous les sélectionnez, en choisissant plusieurs à la fois, et déclarez « épuré ».",
+              "Les documents épurés se retrouvent à l'écran « Documents épurés ».",
+            ],
+          },
+          { type: "p", text: "Le guide [calendrier de conservation, DUA et sort final](/guides/calendrier-conservation-dua-sort-final) aide à construire la règle, et la page [DUA, sort final et épuration](/duree-utilite-administrative-sort-final) présente les écrans." },
         ],
       },
       {
         id: "exemple",
-        title: "Un exemple pas à pas",
+        title: "Un exemple sans chiffre",
         blocks: [
-          { type: "p", text: "Les montants ci-dessous sont des valeurs rondes choisies pour la démonstration, pas des chiffres de marché. Un appartement acheté 30 000 000 FCFA, frais et travaux compris 33 000 000 FCFA, loué 250 000 FCFA par mois." },
-          {
-            type: "table",
-            caption: "Exemple de calcul du rendement brut et net",
-            head: ["Étape", "Calcul", "Résultat"],
-            rows: [
-              ["Loyers annuels", "250 000 × 12", "3 000 000 FCFA"],
-              ["Rendement brut", "3 000 000 ÷ 30 000 000", "10 %"],
-              ["Loyers encaissés (1 mois de vacance)", "250 000 × 11", "2 750 000 FCFA"],
-              ["Charges, impôt et gestion", "valeur supposée", "450 000 FCFA"],
-              ["Revenu net annuel", "2 750 000 − 450 000", "2 300 000 FCFA"],
-              ["Rendement net", "2 300 000 ÷ 33 000 000", "environ 7 %"],
-            ],
-            highlightLast: true,
-          },
-          { type: "p", text: "Le même bien passe de 10 % à environ 7 % : c'est l'écart que le rendement brut cache. Le [calculateur de rendement locatif](/outils/rendement-locatif) d'ImmoTopia fait ce calcul avec vos propres chiffres, gratuitement et sans inscription." },
+          { type: "p", text: "Prenons un type de document fictif, « Dossier de marché ». Vous lui associez une règle : une DUA, un sort final choisi parmi vos sorts finaux paramétrés et un mode de destruction. À chaque document de ce type versé dans Docu-Archives, la règle s'applique sans ressaisie." },
+          { type: "p", text: "Le jour où la DUA d'un document est atteinte, il apparaît à l'écran « DUA expirés ». Un responsable passe la liste en revue, sélectionne ce qui doit l'être et déclare l'épuration. La décision est prise sur la base d'une règle écrite, pas d'un souvenir." },
         ],
       },
       {
-        id: "erreurs",
-        title: "Cinq erreurs qui faussent le calcul",
+        id: "bonnes-pratiques",
+        title: "Trois réflexes utiles",
         blocks: [
           {
-            type: "ol",
+            type: "ul",
             items: [
-              "Comparer un rendement brut à un rendement net.",
-              "Oublier les frais d'acquisition et les travaux dans l'investissement.",
-              "Supposer un bien loué toute l'année, sans vacance.",
-              "Compter le loyer demandé plutôt que le loyer effectivement encaissé.",
-              "Ne pas relancer les retards : un loyer en retard est un rendement en moins. La [méthode de relance des loyers impayés](/blog/loyers-impayes-methode-relance) détaille comment s'y prendre.",
+              { title: "Une règle par type", text: "évitez les exceptions au cas par cas, elles rendent le fonds illisible." },
+              { title: "Une décision tracée", text: "gardez trace de qui a décidé d'épurer, et quand." },
+              { title: "Une validation métier", text: "faites relire le calendrier par les services producteurs avant de l'appliquer." },
             ],
           },
+          { type: "p", text: "La règle de conservation ne s'applique qu'à des documents classés et décrits : voir notre article sur [ce qui manque à un dossier de PDF](/blog/numeriser-nest-pas-archiver)." },
         ],
       },
     ],
     faq: [
-      { q: "Quelle est la différence entre rendement brut et rendement net ?", a: "Le rendement brut rapporte les loyers annuels au prix d'achat. Le rendement net déduit les charges, l'impôt et les frais de gestion, et rapporte le revenu restant à l'investissement total, frais d'acquisition et travaux compris." },
-      { q: "Faut-il intégrer les frais d'acquisition dans le calcul ?", a: "Oui pour le rendement net : ils font partie de ce que vous avez réellement investi. Les ignorer donne un rendement flatteur mais faux." },
-      { q: "Le calcul tient-il compte du crédit ?", a: "Non, le rendement se calcule hors financement. Pour mesurer votre effort d'épargne réel, ajoutez ensuite les mensualités de l'emprunt au revenu net." },
+      { q: "La DUA est-elle fixée par la loi ?", a: "La DUA est une notion de gestion fixée par chaque organisation. Les obligations de conservation applicables à votre secteur se vérifient auprès de votre responsable ou d'un professionnel du droit." },
+      { q: "Épurer un document, est-ce le détruire ?", a: "Non. Dans DocuPro, l'épuration change l'état documentaire du document. La destruction physique est une opération distincte." },
+      { q: "Peut-on traiter plusieurs documents d'un coup ?", a: "Oui. L'écran « DUA expirés » permet la sélection multiple avant de déclarer les documents épurés." },
+      { q: "Où retrouve-t-on les documents épurés ?", a: "À l'écran « Documents épurés », qui regroupe ceux dont l'épuration a été déclarée." },
     ],
     productLinks: [
-      { label: "Calculateur de rendement locatif", href: "/outils/rendement-locatif", text: "Rendement brut, net et cash-flow, gratuit et sans inscription." },
-      { label: "Gestion locative avec ImmoTopia", href: "/gestion-locative-cote-divoire", text: "Suivre loyers, quittances et relances pour chaque bien." },
+      { label: "DUA, sort final et épuration", href: "/duree-utilite-administrative-sort-final", text: "Les écrans de cycle de vie de Docu-Archives." },
+      { label: "Tarifs", href: "/tarifs", text: "Consulter les offres DocuPro." },
     ],
-    cta: { title: "Suivez le rendement réel de vos biens", text: "Une démonstration de 30 minutes, sans engagement, pour voir comment ImmoTopia suit loyers, charges et encaissements bien par bien." },
+    cta: { title: "Donnez un cycle de vie à vos documents", text: "Contactez-nous : nous vous montrons la règle de conservation, l'écran des DUA expirés et la déclaration d'épuration." },
   },
   en: {
-    metaTitle: "Gross and net rental yield: formulas and example",
+    metaTitle: "Administrative retention period (DUA) explained",
     metaDescription:
-      "Gross or net rental yield? The formulas, what to include in the calculation, a worked example and the mistakes to avoid before buying a rental property.",
-    h1: "Gross and net rental yield: how to calculate it",
-    category: "Investment",
-    summary: "The gross and net yield formulas, the costs not to forget, a worked example and the usual mistakes.",
+      "DUA, final disposition, culling and physical destruction explained simply, with how an electronic archiving system puts each of them to work.",
+    h1: "The administrative retention period explained simply",
+    category: "Lifecycle",
+    summary: "DUA, final disposition, culling and physical destruction: what each term means and how they fit together.",
     intro:
-      "Before buying a property to rent out, one question always comes up: how much will it earn? Rental yield answers it, as long as you know which yield you are talking about. This article explains the difference between gross and net yield, gives the formulas, a worked example you can reproduce and the mistakes that most often skew the comparison between two properties.",
+      "How long should a document be kept, and what happens next? That is the question the administrative retention period, often shortened to DUA, answers. The subject looks technical, yet it is simple once the words are set. This article explains the DUA, final disposition, culling and physical destruction, and shows what DocuPro does with them.",
     sections: [
       {
-        id: "gross-yield",
-        title: "Gross yield: a quick first benchmark",
+        id: "dua",
+        title: "The DUA: how long the document remains useful",
         blocks: [
-          { type: "p", text: "Gross yield relates the annual rent to the purchase price. It takes seconds to compute and helps rule out clearly overpriced offers before going further." },
-          { type: "note", text: "Gross yield (%) = annual rent ÷ purchase price × 100, where annual rent = monthly rent × 12." },
-          { type: "p", text: "Its weakness: it ignores everything that costs money between the purchase and the rent collected. Two properties with the same gross yield can earn very differently once costs are deducted." },
+          { type: "p", text: "The administrative retention period is the time during which a document remains useful to the organisation that produced or received it, for its operations or to justify its actions. It is not the same as a period imposed by a text: it is a management notion, which each organisation sets according to its own needs and obligations." },
+          { type: "note", text: "This article deliberately gives no period. The applicable periods depend on your regulatory framework and internal rules: they are defined with your managers and, where needed, a legal professional." },
         ],
       },
       {
-        id: "net-yield",
-        title: "Net yield: what the property really earns",
+        id: "final-disposition",
+        title: "Final disposition: what happens after the DUA",
         blocks: [
-          { type: "p", text: "Net yield compares the income you actually keep with the total investment, acquisition costs and works included. It is the figure to use to compare two properties, or a property and another investment." },
-          { type: "note", text: "Net yield (%) = (rent collected − non-recoverable charges − property tax − management fees) ÷ total investment × 100." },
-          { type: "h3", text: "What to include" },
+          { type: "p", text: "When the DUA is reached, you must decide what becomes of the document. That is the final disposition. Depending on your organisation, a document may be kept permanently because it has long-term interest, or be eliminated because it is no longer useful. Final disposition is decided by document type, not item by item, so that the rule stays readable." },
+        ],
+      },
+      {
+        id: "culling-destruction",
+        title: "Culling and physical destruction: two different things",
+        blocks: [
+          { type: "p", text: "This is the most frequent confusion. In DocuPro, culling changes a document's documentary status: you declare it “culled”. It is not physical destruction. The two steps can follow one another, but they are not the same." },
           {
-            type: "ul",
-            items: [
-              { title: "Upfront", text: "the purchase price, acquisition costs and any refurbishment works." },
-              { title: "Vacant months", text: "a property is never let twelve months out of twelve: deduct the likely vacancy from annual rent." },
-              { title: "Non-recoverable charges", text: "maintenance, insurance and charges the tenant does not reimburse." },
-              { title: "Property tax and management fees", text: "whether paid to an agency or valued at the time you spend on it." },
+            type: "table",
+            caption: "Culling and physical destruction",
+            head: ["Notion", "What it is", "In DocuPro"],
+            rows: [
+              ["Culling", "A change in the document's documentary status", "“Culled” declaration, “Culled documents” screen"],
+              ["Physical destruction", "Material elimination of the medium", "Destruction method set per document type"],
             ],
           },
+          { type: "p", text: "Keeping the two apart lets you trace the decision to cull before any material elimination, and avoids destroying anything that was not decided." },
+        ],
+      },
+      {
+        id: "in-docupro",
+        title: "What DocuPro does",
+        blocks: [
+          { type: "p", text: "In Docu-Archives, the retention rule is defined per document type: compliance, administrative retention period, final disposition and destruction method. Final dispositions and destruction methods are lists that you configure." },
+          {
+            type: "ol",
+            items: [
+              "You set the retention rule of the document type.",
+              "Documents whose DUA has been reached appear on the “Expired DUA” screen.",
+              "You select them, several at a time, and declare them “culled”.",
+              "Culled documents are found on the “Culled documents” screen.",
+            ],
+          },
+          { type: "p", text: "To see these screens on your own document types, [contact us](/contact) or look at the [pricing](/tarifs)." },
         ],
       },
       {
         id: "example",
-        title: "A step-by-step example",
+        title: "An example without figures",
         blocks: [
-          { type: "p", text: "The amounts below are round figures chosen for the demonstration, not market data. An apartment bought for FCFA 30,000,000, FCFA 33,000,000 including costs and works, let at FCFA 250,000 per month." },
+          { type: "p", text: "Take a fictitious document type, “Procurement file”. You attach a rule to it: a DUA, a final disposition chosen from your configured final dispositions and a destruction method. For each document of that type loaded into Docu-Archives, the rule applies without re-entry." },
+          { type: "p", text: "The day a document's DUA is reached, it appears on the “Expired DUA” screen. A manager goes through the list, selects what should be selected and declares the culling. The decision rests on a written rule, not on someone's memory." },
+        ],
+      },
+      {
+        id: "good-habits",
+        title: "Three useful habits",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              { title: "One rule per type", text: "avoid case-by-case exceptions: they make the collection unreadable." },
+              { title: "A traced decision", text: "keep a record of who decided to cull, and when." },
+              { title: "A business review", text: "have the producing departments review the schedule before applying it." },
+            ],
+          },
+          { type: "p", text: "The retention rule only works on documents that are filed and described: see our article on [what a folder of PDFs is missing](/blog/numeriser-nest-pas-archiver)." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Is the DUA set by law?", a: "The DUA is a management notion set by each organisation. The retention obligations that apply to your sector should be checked with your manager or a legal professional." },
+      { q: "Is culling a document the same as destroying it?", a: "No. In DocuPro, culling changes the document's documentary status. Physical destruction is a separate operation." },
+      { q: "Can several documents be processed at once?", a: "Yes. The “Expired DUA” screen allows multiple selection before declaring the documents culled." },
+      { q: "Where are culled documents found?", a: "On the “Culled documents” screen, which lists those whose culling has been declared." },
+    ],
+    productLinks: [
+      { label: "Contact", href: "/contact", text: "See the lifecycle screens of Docu-Archives." },
+      { label: "Pricing", href: "/tarifs", text: "See the DocuPro plans." },
+    ],
+    cta: { title: "Give your documents a lifecycle", text: "Contact us: we will show you the retention rule, the expired DUA screen and the culling declaration." },
+  },
+};
+
+/* ------------------------------------------------------------------ Article 5 : retrouver un document */
+
+const retrouverDocument: BlogPost = {
+  slug: "retrouver-un-document-recherche-plein-texte-ocr",
+  published: "2026-12-21",
+  updated: "2026-12-21",
+  related: ["intercalaire-qr-code-comment-ca-marche", "numeriser-nest-pas-archiver"],
+  fr: {
+    metaTitle: "Retrouver un document en quelques secondes : OCR et filtres",
+    metaDescription:
+      "OCR, recherche plein texte et filtres : comment retrouver rapidement un document numérisé, et pourquoi la qualité du scan et l'indexation comptent.",
+    h1: "Retrouver un document en quelques secondes : OCR, plein texte et filtres",
+    category: "Recherche",
+    summary: "Qualité du scan, OCR, indexation et filtres avancés : ce qui rend un document numérisé vraiment retrouvable.",
+    intro:
+      "Un document qu'on ne retrouve pas ne sert à rien. Numériser est une première étape, mais c'est la recherche qui fait gagner du temps au quotidien. Cet article explique les trois éléments qui rendent un document retrouvable : un scan lisible, un texte extrait par OCR, et une indexation soignée, puis comment les filtres affinent la recherche dans DocuPro.",
+    sections: [
+      {
+        id: "qualite-scan",
+        title: "Un bon scan, point de départ de tout",
+        blocks: [
+          { type: "p", text: "L'OCR lit l'image d'une page pour en extraire le texte. Plus la page est nette, mieux il lit. Quelques gestes simples font la différence :" },
+          {
+            type: "ul",
+            items: [
+              { title: "Une page droite", text: "un document de travers ou plié se lit moins bien." },
+              { title: "Un contraste suffisant", text: "un texte pâle, une photocopie délavée ou un fond chargé gênent la lecture." },
+              { title: "Une vitre propre", text: "les traînées et les poussières du scanner se retrouvent sur chaque page." },
+              { title: "Un fichier complet", text: "vérifiez que toutes les pages sont présentes avant de téléverser." },
+            ],
+          },
+          { type: "note", text: "Aucune reconnaissance de texte n'est parfaite. Un mauvais scan donne un texte incomplet, donc des documents plus difficiles à retrouver par leur contenu." },
+        ],
+      },
+      {
+        id: "ocr-indexation",
+        title: "L'OCR et l'indexation : deux sources de recherche",
+        blocks: [
+          { type: "p", text: "Dans DocuPro, deux informations alimentent la recherche. L'OCR fournit le texte contenu dans les pages. L'indexation fournit la description : libellé, référence et métadonnées propres au type de document, que l'assistant d'acquisition vous aide à renseigner." },
+          { type: "p", text: "Les deux se complètent. Le texte OCR retrouve un mot précis perdu au milieu d'un contrat. Les métadonnées retrouvent un document par sa nature, indépendamment de ce qu'il contient. Pour préparer un lot de façon à faciliter l'indexation, lisez l'article sur les [intercalaires QR](/blog/intercalaire-qr-code-comment-ca-marche)." },
+        ],
+      },
+      {
+        id: "plein-texte",
+        title: "La recherche plein texte",
+        blocks: [
+          { type: "p", text: "La recherche plein texte parcourt le libellé, la référence et le texte OCR des documents. Vous tapez quelques mots, vous obtenez une liste triée, paginée, dans laquelle vous ouvrez la fiche du document. Pour aller plus loin, consultez la page [OCR et recherche plein texte](/ocr-recherche-plein-texte)." },
+        ],
+      },
+      {
+        id: "filtres",
+        title: "Les filtres avancés pour affiner",
+        blocks: [
+          { type: "p", text: "Quand les résultats sont trop nombreux, les filtres resserrent la recherche. Ils se combinent :" },
           {
             type: "table",
-            caption: "Worked example of gross and net yield",
-            head: ["Step", "Calculation", "Result"],
+            caption: "Filtres de recherche disponibles",
+            head: ["Filtre", "À quoi il sert"],
             rows: [
-              ["Annual rent", "250,000 × 12", "FCFA 3,000,000"],
-              ["Gross yield", "3,000,000 ÷ 30,000,000", "10%"],
-              ["Rent collected (1 vacant month)", "250,000 × 11", "FCFA 2,750,000"],
-              ["Charges, tax and management", "assumed value", "FCFA 450,000"],
-              ["Annual net income", "2,750,000 − 450,000", "FCFA 2,300,000"],
-              ["Net yield", "2,300,000 ÷ 33,000,000", "about 7%"],
+              ["Type de document", "Se limiter à une nature de document"],
+              ["Dossier", "Chercher dans un dossier précis"],
+              ["Plan de classement", "Chercher dans une branche du plan"],
+              ["Type de fichier", "Distinguer les formats de fichier"],
+              ["Plage de dates", "Borner la période"],
             ],
             highlightLast: true,
           },
-          { type: "p", text: "The same property drops from 10% to about 7%: that is the gap gross yield hides. ImmoTopia's [rental yield calculator](/outils/rendement-locatif) runs this calculation with your own figures, free and with no sign-up." },
+          { type: "p", text: "Les résultats se trient, et la liste peut s'exporter en Excel, CSV, PDF ou Word, utile pour partager une sélection ou préparer un dossier." },
+        ],
+      },
+      {
+        id: "erreurs",
+        title: "Cinq erreurs qui rendent un fonds introuvable",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "Numériser en basse qualité pour gagner du temps : le texte extrait sera incomplet.",
+              "Laisser des champs d'indexation vides : le document ne se retrouve plus que par son contenu.",
+              "Multiplier les types de document sans nécessité : la recherche par type perd son intérêt.",
+              "Saisir la même information de façons différentes : préférez les listes de valeurs aux textes libres quand c'est possible.",
+              "Ne jamais contrôler le résultat d'un lot : une erreur répétée sur chaque pièce se corrige bien plus facilement à l'indexation que des mois plus tard.",
+            ],
+          },
+          { type: "p", text: "Chacun de ces points se corrige à la source, au moment de la numérisation et de l'indexation. C'est là que le temps passé rapporte le plus." },
+        ],
+      },
+      {
+        id: "fiche",
+        title: "Du résultat à la fiche document",
+        blocks: [
+          { type: "p", text: "Un résultat ouvre la fiche du document, avec ses informations, son indexation et son historique. La visionneuse PDF propose des vignettes, un zoom, la rotation, la recherche dans le document, l'impression et le téléchargement. Les droits s'appliquent : on ne voit que ce que l'on a le droit de voir." },
+          { type: "p", text: "Pour comprendre pourquoi un bon classement précède toute recherche, voyez l'article [numériser n'est pas archiver](/blog/numeriser-nest-pas-archiver) et le guide [choisir une GED : les critères](/guides/choisir-une-ged-criteres)." },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Que cherche la recherche plein texte ?", a: "Le libellé, la référence et le texte extrait par OCR des documents." },
+      { q: "Quels filtres peut-on combiner ?", a: "Le type de document, le dossier, le plan de classement, le type de fichier et une plage de dates." },
+      { q: "Pourquoi certains mots ne sont-ils pas trouvés ?", a: "Souvent à cause de la qualité du scan : une page floue, pâle ou de travers donne un texte incomplet. Un meilleur scan améliore la recherche." },
+      { q: "Peut-on exporter les résultats ?", a: "Oui, en Excel, CSV, PDF ou Word." },
+    ],
+    productLinks: [
+      { label: "OCR et recherche plein texte", href: "/ocr-recherche-plein-texte", text: "La recherche et les filtres de Docu-Archives en détail." },
+      { label: "Tarifs", href: "/tarifs", text: "Consulter les offres DocuPro." },
+    ],
+    cta: { title: "Retrouvez enfin vos documents", text: "Contactez-nous : nous vous montrons la recherche plein texte et les filtres sur des documents proches des vôtres." },
+  },
+  en: {
+    metaTitle: "Find a document in seconds: OCR, full text and filters",
+    metaDescription:
+      "OCR, full-text search and filters: how to quickly find a scanned document, and why scan quality and indexing matter.",
+    h1: "Find a document in seconds: OCR, full-text search and filters",
+    category: "Search",
+    summary: "Scan quality, OCR, indexing and advanced filters: what makes a scanned document truly findable.",
+    intro:
+      "A document you cannot find is of no use. Scanning is a first step, but search is what saves time every day. This article explains the three things that make a document findable: a readable scan, text extracted by OCR and careful indexing, then how filters narrow the search in DocuPro.",
+    sections: [
+      {
+        id: "scan-quality",
+        title: "A good scan, the starting point of everything",
+        blocks: [
+          { type: "p", text: "OCR reads the image of a page to extract its text. The sharper the page, the better it reads. A few simple habits make the difference:" },
+          {
+            type: "ul",
+            items: [
+              { title: "A straight page", text: "a skewed or folded document is harder to read." },
+              { title: "Enough contrast", text: "pale text, a faded photocopy or a busy background gets in the way." },
+              { title: "A clean glass", text: "streaks and dust on the scanner show up on every page." },
+              { title: "A complete file", text: "check that all pages are present before uploading." },
+            ],
+          },
+          { type: "note", text: "No text recognition is perfect. A poor scan gives incomplete text, so documents are harder to find by their content." },
+        ],
+      },
+      {
+        id: "ocr-indexing",
+        title: "OCR and indexing: two sources for search",
+        blocks: [
+          { type: "p", text: "In DocuPro, two kinds of information feed the search. OCR provides the text contained in the pages. Indexing provides the description: label, reference and metadata specific to the document type, which the acquisition wizard helps you fill in." },
+          { type: "p", text: "The two complement each other. OCR text finds a precise word lost in the middle of a contract. Metadata finds a document by its nature, regardless of what it contains. To prepare a batch so that indexing is easier, read our article on [QR separator sheets](/blog/intercalaire-qr-code-comment-ca-marche)." },
+        ],
+      },
+      {
+        id: "full-text",
+        title: "Full-text search",
+        blocks: [
+          { type: "p", text: "Full-text search scans the label, the reference and the OCR text of documents. You type a few words and get a sorted, paginated list, from which you open the document record." },
+        ],
+      },
+      {
+        id: "filters",
+        title: "Advanced filters to narrow down",
+        blocks: [
+          { type: "p", text: "When there are too many results, filters tighten the search. They can be combined:" },
+          {
+            type: "table",
+            caption: "Available search filters",
+            head: ["Filter", "What it is for"],
+            rows: [
+              ["Document type", "Limit to one kind of document"],
+              ["Folder", "Search within a specific folder"],
+              ["Classification plan", "Search within one branch of the plan"],
+              ["File type", "Tell file formats apart"],
+              ["Date range", "Bound the period"],
+            ],
+            highlightLast: true,
+          },
+          { type: "p", text: "Results can be sorted, and the list can be exported to Excel, CSV, PDF or Word, which is useful for sharing a selection or preparing a file." },
         ],
       },
       {
         id: "mistakes",
-        title: "Five mistakes that skew the calculation",
+        title: "Five mistakes that make a collection unfindable",
         blocks: [
           {
             type: "ol",
             items: [
-              "Comparing a gross yield with a net yield.",
-              "Leaving acquisition costs and works out of the investment.",
-              "Assuming the property is let all year, with no vacancy.",
-              "Counting the asking rent rather than the rent actually collected.",
-              "Not chasing late payments: late rent is yield lost. The [method for chasing unpaid rent](/blog/loyers-impayes-methode-relance) explains how.",
+              "Scanning at low quality to save time: the extracted text will be incomplete.",
+              "Leaving indexing fields empty: the document can then only be found through its content.",
+              "Multiplying document types without need: searching by type loses its value.",
+              "Entering the same information in different ways: prefer value lists to free text where possible.",
+              "Never checking the result of a batch: an error repeated on every item is far easier to fix at indexing than months later.",
             ],
           },
+          { type: "p", text: "Each of these points is fixed at the source, at the moment of scanning and indexing. That is where the time spent pays off most." },
+        ],
+      },
+      {
+        id: "record",
+        title: "From result to document record",
+        blocks: [
+          { type: "p", text: "A result opens the document record, with its information, indexing and history. The PDF viewer offers thumbnails, zoom, rotation, search within the document, printing and download. Access rights apply: you only see what you are allowed to see." },
+          { type: "p", text: "To understand why good filing comes before any search, see our article [scanning is not archiving](/blog/numeriser-nest-pas-archiver)." },
         ],
       },
     ],
     faq: [
-      { q: "What is the difference between gross and net yield?", a: "Gross yield relates annual rent to the purchase price. Net yield deducts charges, tax and management fees, and relates the remaining income to the total investment, acquisition costs and works included." },
-      { q: "Should acquisition costs be included?", a: "Yes for net yield: they are part of what you actually invested. Ignoring them gives a flattering but wrong yield." },
-      { q: "Does the calculation account for a loan?", a: "No, yield is calculated before financing. To measure your real monthly effort, subtract the loan repayments from the net income afterwards." },
+      { q: "What does full-text search look through?", a: "The label, the reference and the text extracted by OCR from the documents." },
+      { q: "Which filters can be combined?", a: "Document type, folder, classification plan, file type and a date range." },
+      { q: "Why are some words not found?", a: "Often because of scan quality: a blurred, pale or skewed page gives incomplete text. A better scan improves the search." },
+      { q: "Can results be exported?", a: "Yes, to Excel, CSV, PDF or Word." },
     ],
     productLinks: [
-      { label: "Rental yield calculator", href: "/outils/rendement-locatif", text: "Gross yield, net yield and cash flow, free and with no sign-up." },
-      { label: "Free tools", href: "/outils", text: "Rent receipt, lease, commission and more." },
+      { label: "Contact", href: "/contact", text: "See search and filters on documents like yours." },
+      { label: "Pricing", href: "/tarifs", text: "See the DocuPro plans." },
     ],
-    cta: { title: "Track the real yield of your properties", text: "A 30-minute demo, no commitment, to see how ImmoTopia tracks rent, charges and collections property by property." },
-  },
-};
-
-/* ------------------------------------------------------------------ Article 2 : loyers impayés */
-
-const loyersImpayes: BlogPost = {
-  slug: "loyers-impayes-methode-relance",
-  published: "2026-11-04",
-  updated: "2026-11-04",
-  related: ["rendement-locatif-brut-net-calcul"],
-  fr: {
-    metaTitle: "Loyers impayés : une méthode de relance en 4 étapes",
-    metaDescription:
-      "Un loyer en retard se traite vite et calmement : repérer, relancer, convenir d'un échéancier, formaliser. Une méthode simple pour agences et propriétaires.",
-    h1: "Loyers impayés : une méthode de relance en 4 étapes",
-    category: "Gestion locative",
-    summary: "Repérer, relancer, convenir d'un échéancier, formaliser : une méthode simple pour traiter un loyer en retard.",
-    intro:
-      "Un loyer en retard ne devient un impayé durable que lorsqu'on le laisse traîner. Dans la plupart des cas, une relance rapide, polie et tracée suffit. Cet article propose une méthode en quatre étapes que chaque agence ou propriétaire peut appliquer, du premier jour de retard jusqu'à l'accord écrit, sans jamais perdre l'historique des échanges.",
-    sections: [
-      {
-        id: "reperer",
-        title: "Étape 1 : repérer le retard dès le premier jour",
-        blocks: [
-          { type: "p", text: "Le premier ennemi est le retard qu'on ne voit pas. Pointez les encaissements à date fixe, chaque mois, et listez les baux dont le loyer n'est pas arrivé. Plus l'écart est détecté tôt, plus il est simple à régler." },
-          { type: "p", text: "Un suivi par tableur demande une discipline que le quotidien érode vite. Dans un logiciel de gestion locative, les loyers attendus et les encaissements se comparent bail par bail ; voir la [gestion locative d'ImmoTopia](/gestion-locative-cote-divoire)." },
-        ],
-      },
-      {
-        id: "relancer",
-        title: "Étape 2 : relancer simplement",
-        blocks: [
-          { type: "p", text: "Le premier contact est un rappel courtois : un message court, qui nomme le mois concerné, le montant attendu et les moyens de paiement disponibles. Beaucoup de retards sont des oublis ou des difficultés passagères." },
-          {
-            type: "ul",
-            items: [
-              { title: "Un canal habituel", text: "appel, WhatsApp ou e-mail, celui que le locataire lit réellement." },
-              { title: "Un ton neutre", text: "on rappelle un fait, on ne juge pas." },
-              { title: "Une trace écrite", text: "notez la date, le canal et la réponse reçue." },
-            ],
-          },
-        ],
-      },
-      {
-        id: "echeancier",
-        title: "Étape 3 : convenir d'un échéancier réaliste",
-        blocks: [
-          { type: "p", text: "Si le locataire ne peut pas payer en une fois, mieux vaut un échéancier court, tenable et daté qu'une promesse floue. Proposez des dates précises et un montant par échéance, puis demandez une confirmation par écrit." },
-        ],
-      },
-      {
-        id: "formaliser",
-        title: "Étape 4 : formaliser et garder les preuves",
-        blocks: [
-          { type: "p", text: "Si le retard persiste malgré l'accord, passez à un courrier formel qui rappelle les sommes dues et les échanges précédents. Un dossier propre (quittances émises, relances datées, échéancier accepté) facilite la suite, quelle qu'elle soit." },
-          { type: "note", text: "Les démarches légales dépendent du bail et de la réglementation applicable : en cas de litige, rapprochez-vous d'un professionnel du droit avant d'agir." },
-        ],
-      },
-    ],
-    faq: [
-      { q: "Quand faut-il relancer un locataire en retard ?", a: "Dès les premiers jours de retard. Une relance rapide et courtoise règle la plupart des cas avant qu'ils ne s'installent." },
-      { q: "Faut-il toujours accepter un échéancier ?", a: "Pas systématiquement : c'est un choix du bailleur. Quand il est accepté, il doit être court, daté, chiffré et confirmé par écrit." },
-      { q: "Quelles preuves conserver ?", a: "Les quittances émises, les dates et canaux de chaque relance, les réponses du locataire et l'échéancier accepté. Un [guide sur les relances en CRM immobilier](/guides/crm-immobilier-relances) détaille la méthode côté suivi commercial." },
-    ],
-    productLinks: [
-      { label: "Quittance de loyer gratuite", href: "/outils/quittance-de-loyer", text: "Générez une quittance en quelques secondes, sans inscription." },
-      { label: "Gestion locative avec ImmoTopia", href: "/gestion-locative-cote-divoire", text: "Loyers attendus, encaissements et relances au même endroit." },
-    ],
-    cta: { title: "Ne laissez plus un retard devenir un impayé", text: "Une démonstration de 30 minutes, sans engagement, pour voir le suivi des loyers et des relances dans ImmoTopia." },
-  },
-  en: {
-    metaTitle: "Unpaid rent: a 4-step method to chase late payments",
-    metaDescription:
-      "Late rent is best handled quickly and calmly: spot it, chase it, agree a payment plan, document it. A simple method for agencies and landlords.",
-    h1: "Unpaid rent: a 4-step method to chase late payments",
-    category: "Property management",
-    summary: "Spot it, chase it, agree a payment plan, document it: a simple method for dealing with late rent.",
-    intro:
-      "Late rent only turns into lasting arrears when it is left to drift. Most of the time, a prompt, polite and recorded reminder is enough. This article offers a four-step method any agency or landlord can apply, from the first day of delay to the written agreement, without ever losing the history of exchanges.",
-    sections: [
-      {
-        id: "spot",
-        title: "Step 1: spot the delay on day one",
-        blocks: [
-          { type: "p", text: "The first enemy is the delay nobody notices. Check collections on a fixed date every month and list the leases whose rent has not arrived. The earlier the gap is detected, the simpler it is to settle." },
-          { type: "p", text: "Spreadsheet tracking demands a discipline that daily work quickly erodes. In property management software, expected rent and collections are compared lease by lease: see [ImmoTopia](/tarifs) for the plans." },
-        ],
-      },
-      {
-        id: "chase",
-        title: "Step 2: chase simply",
-        blocks: [
-          { type: "p", text: "The first contact is a courteous reminder: a short message naming the month concerned, the amount due and the payment methods available. Many delays are oversights or temporary difficulties." },
-          {
-            type: "ul",
-            items: [
-              { title: "The usual channel", text: "call, WhatsApp or email, whichever the tenant actually reads." },
-              { title: "A neutral tone", text: "state a fact, do not judge." },
-              { title: "A written record", text: "note the date, the channel and the reply received." },
-            ],
-          },
-        ],
-      },
-      {
-        id: "plan",
-        title: "Step 3: agree a realistic payment plan",
-        blocks: [
-          { type: "p", text: "If the tenant cannot pay in one go, a short, achievable and dated plan beats a vague promise. Propose precise dates and an amount per instalment, then ask for written confirmation." },
-        ],
-      },
-      {
-        id: "document",
-        title: "Step 4: document and keep the evidence",
-        blocks: [
-          { type: "p", text: "If the delay continues despite the agreement, move to a formal letter recalling the sums due and previous exchanges. A clean file (receipts issued, dated reminders, accepted plan) makes any next step easier." },
-          { type: "note", text: "Legal steps depend on the lease and the applicable regulations: in case of a dispute, consult a legal professional before acting." },
-        ],
-      },
-    ],
-    faq: [
-      { q: "When should a late tenant be chased?", a: "Within the first days of delay. A prompt, courteous reminder settles most cases before they settle in." },
-      { q: "Should a payment plan always be accepted?", a: "Not necessarily: it is the landlord's choice. When accepted, it should be short, dated, itemised and confirmed in writing." },
-      { q: "What evidence should be kept?", a: "Receipts issued, the date and channel of each reminder, the tenant's replies and the accepted payment plan. You can generate a receipt with the free [rent receipt tool](/outils/quittance-de-loyer)." },
-    ],
-    productLinks: [
-      { label: "Free rent receipt", href: "/outils/quittance-de-loyer", text: "Generate a receipt in seconds, no sign-up." },
-      { label: "Pricing", href: "/tarifs", text: "See the ImmoTopia plans." },
-    ],
-    cta: { title: "Stop late rent turning into arrears", text: "A 30-minute demo, no commitment, to see rent and reminder tracking in ImmoTopia." },
-  },
-};
-
-/* ------------------------------------------------------------------ Article 3 : contrat de bail d'habitation */
-
-const contratBailHabitation: BlogPost = {
-  slug: "guide-contrat-de-bail-habitation-loi-ivoirienne",
-  published: "2026-11-24",
-  updated: "2026-11-24",
-  related: ["loyers-impayes-methode-relance", "rendement-locatif-brut-net-calcul"],
-  fr: {
-    metaTitle: "Contrat de bail habitation et loi ivoirienne : le guide",
-    metaDescription:
-      "Conseils d'experts et méthodes éprouvées sur : contrat de bail habitation loi ivoirienne. Solutions concrètes et accompagnement par ImmoTopia.",
-    h1: "Contrat de bail habitation en Côte d'Ivoire : le guide pratique",
-    category: "Gestion locative",
-    summary: "Les erreurs fréquentes, une méthode en 4 étapes et les bénéfices d'un contrat de bail d'habitation bien tenu en Côte d'Ivoire.",
-    intro:
-      "Le contrat de bail est le document sur lequel repose toute la relation entre un bailleur et son locataire. Pour les propriétaires bailleurs, les agences immobilières, les gestionnaires de patrimoine et les syndics d'Abidjan et de Côte d'Ivoire, un contrat de bail d'habitation clair et bien suivi évite la plupart des litiges. Ce guide présente les difficultés courantes, une méthode en quatre étapes et les bénéfices à long terme. Il ne remplace pas un conseil juridique : les règles applicables en droit ivoirien se vérifient auprès d'un professionnel du droit.",
-    sections: [
-      {
-        id: "defis",
-        title: "1. Les défis majeurs rencontrés sur le terrain",
-        blocks: [
-          { type: "p", text: "Les difficultés autour du bail d'habitation viennent rarement d'un seul point : elles s'accumulent quand le contrat est rédigé vite et rarement relu." },
-          {
-            type: "ul",
-            items: [
-              { title: "Un contrat incomplet", text: "parties, logement, loyer, charges, durée et dépôt de garantie mal précisés ouvrent la porte aux désaccords." },
-              { title: "Des modèles recopiés", text: "un modèle ancien ou copié d'un autre bail ne correspond pas toujours au logement ni à la réglementation en vigueur." },
-              { title: "Un état des lieux négligé", text: "sans état des lieux d'entrée et de sortie, la restitution du dépôt de garantie devient difficile à justifier." },
-              { title: "Un suivi dispersé", text: "baux, avenants, quittances et paiements éparpillés entre classeurs, tableurs et messages font perdre l'historique." },
-              { title: "Des échéances oubliées", text: "fin de bail, révision du loyer ou renouvellement non anticipés." },
-            ],
-          },
-          { type: "note", text: "Les démarches légales dépendent du bail et de la réglementation applicable : en cas de doute, rapprochez-vous d'un avocat, d'un notaire ou d'un professionnel du droit avant de signer." },
-        ],
-      },
-      {
-        id: "methode",
-        title: "2. La méthode en 4 étapes clés",
-        blocks: [
-          {
-            type: "ol",
-            items: [
-              { title: "Audit et état des lieux des besoins", text: "relisez vos baux en cours, listez les clauses manquantes ou floues et repérez les échéances à venir (fins de bail, révisions)." },
-              { title: "Choix de la solution ou des outils adaptés", text: "retenez un modèle de contrat validé par un professionnel du droit et un outil de suivi des baux. Le [modèle de bail d'habitation](/outils/bail-habitation) d'ImmoTopia est gratuit ; faites-le valider avant usage." },
-              { title: "Mise en place pratique et formation des équipes", text: "rédigez chaque contrat à partir du même modèle, joignez l'état des lieux, enregistrez le bail avec son échéancier et expliquez la marche à suivre à chacun." },
-              { title: "Mesure du retour sur investissement et optimisation continue", text: "contrôlez régulièrement les loyers encaissés, les retards et les litiges, puis ajustez votre modèle et vos pratiques." },
-            ],
-          },
-          { type: "p", text: "Un logiciel de gestion locative aide à tenir ces étapes : chaque bail génère son échéancier, et son renouvellement, son avenant ou sa résiliation se font depuis l'application, avec l'historique conservé. Voir la [gestion locative d'ImmoTopia](/gestion-locative-cote-divoire)." },
-        ],
-      },
-      {
-        id: "avantages",
-        title: "3. Les avantages compétitifs à long terme",
-        blocks: [
-          { type: "p", text: "Une bonne maîtrise du contrat de bail d'habitation transforme l'efficacité de l'organisation :" },
-          {
-            type: "ul",
-            items: [
-              { title: "Moins de litiges", text: "des engagements clairs et des preuves conservées réduisent les contestations." },
-              { title: "Un suivi plus rapide", text: "les loyers attendus et les paiements se comparent bail par bail." },
-              { title: "Une image plus professionnelle", text: "propriétaires et locataires retrouvent leurs documents et leur historique." },
-              { title: "Du temps pour se développer", text: "moins de ressaisies et de recherches, plus de temps pour de nouveaux mandats." },
-            ],
-          },
-        ],
-      },
-      {
-        id: "conclusion",
-        title: "Conclusion",
-        blocks: [
-          { type: "p", text: "Optimiser son contrat de bail d'habitation, c'est d'abord un modèle clair et validé, ensuite un suivi rigoureux dans la durée. Pour voir comment ImmoTopia organise vos baux, vos échéances et vos quittances, contactez l'équipe ou demandez une démonstration." },
-        ],
-      },
-    ],
-    faq: [
-      { q: "Combien de temps faut-il pour optimiser sa démarche ?", a: "Avec une approche structurée et les outils d'ImmoTopia, les premiers résultats concrets sont généralement visibles dès les premières semaines." },
-      { q: "Quelle est la première étape recommandée ?", a: "Réaliser un diagnostic initial de vos processus actuels afin d'identifier les priorités à fort impact : relisez vos baux en cours et listez les clauses ou échéances à reprendre." },
-    ],
-    productLinks: [
-      { label: "Modèle de bail d'habitation", href: "/outils/bail-habitation", text: "Générez un modèle de contrat, gratuitement et sans inscription." },
-      { label: "Gestion locative avec ImmoTopia", href: "/gestion-locative-cote-divoire", text: "Baux, échéancier, quittances et historique au même endroit." },
-    ],
-    cta: { title: "Mettez vos baux sous contrôle", text: "Une démonstration de 30 minutes, sans engagement, pour voir le suivi des baux dans ImmoTopia." },
-  },
-  en: {
-    metaTitle: "Residential lease agreement in Côte d'Ivoire: a guide",
-    metaDescription:
-      "Practical advice on your residential lease agreement under Ivorian law: common pitfalls, a 4-step method and long-term benefits, with ImmoTopia.",
-    h1: "Residential lease in Côte d'Ivoire: the practical guide",
-    category: "Property management",
-    summary: "Common pitfalls, a 4-step method and the benefits of a well-kept residential lease in Côte d'Ivoire.",
-    intro:
-      "The lease agreement is the document on which the whole relationship between a landlord and a tenant rests. For landlords, estate agencies, asset managers and property managers in Abidjan and across Côte d'Ivoire, a clear and well-tracked residential lease prevents most disputes. This guide covers common difficulties, a four-step method and the long-term benefits. It does not replace legal advice: the rules that apply under Ivorian law should be checked with a legal professional.",
-    sections: [
-      {
-        id: "challenges",
-        title: "1. The main challenges on the ground",
-        blocks: [
-          { type: "p", text: "Lease problems rarely come from a single point: they pile up when the contract is drafted quickly and seldom reviewed." },
-          {
-            type: "ul",
-            items: [
-              { title: "An incomplete contract", text: "parties, property, rent, charges, term and deposit left vague open the door to disagreements." },
-              { title: "Copied templates", text: "an old template, or one copied from another lease, may not fit the property or the regulations in force." },
-              { title: "A neglected inventory", text: "without entry and exit inventories, returning the deposit is hard to justify." },
-              { title: "Scattered tracking", text: "leases, amendments, receipts and payments spread across folders, spreadsheets and messages lose the history." },
-              { title: "Forgotten deadlines", text: "lease end, rent review or renewal not anticipated." },
-            ],
-          },
-          { type: "note", text: "Legal steps depend on the lease and the applicable regulations: if in doubt, consult a lawyer, notary or legal professional before signing." },
-        ],
-      },
-      {
-        id: "method",
-        title: "2. The 4-step method",
-        blocks: [
-          {
-            type: "ol",
-            items: [
-              { title: "Audit and needs assessment", text: "review your current leases, list missing or vague clauses and spot upcoming deadlines (lease ends, rent reviews)." },
-              { title: "Choose the right solution or tools", text: "pick a contract template validated by a legal professional and a tool to track leases. ImmoTopia's [residential lease template](/outils/bail-habitation) is free; have it validated before use." },
-              { title: "Practical setup and team training", text: "draft each contract from the same template, attach the inventory, record the lease with its schedule and explain the process to everyone." },
-              { title: "Measure the return and keep improving", text: "regularly check rent collected, delays and disputes, then adjust your template and practices." },
-            ],
-          },
-          { type: "p", text: "Property management software helps keep to these steps: each lease generates its schedule, and renewal, amendment or termination are handled from the application with the history kept. See the [pricing](/tarifs) for the plans." },
-        ],
-      },
-      {
-        id: "benefits",
-        title: "3. The long-term competitive advantages",
-        blocks: [
-          { type: "p", text: "Mastering the residential lease agreement transforms the organisation's efficiency:" },
-          {
-            type: "ul",
-            items: [
-              { title: "Fewer disputes", text: "clear commitments and kept evidence reduce challenges." },
-              { title: "Faster tracking", text: "expected rent and payments are compared lease by lease." },
-              { title: "A more professional image", text: "owners and tenants find their documents and history." },
-              { title: "Time to grow", text: "less re-entry and searching, more time for new mandates." },
-            ],
-          },
-        ],
-      },
-      {
-        id: "conclusion",
-        title: "Conclusion",
-        blocks: [
-          { type: "p", text: "Optimising a residential lease starts with a clear, validated template, then rigorous tracking over time. To see how ImmoTopia organises your leases, schedules and receipts, contact the team or request a demo." },
-        ],
-      },
-    ],
-    faq: [
-      { q: "How long does it take to optimise your approach?", a: "With a structured approach and ImmoTopia's tools, the first concrete results are generally visible within the first weeks." },
-      { q: "What is the recommended first step?", a: "Run an initial review of your current processes to identify high-impact priorities: review your current leases and list the clauses or deadlines to revisit." },
-    ],
-    productLinks: [
-      { label: "Residential lease template", href: "/outils/bail-habitation", text: "Generate a lease template, free and with no sign-up." },
-      { label: "Pricing", href: "/tarifs", text: "See the ImmoTopia plans." },
-    ],
-    cta: { title: "Get your leases under control", text: "A 30-minute demo, no commitment, to see lease tracking in ImmoTopia." },
-  },
-};
-
-/* ------------------------------------------------------------------ Article 4 : actualité, hausse des loyers à Abidjan */
-
-const hausseLoyersAbidjan: BlogPost = {
-  slug: "actu-cote-d-ivoire-hausse-permanente-des-loyers-a-abidjan-si",
-  published: "2026-11-29",
-  updated: "2026-11-29",
-  related: ["loyers-impayes-methode-relance", "rendement-locatif-brut-net-calcul"],
-  fr: {
-    metaTitle: "Côte d'Ivoire : hausse des loyers à Abidjan, que faire ?",
-    metaDescription:
-      "Hausse des loyers à Abidjan : ce que dit Siriki Sangaré (CNPC-CI), ce que cela change pour bailleurs et agences, et 3 actions à engager dès maintenant.",
-    h1: "Hausse permanente des loyers à Abidjan : ce qui change pour vous",
-    category: "Actualité",
-    summary: "Siriki Sangaré (CNPC-CI) juge la hausse des loyers à Abidjan durable : les impacts pour les bailleurs et les agences, et trois actions à engager.",
-    intro:
-      "Le 12 février 2026, Koaci a rapporté une déclaration de Siriki Sangaré (CNPC-CI) sur le marché locatif d'Abidjan. Ce billet revient sur les faits, propose une lecture pour les propriétaires bailleurs, les agences immobilières, les gestionnaires de patrimoine et les syndics de Côte d'Ivoire, puis trois actions à engager. Il s'agit d'une analyse d'actualité, pas d'un avis juridique ni d'une prévision de loyers.",
-    sections: [
-      {
-        id: "faits",
-        title: "1. Ce qui vient de se passer : les faits",
-        blocks: [
-          { type: "p", text: "Selon Koaci (12 février 2026), Siriki Sangaré (CNPC-CI) est formel sur la hausse des loyers à Abidjan, qu'il présente comme permanente. Le titre de l'article rapporte cette phrase :" },
-          { type: "note", text: "« Tant que nous ne produirons pas plus de logements que la demande, les loyers ne baisseront pas »" },
-          { type: "p", text: "L'idée est simple : tant que l'offre de logements reste inférieure à la demande, la pression sur les loyers demeure. Pour le détail des propos, consultez l'[article original de Koaci](https://www.koaci.com/article/2026/02/12/cote-divoire/societe/cote-divoire-hausse-permanente-des-loyers-a-abidjan-siriki-sangare-cnpc-ci-formel-tant-que-nous-ne-produirons-pas-plus-de-logements-que-la-demande-les-loyers-ne-baisseront-pas_194304.html)." },
-        ],
-      },
-      {
-        id: "decryptage",
-        title: "2. Décryptage : les impacts concrets pour votre activité",
-        blocks: [
-          { type: "p", text: "Si cette lecture du marché se confirme, plusieurs sujets se posent aux professionnels, sans qu'on puisse en chiffrer l'ampleur ici :" },
-          {
-            type: "ul",
-            items: [
-              { title: "Pour les propriétaires bailleurs", text: "la question du loyer à la relocation ou à la révision se pose plus souvent, avec le besoin de justifier le montant retenu et de respecter le bail et la réglementation applicables." },
-              { title: "Pour les agences et gestionnaires de patrimoine", text: "le volume de baux à suivre, de révisions et de renouvellements augmente la charge de travail et le risque d'oubli d'échéance." },
-              { title: "Pour les syndics", text: "des loyers plus élevés pèsent sur les budgets des locataires et peuvent rendre le suivi des retards de paiement plus sensible." },
-              { title: "Risques à anticiper", text: "impayés, litiges sur la révision du loyer, échéances de bail manquées. Opportunité : une gestion rigoureuse et documentée rassure propriétaires et locataires." },
-            ],
-          },
-          { type: "note", text: "Les règles qui encadrent la révision d'un loyer en droit ivoirien se vérifient auprès d'un avocat, d'un notaire ou d'un professionnel du droit." },
-        ],
-      },
-      {
-        id: "conseils",
-        title: "3. Nos conseils : trois actions prioritaires",
-        blocks: [
-          {
-            type: "ol",
-            items: [
-              { title: "Faire l'inventaire de vos baux", text: "listez les loyers, les dates de fin et de révision de chaque bail, pour savoir ce qui arrive à échéance. Le [modèle de bail d'habitation](/outils/bail-habitation) d'ImmoTopia est gratuit ; faites-le valider avant usage." },
-              { title: "Suivre les loyers attendus et encaissés", text: "comparez bail par bail ce qui est dû et ce qui est payé, et relancez vite. Voir notre méthode pour les [loyers impayés](/blog/loyers-impayes-methode-relance)." },
-              { title: "Centraliser l'historique", text: "baux, avenants, quittances et paiements au même endroit, pour justifier chaque décision auprès du propriétaire ou du locataire." },
-            ],
-          },
-        ],
-      },
-      {
-        id: "conclusion",
-        title: "4. Conclusion et accompagnement",
-        blocks: [
-          { type: "p", text: "Que les loyers montent ou non, la maîtrise de vos baux et de vos encaissements reste la base d'une gestion sereine. ImmoTopia est un logiciel de [gestion locative en Côte d'Ivoire](/gestion-locative-cote-divoire) : chaque bail génère son échéancier, et les paiements et quittances se suivent depuis l'application. Contactez l'équipe ou demandez une démonstration." },
-        ],
-      },
-    ],
-    faq: [
-      { q: "Qu'est-ce que cette actualité change concrètement ?", a: "Elle rappelle l'intérêt de suivre de près vos baux, vos échéances de révision et vos encaissements, et de vous appuyer sur des outils modernes et un cadre juridique vérifié." },
-      { q: "Comment ImmoTopia vous accompagne sur ce sujet ?", a: "ImmoTopia centralise vos baux, leur échéancier, les paiements et les quittances, et vous pouvez demander une démonstration pour voir le suivi en pratique." },
-    ],
-    productLinks: [
-      { label: "Gestion locative avec ImmoTopia", href: "/gestion-locative-cote-divoire", text: "Baux, échéancier, quittances et historique au même endroit." },
-      { label: "Modèle de bail d'habitation", href: "/outils/bail-habitation", text: "Générez un modèle de contrat, gratuitement et sans inscription." },
-    ],
-    cta: { title: "Gardez la main sur vos baux et vos loyers", text: "Une démonstration de 30 minutes, sans engagement, pour voir le suivi des loyers dans ImmoTopia." },
-  },
-  en: {
-    metaTitle: "Côte d'Ivoire: rising rents in Abidjan, what to do?",
-    metaDescription:
-      "Rising rents in Abidjan: what Siriki Sangaré (CNPC-CI) said, what it means for landlords and agencies, and 3 actions to take now with ImmoTopia.",
-    h1: "Permanent rent increases in Abidjan: what it means for you",
-    category: "News",
-    summary: "Siriki Sangaré (CNPC-CI) says rent rises in Abidjan will last: the impact on landlords and agencies, and three actions to take.",
-    intro:
-      "On 12 February 2026, Koaci reported a statement by Siriki Sangaré (CNPC-CI) on the Abidjan rental market. This post reviews the facts, offers a reading for landlords, estate agencies, asset managers and property managers in Côte d'Ivoire, then three actions to take. It is a news analysis, not legal advice or a rent forecast.",
-    sections: [
-      {
-        id: "facts",
-        title: "1. What just happened: the facts",
-        blocks: [
-          { type: "p", text: "According to Koaci (12 February 2026), Siriki Sangaré (CNPC-CI) is firm that rents in Abidjan keep rising, which he describes as permanent. The article's headline reports this sentence:" },
-          { type: "note", text: "“As long as we do not produce more housing than demand, rents will not fall”" },
-          { type: "p", text: "The idea is simple: as long as housing supply stays below demand, pressure on rents remains. For the full remarks, read the [original Koaci article](https://www.koaci.com/article/2026/02/12/cote-divoire/societe/cote-divoire-hausse-permanente-des-loyers-a-abidjan-siriki-sangare-cnpc-ci-formel-tant-que-nous-ne-produirons-pas-plus-de-logements-que-la-demande-les-loyers-ne-baisseront-pas_194304.html) (in French)." },
-        ],
-      },
-      {
-        id: "analysis",
-        title: "2. Analysis: the concrete impact on your business",
-        blocks: [
-          { type: "p", text: "If this reading of the market holds, several topics arise for professionals, though their scale cannot be quantified here:" },
-          {
-            type: "ul",
-            items: [
-              { title: "For landlords", text: "the question of rent at re-letting or review comes up more often, with the need to justify the amount and respect the lease and applicable regulations." },
-              { title: "For agencies and asset managers", text: "the number of leases to track, reviews and renewals increases the workload and the risk of a missed deadline." },
-              { title: "For property managers", text: "higher rents weigh on tenants' budgets and can make late-payment follow-up more sensitive." },
-              { title: "Risks to anticipate", text: "arrears, disputes over rent reviews, missed lease deadlines. Opportunity: rigorous, documented management reassures owners and tenants." },
-            ],
-          },
-          { type: "note", text: "The rules governing rent reviews under Ivorian law should be checked with a lawyer, notary or legal professional." },
-        ],
-      },
-      {
-        id: "advice",
-        title: "3. Our advice: three priority actions",
-        blocks: [
-          {
-            type: "ol",
-            items: [
-              { title: "Take stock of your leases", text: "list the rent, end date and review date of each lease to know what is coming due. ImmoTopia's [residential lease template](/outils/bail-habitation) is free; have it validated before use." },
-              { title: "Track expected and collected rent", text: "compare, lease by lease, what is due and what is paid, and follow up quickly. See our method for [late rent](/blog/loyers-impayes-methode-relance)." },
-              { title: "Centralise the history", text: "leases, amendments, receipts and payments in one place, to justify each decision to the owner or the tenant." },
-            ],
-          },
-        ],
-      },
-      {
-        id: "conclusion",
-        title: "4. Conclusion and support",
-        blocks: [
-          { type: "p", text: "Whether rents rise or not, mastering your leases and collections remains the basis of calm management. ImmoTopia is property management software: each lease generates its schedule, and payments and receipts are tracked from the application. Contact the team or request a demo." },
-        ],
-      },
-    ],
-    faq: [
-      { q: "What does this news change in practice?", a: "It is a reminder to closely track your leases, rent review deadlines and collections, and to rely on modern tools and a verified legal framework." },
-      { q: "How does ImmoTopia support you on this topic?", a: "ImmoTopia centralises your leases, their schedule, payments and receipts, and you can request a demo to see the tracking in practice." },
-    ],
-    productLinks: [
-      { label: "Residential lease template", href: "/outils/bail-habitation", text: "Generate a lease template, free and with no sign-up." },
-      { label: "Pricing", href: "/tarifs", text: "See the ImmoTopia plans." },
-    ],
-    cta: { title: "Stay in control of your leases and rents", text: "A 30-minute demo, no commitment, to see rent tracking in ImmoTopia." },
+    cta: { title: "Find your documents at last", text: "Contact us: we will show you full-text search and filters on documents close to your own." },
   },
 };
 
 /** Le plus récent en premier */
-export const posts: BlogPost[] = [hausseLoyersAbidjan, contratBailHabitation, loyersImpayes, rendementLocatif];
+export const posts: BlogPost[] = [numeriserPasArchiver, intercalaireQr, courrierDecharge, duaExpliquee, retrouverDocument];
 
 export const postBySlug = (slug: string) => posts.find((p) => p.slug === slug);
 export const blogHref = (slug?: string) => (slug ? `/blog/${slug}` : "/blog");
