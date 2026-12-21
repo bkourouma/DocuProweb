@@ -1,26 +1,38 @@
-import { faqGroups, landings } from "@/lib/landings";
+import { faqGroups } from "@/lib/faq";
+import { JsonLd } from "./json-ld";
+import { getI18n } from "@/lib/i18n-server";
+import { landings } from "@/lib/landings";
 import { FinalCta } from "./final-cta";
 import { Navbar } from "./navbar";
 import { PageHero } from "./page-hero";
 import { SmartLink } from "./smart-link";
 
-/** FAQ générale (reprise de l'ancienne page /ressources/faq). */
-export function FaqPage() {
+const linkClass = "inline-block py-3 text-sm font-medium break-words md:py-0 text-brand-600 hover:underline";
+
+/** FAQ générale DocuPro, bilingue : le contenu vit dans src/lib/faq.ts. */
+export async function FaqPage() {
+  const { t, locale } = await getI18n();
+  const lang = locale === "fr" ? "fr" : "en";
+  const groups = faqGroups.map((g) => ({ title: g.title[lang], items: g.items.map((f) => ({ q: f.q[lang], a: f.a[lang] })) }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqGroups.flatMap((g) => g.items).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    inLanguage: lang,
+    mainEntity: groups.flatMap((g) => g.items).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
   return (
     <>
       <Navbar />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <main className="bg-paper">
-        <PageHero eyebrow="FAQ" title="Vos questions sur DocuPro">
-          Tarifs, fonctionnalités, sécurité, démarrage : les réponses aux questions les plus fréquentes.
+        <PageHero eyebrow="FAQ" title={t("Vos questions sur DocuPro", "Your questions about DocuPro")}>
+          {t(
+            "Produit, numérisation, recherche, conservation, courrier, sécurité, hébergement, IA : les réponses aux questions les plus fréquentes.",
+            "Product, scanning, search, retention, mail, security, hosting, AI: answers to the most frequently asked questions.",
+          )}
         </PageHero>
         <div className="mx-auto max-w-3xl px-5 py-10 sm:py-16">
-          {faqGroups.map((g) => (
+          {groups.map((g) => (
             <section key={g.title} className="mb-10 sm:mb-12">
               <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight">{g.title}</h2>
               <div className="mt-5 divide-y divide-ink-900/[0.07] rounded-[22px] bg-white ring-1 ring-ink-900/[0.07]">
@@ -41,20 +53,39 @@ export function FaqPage() {
             </section>
           ))}
           <section>
-            <h2 className="font-display text-xl font-bold tracking-tight sm:text-2xl">Pour aller plus loin</h2>
+            <h2 className="font-display text-xl font-bold tracking-tight sm:text-2xl">{t("Pour aller plus loin", "Going further")}</h2>
             <ul className="mt-5 grid gap-1 sm:grid-cols-2 md:gap-2">
               <li>
-                <SmartLink href="/wiki" className="inline-block py-3 text-sm font-medium break-words md:py-0 text-brand-600 hover:underline">
-                  Wiki des fonctionnalités : toutes les actions, une à une
+                <SmartLink href="/tarifs" className={linkClass}>
+                  {t("Tarifs", "Pricing")}
                 </SmartLink>
               </li>
-              {landings.map((l) => (
-                <li key={l.slug}>
-                  <SmartLink href={`/${l.slug}`} className="inline-block py-3 text-sm font-medium break-words md:py-0 text-brand-600 hover:underline">
-                    {l.h1}
-                  </SmartLink>
-                </li>
-              ))}
+              <li>
+                <SmartLink href="/versions" className={linkClass}>
+                  {t("Historique des versions", "Version history")}
+                </SmartLink>
+              </li>
+              <li>
+                <SmartLink href="/contact" className={linkClass}>
+                  {t("Demander une démonstration", "Request a demo")}
+                </SmartLink>
+              </li>
+              {locale === "fr" && (
+                <>
+                  <li>
+                    <SmartLink href="/wiki" className={linkClass}>
+                      Wiki des fonctionnalités : toutes les actions, une à une
+                    </SmartLink>
+                  </li>
+                  {landings.map((l) => (
+                    <li key={l.slug}>
+                      <SmartLink href={`/${l.slug}`} className={linkClass}>
+                        {l.h1}
+                      </SmartLink>
+                    </li>
+                  ))}
+                </>
+              )}
             </ul>
           </section>
         </div>

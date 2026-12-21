@@ -1,6 +1,6 @@
 import { localizeHref, type Locale } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
-import { getActivePacks } from "@/lib/pricing";
+import { getActivePacks, offerJsonLd } from "@/lib/pricing";
 import { contact, docuproProfiles, legal, postalAddress, SITE_URL } from "@/lib/site";
 
 // Données structurées schema.org : aident Google à comprendre qui édite le site et ce qui est vendu.
@@ -104,26 +104,9 @@ export async function SoftwareJsonLd() {
           "Document management and electronic archiving: Docu-Archives (scanning, indexing, search, archiving) and Docu-Courriers (incoming and outgoing mail, assignment, signature folder, due dates), with the DocuPro IA assistant.",
         ),
         publisher: { "@id": `${SITE_URL}/#organization` },
-        offers: getActivePacks(locale).map((p) => ({
-          "@type": "Offer",
-          name: t(`Pack ${p.name}`, `${p.name} pack`),
-          description: t(
-            `${p.audience}. Inclus : ${p.included}. Premier mois offert, sans engagement.`,
-            `${p.audience}. Included: ${p.included}. First month free, no commitment.`,
-          ),
-          price: p.monthly,
-          priceCurrency: "XOF",
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: p.monthly,
-            priceCurrency: "XOF",
-            unitCode: "MON",
-            valueAddedTaxIncluded: false,
-          },
-          url: absolute(locale, "/tarifs"),
-          // Logiciel en ligne : l'offre est disponible à la souscription
-          availability: "https://schema.org/InStock",
-        })),
+        offers: getActivePacks(locale).map((p) =>
+          offerJsonLd(p, t(`${p.audience}. Inclus : ${p.included}. Tarif sur devis.`, `${p.audience}. Included: ${p.included}. Pricing on quote.`), absolute(locale, "/tarifs")),
+        ),
       }}
     />
   );

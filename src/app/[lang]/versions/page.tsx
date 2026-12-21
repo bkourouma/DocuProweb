@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/versions">
   return {
     title: t("Historique des versions | DocuPro", "Version history and release notes | DocuPro"),
     description: t(
-      "Les nouveautés de l'application DocuPro, version par version : Docu-Archives, Docu-Courriers et assistant DocuPro IA.",
-      "What's new in the DocuPro app, release by release: Docu-Archives, Docu-Courriers and the DocuPro IA assistant.",
+      "Les nouveautés de l'application DocuPro, jalon par jalon : Docu-Archives, Docu-Courriers, GED collaborative, Docu-Flow et assistant DocuPro IA.",
+      "What's new in the DocuPro app, milestone by milestone: Docu-Archives, Docu-Courriers, collaborative DMS, Docu-Flow and the DocuPro IA assistant.",
     ),
     alternates: alternates(lang, "/versions"),
   };
@@ -34,8 +34,8 @@ export default async function VersionsPage() {
       <main className="bg-paper">
         <PageHero eyebrow={t("Historique des versions", "Version history")} title={t("Ce qui a changé dans DocuPro.", "What's new in DocuPro.")}>
           {t(
-            `Version actuelle : ${latest.version}, publiée le ${date(latest.date)}. Chaque version, ses nouveautés et ses corrections.`,
-            `Current version: ${latest.version}, released on ${date(latest.date)}. Every release, with its new features and fixes.`,
+            `Dernière mise à jour : ${latest.version}, le ${date(latest.date)}. Chaque jalon, ses nouveautés et ses corrections.`,
+            `Latest update: ${latest.version}, on ${date(latest.date)}. Every milestone, with its new features and fixes.`,
           )}
         </PageHero>
 
@@ -48,7 +48,7 @@ export default async function VersionsPage() {
                   className={`absolute top-1.5 -left-[38px] size-3 rounded-full ring-4 ring-paper ${i === 0 ? "bg-brand-600" : isPatch(r) ? "bg-ink-900/25" : "bg-sun-500"}`}
                 />
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h2 className="font-display text-2xl font-bold tracking-tight">v{r.version}</h2>
+                  <h2 className="font-display text-2xl font-bold tracking-tight">{r.version}</h2>
                   <time dateTime={r.date} className="text-sm text-ink-900/50">
                     {date(r.date)}
                   </time>
